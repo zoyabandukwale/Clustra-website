@@ -1,0 +1,95 @@
+/* =========================================
+   CLUSTRA — SIGNUP PAGE
+   ========================================= */
+
+.signup-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #F5F8FA;
+}
+
+.signup-layout {
+    flex: 1;
+    min-height: 650px;
+}
+
+.signup-card {
+    max-width: 460px;
+    padding: 32px 36px;
+}
+
+.signup-card .login-heading {
+    margin-bottom: 24px;
+}
+
+.signup-card .login-heading h2 {
+    font-size: 30px;
+}
+
+.signup-card .login-field {
+    margin-bottom: 16px;
+}
+
+.signup-card .login-field input {
+    min-height: 46px;
+}
+
+.password-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #64748B;
+}
+
+.signup-card .login-help {
+    margin-top: 22px;
+    padding-top: 20px;
+}
+
+.signup-card .demo-note {
+    margin-top: 12px;
+}
+
+.signup-page #site-footer {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* VALIDATION ERROR */
+
+.signup-card .login-status.error {
+    background: #FFF1F2;
+    border-color: #FECDD3;
+    color: #BE123C;
+}
+
+.signup-card .login-status[hidden] {
+    display: none;
+}
+
+/* MOBILE VIEW */
+
+@media screen and (max-width: 767px) {
+
+    .signup-layout {
+        min-height: auto;
+    }
+
+    .signup-card {
+        padding: 26px 22px;
+    }
+
+    .signup-card .login-heading h2 {
+        font-size: 26px;
+    }
+
+    .signup-card .login-field {
+        margin-bottom: 16px;
+    }
+
+    .signup-card .login-help {
+        font-size: 13px;
+    }
+
+}

@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+body {
+    font-family: var(--font-primary);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-heading);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(38px, 5vw, 64px);
+    letter-spacing: -2px;
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    letter-spacing: -1px;
+}
+
+h3 {
+    font-size: 24px;
+}
+
+p {
+    line-height: 1.7;
+}

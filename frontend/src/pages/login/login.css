@@ -1,0 +1,584 @@
+/* =========================================
+   CLUSTRA — LOGIN PAGE
+   ========================================= */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f5f8fa;
+}
+
+
+/* ================= HEADER ================= */
+
+.login-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.login-header-inner {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #102a43;
+}
+
+.brand-logo span {
+    color: #087f8c;
+}
+
+.back-home {
+    color: #475569;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.back-home:hover {
+    color: #087f8c;
+}
+
+
+/* ================= MAIN LAYOUT ================= */
+
+.login-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+
+/* ================= LEFT PANEL ================= */
+
+.login-intro {
+    background: #102a43;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-intro::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    top: -180px;
+    right: -150px;
+    pointer-events: none;
+}
+
+.login-intro::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    bottom: -180px;
+    left: -130px;
+    pointer-events: none;
+}
+
+.intro-content {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+}
+
+.shield-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 184, 166, 0.12);
+    border: 1px solid rgba(20, 184, 166, 0.25);
+    border-radius: 14px;
+    color: #14b8a6;
+    margin-bottom: 28px;
+}
+
+.shield-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.login-label {
+    display: block;
+    color: #5eead4;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+}
+
+.intro-content h1 {
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.25;
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.intro-content h1 span {
+    color: #5eead4;
+}
+
+.intro-content > p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #cbd5e1;
+    max-width: 380px;
+}
+
+
+/* ================= BENEFITS ================= */
+
+.login-benefits {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.login-benefits li span {
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 184, 166, 0.15);
+    border-radius: 50%;
+    color: #5eead4;
+}
+
+
+/* ================= RIGHT PANEL ================= */
+
+.login-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 30px;
+    background: #f5f8fa;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 8px 30px rgba(16, 42, 67, 0.06);
+}
+
+.login-heading {
+    margin-bottom: 28px;
+}
+
+.login-heading h2 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    color: #102a43;
+    margin-bottom: 8px;
+}
+
+.login-heading p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* ================= FORM FIELDS ================= */
+
+.login-field {
+    margin-bottom: 20px;
+}
+
+.login-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #102a43;
+    margin-bottom: 8px;
+}
+
+.login-field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #d6dee6;
+    border-radius: 7px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    color: #102a43;
+    outline: none;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.login-field input::placeholder {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.login-field input:focus {
+    border-color: #087f8c;
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.10);
+}
+
+
+/* ================= PASSWORD TOGGLE ================= */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.password-toggle:hover {
+    color: #087f8c;
+}
+
+
+/* ================= LOGIN OPTIONS ================= */
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #475569;
+    cursor: pointer;
+}
+
+.remember-me input {
+    width: 16px;
+    height: 16px;
+    accent-color: #087f8c;
+    cursor: pointer;
+}
+
+.forgot-password {
+    border: none;
+    background: transparent;
+    color: #087f8c;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+
+/* ================= SIGN IN BUTTON ================= */
+
+.sign-in-btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    background: #087f8c;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.sign-in-btn:hover {
+    background: #102a43;
+}
+
+
+/* ================= STATUS AND HELP ================= */
+
+.login-status {
+    margin-top: 16px;
+    padding: 12px;
+    background: #e8f5f4;
+    border: 1px solid #b9ded9;
+    border-radius: 7px;
+    color: #102a43;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.login-status[hidden] {
+    display: none;
+}
+
+.login-help {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.login-help a {
+    color: #087f8c;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.login-help a:hover {
+    text-decoration: underline;
+}
+
+.demo-note {
+    margin-top: 16px;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+    color: #64748b;
+}
+
+
+/* ================= LOGIN FOOTER ================= */
+
+.login-footer {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    padding: 16px 20px;
+}
+
+.login-footer p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* ================= TABLET ================= */
+
+@media screen and (max-width: 1024px) {
+
+    .login-intro {
+        padding: 40px;
+    }
+
+    .login-form-section {
+        padding: 40px 24px;
+    }
+
+    .login-card {
+        padding: 28px;
+    }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media screen and (max-width: 767px) {
+
+    .login-header-inner {
+        min-height: 66px;
+    }
+
+    .brand-logo {
+        font-size: 24px;
+    }
+
+    .back-home {
+        font-size: 12px;
+    }
+
+    .login-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .login-intro {
+        padding: 30px 24px;
+    }
+
+    .intro-content {
+        text-align: center;
+    }
+
+    .shield-icon {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 16px;
+    }
+
+    .shield-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .login-label {
+        font-size: 11px;
+        margin-bottom: 10px;
+    }
+
+    .intro-content h1 {
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+
+    .intro-content > p {
+        font-size: 14px;
+        margin: 0 auto;
+    }
+
+    .login-benefits {
+        display: none;
+    }
+
+    .login-form-section {
+        padding: 28px 20px;
+    }
+
+    .login-card {
+        padding: 26px 22px;
+        border-radius: 12px;
+    }
+
+    .login-heading h2 {
+        font-size: 28px;
+    }
+
+    .login-field input {
+        font-size: 16px;
+    }
+
+    .login-footer p {
+        font-size: 12px;
+    }
+
+}
+/* LOGIN PAGE — LIGHT TEAL LEFT PANEL */
+
+.login-intro {
+    background: #E8F5F4;
+}
+
+/* Main heading */
+.intro-content h1 {
+    color: #102A43;
+}
+
+.intro-content h1 span {
+    color: #087F8C;
+}
+
+/* Welcome to CLUSTRA */
+.login-label {
+    color: #087F8C;
+}
+
+/* Description */
+.intro-content > p {
+    color: #475569;
+}
+
+/* Shield icon */
+.shield-icon {
+    background: #D4ECEA;
+    border: 1px solid #B9DEDA;
+    color: #087F8C;
+}
+
+/* Benefits list */
+.login-benefits {
+    border-top: 1px solid #B9DEDA;
+}
+
+.login-benefits li {
+    color: #102A43;
+}
+
+.login-benefits li span {
+    background: #D4ECEA;
+    color: #087F8C;
+}
+
+/* Decorative circles */
+.login-intro::before,
+.login-intro::after {
+    border-color: rgba(8, 127, 140, 0.12);
+}
+/* SIGNUP LINK ON LOGIN PAGE */
+
+.signup-link {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14px;
+    color: #475569;
+}
+
+.signup-link a {
+    color: #087F8C;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
