@@ -1,0 +1,1933 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Privacy Policy | CLUSTRA</title>
+
+    <meta name="description" content="Learn about privacy, employee location information and data protection in relation to the CLUSTRA platform.">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <link rel="stylesheet" href="/src/styles/variables.css">
+    <link rel="stylesheet" href="/src/styles/reset.css">
+    <link rel="stylesheet" href="/src/styles/typography.css">
+    <link rel="stylesheet" href="/src/styles/global.css">
+    <link rel="stylesheet" href="/src/styles/utilities.css">
+
+    <style>
+
+        /* =====================================
+           PRIVACY POLICY — HERO
+        ===================================== */
+
+        .legal-hero {
+            background: #102a43;
+            padding: 24px 0 48px;
+            overflow: hidden;
+        }
+
+        .legal-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .legal-breadcrumb a {
+            color: #83dcd1;
+        }
+
+        .legal-breadcrumb a:hover {
+            color: #ffffff;
+        }
+
+        .legal-hero-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .legal-hero-label {
+            display: block;
+            color: #83dcd1;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        .legal-hero h1 {
+            font-size: 46px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .legal-hero h1 span {
+            display: block;
+            color: #83dcd1;
+        }
+
+        .legal-hero p {
+            color: #cbd5e1;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .legal-document-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #83dcd1;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 24px;
+        }
+
+        .legal-document-label svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* =====================================
+           PRIVACY DOCUMENT ANIMATION
+        ===================================== */
+
+        .legal-hero-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .legal-hero-visual > svg {
+            width: 100%;
+            max-width: 350px;
+            overflow: visible;
+        }
+
+        .privacy-document-stack {
+            animation: documentFloat 5s ease-in-out infinite;
+        }
+
+        .privacy-lock {
+            animation: lockFloat 4s ease-in-out infinite;
+        }
+
+        .privacy-check {
+            stroke-dasharray: 20;
+            stroke-dashoffset: 20;
+            animation: drawCheck 5s ease-in-out infinite;
+        }
+
+        .privacy-check:nth-of-type(2) {
+            animation-delay: 0.5s;
+        }
+
+        .privacy-check:nth-of-type(3) {
+            animation-delay: 1s;
+        }
+
+        .privacy-check:nth-of-type(4) {
+            animation-delay: 1.5s;
+        }
+
+        .privacy-scan {
+            animation: documentScan 5s ease-in-out infinite;
+        }
+
+        @keyframes documentFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        @keyframes lockFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        @keyframes drawCheck {
+            0%, 10% {
+                stroke-dashoffset: 20;
+            }
+            35%, 85% {
+                stroke-dashoffset: 0;
+            }
+            100% {
+                stroke-dashoffset: 20;
+            }
+        }
+
+        @keyframes documentScan {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.5;
+            }
+            80% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(125px);
+                opacity: 0;
+            }
+        }
+
+        /* =====================================
+           POLICY INFORMATION BAR
+        ===================================== */
+
+        .legal-information-bar {
+            background: #f5f8fa;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 20px 0;
+        }
+
+        .legal-information-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .legal-information-title {
+            color: #102a43;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .legal-updated {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* =====================================
+           MAIN POLICY LAYOUT
+        ===================================== */
+
+        .legal-main {
+            background: #ffffff;
+            padding: 60px 0;
+        }
+
+        .legal-layout {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 65px;
+            align-items: start;
+        }
+
+        /* =====================================
+           STICKY TABLE OF CONTENTS
+        ===================================== */
+
+        .legal-toc {
+            position: sticky;
+            top: 110px;
+            align-self: start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+
+        .legal-toc-heading {
+            color: #102a43;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            margin-bottom: 22px;
+        }
+
+        .legal-toc-toggle {
+            display: none;
+        }
+
+        .legal-toc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-left: 1px solid #e2e8f0;
+        }
+
+        .legal-toc-list li {
+            margin: 0;
+        }
+
+        .legal-toc-list a {
+            display: block;
+            padding: 10px 14px;
+            border-left: 3px solid transparent;
+            margin-left: -1px;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #64748b;
+            transition: color 0.2s ease,
+                        border-color 0.2s ease,
+                        background 0.2s ease;
+        }
+
+        .legal-toc-list a:hover {
+            color: #087f8c;
+            background: #f5f8fa;
+        }
+
+        .legal-toc-list a.active {
+            color: #087f8c;
+            font-weight: 600;
+            border-left-color: #087f8c;
+            background: #e8f5f4;
+        }
+
+        /* =====================================
+           POLICY CONTENT
+        ===================================== */
+
+        .legal-content {
+            min-width: 0;
+        }
+
+        .legal-draft-notice {
+            padding: 18px 22px;
+            background: #f5f8fa;
+            border-left: 3px solid #087f8c;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 35px;
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .legal-content-section {
+            padding-bottom: 32px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #e2e8f0;
+            scroll-margin-top: 120px;
+        }
+
+        .legal-content-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .legal-section-number {
+            display: block;
+            color: #087f8c;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .legal-content-section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #102a43;
+            margin-bottom: 18px;
+        }
+
+        .legal-content-section h3 {
+            font-size: 19px;
+            font-weight: 600;
+            color: #102a43;
+            margin: 24px 0 12px;
+        }
+
+        .legal-content-section p {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.9;
+            margin-bottom: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .legal-content-section ul {
+            padding: 0;
+            margin: 15px 0 20px;
+            list-style: none;
+        }
+
+        .legal-content-section li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #475569;
+        }
+
+        .legal-content-section li::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            background: #087f8c;
+            border-radius: 50%;
+        }
+
+        .legal-content-section strong {
+            color: #102a43;
+            font-weight: 600;
+        }
+
+        .legal-content-section a {
+            color: #087f8c;
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .legal-highlight {
+            background: #e8f5f4;
+            padding: 22px;
+            border-radius: 8px;
+            margin: 22px 0;
+        }
+
+        .legal-highlight p {
+            margin: 0;
+        }
+
+        /* =====================================
+           TABLET RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 991px) {
+
+            .legal-layout {
+                grid-template-columns: 220px minmax(0, 1fr);
+                gap: 30px;
+            }
+
+            .legal-hero-grid {
+                gap: 30px;
+            }
+
+            .legal-hero h1 {
+                font-size: 38px;
+            }
+
+            .legal-toc-list a {
+                font-size: 13px;
+            }
+        }
+
+        /* =====================================
+           MOBILE RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 767px) {
+
+            .legal-hero {
+                padding: 20px 0 30px;
+            }
+
+            .legal-breadcrumb {
+                font-size: 13px;
+                margin-bottom: 22px;
+            }
+
+            .legal-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .legal-hero-label {
+                font-size: 13px;
+                margin-bottom: 12px;
+            }
+
+            .legal-hero h1 {
+                font-size: 32px;
+                letter-spacing: -0.5px;
+            }
+
+            .legal-hero p {
+                font-size: 14px;
+            }
+
+            .legal-hero-visual > svg {
+                max-width: 240px;
+            }
+
+            .legal-information-inner {
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .legal-main {
+                padding: 30px 0 40px;
+            }
+
+            .legal-layout {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 30px;
+            }
+
+            .legal-toc {
+                position: static;
+                max-height: none;
+                overflow: visible;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                background: #f5f8fa;
+            }
+
+            .legal-toc-heading {
+                display: none;
+            }
+
+            .legal-toc-toggle {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+                padding: 17px 18px;
+                border: none;
+                background: transparent;
+                color: #102a43;
+                font-size: 15px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .legal-toc-toggle svg {
+                width: 18px;
+                height: 18px;
+                transition: transform 0.25s ease;
+            }
+
+            .legal-toc.is-open .legal-toc-toggle svg {
+                transform: rotate(180deg);
+            }
+
+            .legal-toc-list {
+                display: none;
+                margin: 0 16px 16px;
+            }
+
+            .legal-toc.is-open .legal-toc-list {
+                display: block;
+            }
+
+            .legal-content-section {
+                scroll-margin-top: 100px;
+                margin-bottom: 25px;
+                padding-bottom: 25px;
+            }
+
+            .legal-content-section h2 {
+                font-size: 23px;
+            }
+
+            .legal-content-section h3 {
+                font-size: 18px;
+            }
+
+            .legal-content-section p,
+            .legal-content-section li {
+                font-size: 14px;
+                line-height: 1.85;
+            }
+
+            .legal-highlight {
+                padding: 16px;
+            }
+
+            .legal-draft-notice {
+                padding: 15px;
+            }
+        }
+
+        /* =====================================
+           REDUCED MOTION ACCESSIBILITY
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .privacy-document-stack,
+            .privacy-lock,
+            .privacy-check,
+            .privacy-scan {
+                animation: none !important;
+            }
+
+            .privacy-check {
+                stroke-dashoffset: 0;
+            }
+
+            .privacy-scan {
+                display: none;
+            }
+        }
+/* PRIVACY POLICY — DESKTOP NAVBAR FIX */
+
+@media screen and (min-width: 992px) {
+
+    html body .header-container {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-direction: row !important;
+        height: 64px !important;
+    }
+
+    html body .main-navigation {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        flex-direction: row !important;
+        gap: 32px !important;
+    }
+
+    html body .main-navigation ul {
+        display: flex !important;
+        align-items: center !important;
+        flex-direction: row !important;
+        gap: 32px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    html body .main-navigation a {
+        white-space: nowrap !important;
+    }
+}
+
+
+/* PRIVACY POLICY — MOBILE NAVIGATION FIX */
+
+@media screen and (max-width: 767px) {
+
+    html body .site-header .header-container {
+        position: relative !important;
+    }
+
+    html body .site-header .main-navigation {
+        display: none !important;
+        position: absolute !important;
+        top: calc(100% + 8px) !important;
+        right: 16px !important;
+        left: auto !important;
+        transform: none !important;
+        z-index: 9999 !important;
+    }
+
+    html body .site-header .main-navigation.is-open {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+}
+
+/* PRIVACY POLICY — MOBILE HEADER ALIGNMENT */
+
+@media screen and (max-width: 767px) {
+
+    html body .site-header .header-container {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        min-height: 64px !important;
+        padding: 10px 20px !important;
+        width: 100% !important;
+    }
+
+    html body .site-header .brand-logo,
+    html body .site-header .logo {
+        font-size: 26px !important;
+        font-weight: 800 !important;
+        color: #102a43 !important;
+        line-height: 1.2 !important;
+    }
+
+    html body .site-header .menu-toggle {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 5px !important;
+        width: 40px !important;
+        height: 40px !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        cursor: pointer;
+    }
+
+    html body .site-header .menu-toggle span {
+        display: block !important;
+        width: 24px !important;
+        height: 3px !important;
+        background: #102a43 !important;
+        border-radius: 3px !important;
+    }
+}
+
+
+
+@media screen and (max-width: 767px) {
+
+    html body .site-header {
+        position: relative !important;
+        z-index: 9999 !important;
+    }
+
+    html body .site-header .main-navigation.is-open {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="/" class="brand-logo" aria-label="CLUSTRA Home">
+                CLUSTRA<span>.</span>
+            </a>
+
+            <button class="menu-toggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="main-navigation">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav class="main-navigation" id="main-navigation"
+                 aria-label="Main navigation">
+
+                <a href="/" class="nav-link">Home</a>
+
+                <a href="/pages/industries/" class="nav-link">
+                    Industries
+                </a>
+
+
+                <a href="/pages/about/" class="nav-link">
+                    About Us
+                </a>
+                    
+
+                <a href="/pages/contact/" class="nav-link">
+                    Contact Us
+                </a>
+
+                <a href="/pages/contact/?enquiry=demo#contact-form-section"
+   class="btn nav-demo-btn">
+    Request a Demo
+</a>
+
+            </nav>
+
+        </div>
+    </header>
+    <main>
+
+        <!-- PRIVACY POLICY HERO -->
+
+        <section class="legal-hero">
+
+            <div class="container">
+
+                <nav class="legal-breadcrumb" aria-label="Breadcrumb">
+                    <a href="/">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Privacy Policy</span>
+                </nav>
+
+                <div class="legal-hero-grid">
+
+                    <div class="legal-hero-content">
+
+                        <span class="legal-hero-label">
+                            PRIVACY &amp; DATA PROTECTION
+                        </span>
+
+                        <h1>
+                            Your Privacy.
+                            <span>Our Responsibility.</span>
+                        </h1>
+
+                        <p>
+                            Understand the principles behind the collection,
+                            use and management of information in connection
+                            with CLUSTRA and its workforce management
+                            platform.
+                        </p>
+
+                        <!-- <div class="legal-document-label">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.6"
+                                 aria-hidden="true">
+
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                                <path d="M14 2v6h6M8 13h8M8 17h8"/>
+
+                            </svg>
+
+                            Privacy Policy
+
+                        </div> -->
+
+                    </div>
+
+                    <!-- ANIMATED PRIVACY DOCUMENT -->
+
+                    <div class="legal-hero-visual" aria-hidden="true">
+
+                        <svg viewBox="0 0 320 245"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <g class="privacy-document-stack">
+
+                                <rect x="62" y="36"
+                                      width="151" height="177"
+                                      rx="9" fill="#173c53"
+                                      stroke="#426b7c"/>
+
+                                <rect x="78" y="20"
+                                      width="151" height="177"
+                                      rx="9" fill="#21485e"
+                                      stroke="#568c96"/>
+
+                                <rect x="95" y="7"
+                                      width="151" height="177"
+                                      rx="9" fill="#f5f8fa"/>
+
+                                <rect x="114" y="27"
+                                      width="40" height="6"
+                                      rx="3" fill="#087f8c"/>
+
+                                <rect x="114" y="44"
+                                      width="108" height="5"
+                                      rx="2.5" fill="#a8bdc8"/>
+
+                                <g fill="#d6eeeb">
+                                    <rect x="114" y="65" width="15" height="15" rx="3"/>
+                                    <rect x="114" y="91" width="15" height="15" rx="3"/>
+                                    <rect x="114" y="117" width="15" height="15" rx="3"/>
+                                    <rect x="114" y="143" width="15" height="15" rx="3"/>
+                                </g>
+
+                                <g fill="none"
+                                   stroke="#087f8c"
+                                   stroke-width="2"
+                                   stroke-linecap="round"
+                                   stroke-linejoin="round">
+
+                                    <path class="privacy-check" d="M117 72l4 4 6-8"/>
+                                    <path class="privacy-check" d="M117 98l4 4 6-8"/>
+                                    <path class="privacy-check" d="M117 124l4 4 6-8"/>
+                                    <path class="privacy-check" d="M117 150l4 4 6-8"/>
+
+                                </g>
+
+                                <g fill="#648597">
+                                    <rect x="140" y="67" width="83" height="4" rx="2"/>
+                                    <rect x="140" y="93" width="65" height="4" rx="2"/>
+                                    <rect x="140" y="119" width="83" height="4" rx="2"/>
+                                    <rect x="140" y="145" width="65" height="4" rx="2"/>
+                                </g>
+
+                                <g fill="#c0d0d8">
+                                    <rect x="140" y="75" width="54" height="3" rx="1.5"/>
+                                    <rect x="140" y="101" width="54" height="3" rx="1.5"/>
+                                    <rect x="140" y="127" width="54" height="3" rx="1.5"/>
+                                    <rect x="140" y="153" width="54" height="3" rx="1.5"/>
+                                </g>
+
+                                <rect class="privacy-scan"
+                                      x="103" y="39"
+                                      width="135" height="2"
+                                      rx="1" fill="#14b8a6"/>
+
+                            </g>
+
+                            <g class="privacy-lock">
+
+                                <rect x="212" y="119"
+                                      width="76" height="78"
+                                      rx="12" fill="#087f8c"
+                                      stroke="#83dcd1"
+                                      stroke-width="1.5"/>
+
+                                <path d="M238 150V141a12 12 0 0 1 24 0v9"
+                                      fill="none"
+                                      stroke="#ffffff"
+                                      stroke-width="4"/>
+
+                                <rect x="232" y="149"
+                                      width="36" height="30"
+                                      rx="5" fill="#83dcd1"/>
+
+                                <circle cx="250" cy="160"
+                                        r="4" fill="#102a43"/>
+
+                                <path d="M250 160v9"
+                                      stroke="#102a43"
+                                      stroke-width="3"/>
+
+                            </g>
+
+                            <g stroke="#83dcd1"
+                               stroke-width="2"
+                               stroke-linecap="round"
+                               opacity="0.5">
+
+                                <path d="M37 90h33M37 98h19"/>
+                                <path d="M256 53h29M268 61h17"/>
+
+                            </g>
+
+                            <circle cx="49" cy="170" r="5" fill="#83dcd1"/>
+                            <circle cx="278" cy="85" r="3" fill="#83dcd1"/>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- POLICY INFORMATION BAR -->
+
+        <!-- <div class="legal-information-bar">
+
+            <div class="container legal-information-inner">
+
+                <span class="legal-information-title">
+                    CLUSTRA Privacy Policy
+                </span>
+
+                <span class="legal-updated">
+                    Draft — Effective date pending approval
+                </span>
+
+            </div>
+
+        </div> -->
+
+
+        <!-- MAIN POLICY CONTENT -->
+
+        <section class="legal-main">
+
+            <div class="container legal-layout">
+
+                <!-- TABLE OF CONTENTS -->
+
+                <aside class="legal-toc">
+
+                    <h2 class="legal-toc-heading">
+                        ON THIS PAGE
+                    </h2>
+
+                    <button type="button"
+                            class="legal-toc-toggle"
+                            aria-expanded="false"
+                            aria-controls="legal-toc-list">
+
+                        Table of Contents
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             aria-hidden="true">
+
+                            <path d="m6 9 6 6 6-6"/>
+
+                        </svg>
+
+                    </button>
+
+                    <nav aria-label="Privacy Policy contents">
+
+                        <ul class="legal-toc-list" id="legal-toc-list">
+
+                            <li><a href="#introduction" class="active">01. Introduction and Scope</a></li>
+                            <li><a href="#information-collection">02. Information We Collect</a></li>
+                            <li><a href="#employee-location">03. Employee Location Data</a></li>
+                            <li><a href="#information-use">04. How We Use Information</a></li>
+                            <li><a href="#responsibilities">05. Organisational Responsibilities</a></li>
+                            <li><a href="#information-sharing">06. Information Sharing</a></li>
+                            <li><a href="#data-security">07. Data Security</a></li>
+                            <li><a href="#data-retention">08. Data Retention and Deletion</a></li>
+                            <li><a href="#cookies">09. Cookies and Technologies</a></li>
+                            <li><a href="#privacy-rights">10. Privacy Rights</a></li>
+                            <li><a href="#international-transfers">11. International Data Transfers</a></li>
+                            <li><a href="#children">12. Children's Privacy</a></li>
+                            <li><a href="#third-party">13. Third-Party Services</a></li>
+                            <li><a href="#policy-changes">14. Policy Changes</a></li>
+                            <li><a href="#privacy-contact">15. Contact and Enquiries</a></li>
+
+                        </ul>
+
+                    </nav>
+
+                </aside>
+
+
+                <article class="legal-content">
+
+                    <!-- <div class="legal-draft-notice">
+                        <strong>Draft for review:</strong>
+                        This document outlines proposed privacy provisions
+                        for CLUSTRA. Actual data processing practices,
+                        applicable legal requirements and contractual
+                        responsibilities must be confirmed before publication.
+                    </div> -->
+
+
+                    <!-- 01. INTRODUCTION -->
+
+                    <section class="legal-content-section" id="introduction">
+
+                        <span class="legal-section-number">
+                            01 / Overview
+                        </span>
+
+                        <h2>Introduction and Scope</h2>
+
+                        <p>
+                            CLUSTRA is a workforce management and employee
+                            location tracking platform designed to support
+                            workplace safety, operational visibility and
+                            workforce coordination across organisations.
+                        </p>
+
+                        <p>
+                            This Privacy Policy is intended to explain how
+                            personal information associated with the CLUSTRA
+                            website, applications and related services is
+                            handled throughout its lifecycle.
+                        </p>
+
+                        <p>
+                            The proposed scope includes website visitors,
+                            prospective customers, authorised platform users,
+                            organisational representatives and employees whose
+                            information may be processed through CLUSTRA.
+                        </p>
+
+                        <p>
+                            Where an organisation uses CLUSTRA to manage its
+                            workforce, additional privacy notices, employment
+                            policies and contractual data processing terms
+                            may apply.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 02. INFORMATION COLLECTION -->
+
+                    <section class="legal-content-section" id="information-collection">
+
+                        <span class="legal-section-number">
+                            02 / Personal Information
+                        </span>
+
+                        <h2>Information We Collect</h2>
+
+                        <p>
+                            Depending on the services enabled, the nature
+                            of the interaction and the organisation's
+                            configuration, information associated with
+                            CLUSTRA may fall into the following categories.
+                        </p>
+
+                        <h3>Contact and Business Information</h3>
+
+                        <ul>
+                            <li>Name and professional contact details.</li>
+                            <li>Business email address and telephone number.</li>
+                            <li>Organisation name and business requirements.</li>
+                            <li>Product enquiries, demonstration requests and communications.</li>
+                        </ul>
+
+                        <h3>Account and Workforce Information</h3>
+
+                        <ul>
+                            <li>Account identifiers and authorised user information.</li>
+                            <li>Employee identifiers and organisational assignments.</li>
+                            <li>Workplace, department or operational location information.</li>
+                            <li>Access permissions and account activity, where applicable.</li>
+                        </ul>
+
+                        <h3>Technical and Usage Information</h3>
+
+                        <p>
+                            Depending on the deployed website and platform
+                            configuration, technical information may include
+                            browser details, device information, IP addresses,
+                            diagnostic records and service usage information.
+                        </p>
+
+                        <p>
+                            The final policy must identify which of these
+                            categories are actually collected and whether
+                            information is obtained directly from individuals,
+                            customer organisations or connected systems.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 03. EMPLOYEE LOCATION -->
+
+                    <section class="legal-content-section" id="employee-location">
+
+                        <span class="legal-section-number">
+                            03 / Workforce Privacy
+                        </span>
+
+                        <h2>Employee Location and Workforce Data</h2>
+
+                        <p>
+                            Employee location information is an important
+                            consideration within workforce visibility and
+                            workplace safety solutions. Such information
+                            may relate to an employee's presence, assigned
+                            workplace or movement within an operational
+                            environment, depending on the functionality enabled.
+                        </p>
+
+                        <p>
+                            Location-related processing should be limited
+                            to defined, legitimate organisational purposes
+                            and conducted with appropriate transparency
+                            and consideration for employee privacy.
+                        </p>
+
+                        <h3>Workplace-related purposes may include:</h3>
+
+                        <ul>
+                            <li>Supporting employee safety and workplace awareness.</li>
+                            <li>Understanding workforce distribution across operational areas.</li>
+                            <li>Supporting employee coordination and emergency response procedures.</li>
+                            <li>Providing authorised personnel with relevant workforce information.</li>
+                        </ul>
+
+                        <div class="legal-highlight">
+
+                            <p>
+                                <strong>Responsible workforce tracking:</strong>
+                                Organisations should clearly communicate
+                                the purpose, scope and duration of employee
+                                location monitoring, including who may access
+                                the information and how employees can raise
+                                privacy concerns.
+                            </p>
+
+                        </div>
+
+                        <p>
+                            The final policy must confirm the precision,
+                            frequency, operating boundaries and retention
+                            of location information, including whether
+                            monitoring can occur outside working hours.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 04. INFORMATION USE -->
+
+                    <section class="legal-content-section" id="information-use">
+
+                        <span class="legal-section-number">
+                            04 / Data Processing
+                        </span>
+
+                        <h2>How We Use Information</h2>
+
+                        <p>
+                            Subject to the applicable legal basis and
+                            confirmed service functionality, information
+                            may be processed for purposes connected with
+                            the provision, administration and improvement
+                            of CLUSTRA services.
+                        </p>
+
+                        <ul>
+                            <li>Providing workforce management and employee location tracking functionality.</li>
+                            <li>Managing authorised accounts and organisational access.</li>
+                            <li>Responding to business enquiries and demonstration requests.</li>
+                            <li>Providing customer support and resolving technical issues.</li>
+                            <li>Maintaining service reliability and operational security.</li>
+                            <li>Understanding service performance and identifying improvements.</li>
+                            <li>Meeting applicable legal and contractual obligations.</li>
+                        </ul>
+
+                        <p>
+                            The applicable legal grounds for processing
+                            must be determined according to the relevant
+                            jurisdiction, processing purpose and relationship
+                            between CLUSTRA, its customers and individuals.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 05. RESPONSIBILITIES -->
+
+                    <section class="legal-content-section" id="responsibilities">
+
+                        <span class="legal-section-number">
+                            05 / Accountability
+                        </span>
+
+                        <h2>Data Processing and Organisational Responsibilities</h2>
+
+                        <p>
+                            CLUSTRA may be used by organisations to manage
+                            information relating to their employees and
+                            operational environments. The responsibilities
+                            of CLUSTRA and each customer organisation depend
+                            on their respective roles under applicable law
+                            and contractual arrangements.
+                        </p>
+
+                        <h3>Customer Organisation Responsibilities</h3>
+
+                        <ul>
+                            <li>Establishing an appropriate legal basis for employee information processing.</li>
+                            <li>Providing relevant privacy notices to affected individuals.</li>
+                            <li>Defining legitimate purposes for workforce monitoring.</li>
+                            <li>Managing authorised access to workforce information.</li>
+                            <li>Addressing employee privacy requests where responsible.</li>
+                        </ul>
+
+                        <p>
+                            The final policy and associated customer
+                            agreements must establish whether CLUSTRA acts
+                            as a data controller, data processor or equivalent
+                            entity for each relevant processing activity.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 06. INFORMATION SHARING -->
+
+                    <section class="legal-content-section" id="information-sharing">
+
+                        <span class="legal-section-number">
+                            06 / Disclosure
+                        </span>
+
+                        <h2>Information Sharing and Disclosure</h2>
+
+                        <p>
+                            Information sharing associated with CLUSTRA
+                            should be governed by defined purposes,
+                            appropriate access restrictions and applicable
+                            legal or contractual requirements.
+                        </p>
+
+                        <p>
+                            Potential categories of recipients, where
+                            relevant to the deployed services, may include:
+                        </p>
+
+                        <ul>
+                            <li>Authorised representatives of customer organisations.</li>
+                            <li>Infrastructure and hosting service providers.</li>
+                            <li>Technical support and service delivery providers.</li>
+                            <li>Professional advisers where necessary.</li>
+                            <li>Regulatory or public authorities where disclosure is legally required.</li>
+                        </ul>
+
+                        <p>
+                            The actual recipients, purposes of disclosure,
+                            third-party processing arrangements and any
+                            restrictions on commercial use of personal
+                            information must be confirmed in the final policy.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 07. DATA SECURITY -->
+
+                    <section class="legal-content-section" id="data-security">
+
+                        <span class="legal-section-number">
+                            07 / Information Protection
+                        </span>
+
+                        <h2>Data Security and Protection</h2>
+
+                        <p>
+                            Protecting personal information is particularly
+                            important in workforce management environments,
+                            where information may relate to employee identity,
+                            location and operational activities.
+                        </p>
+
+                        <p>
+                            Appropriate security arrangements should
+                            address risks such as unauthorised access,
+                            accidental disclosure, loss, alteration and
+                            misuse of information.
+                        </p>
+
+                        <p>
+                            Relevant security considerations include:
+                        </p>
+
+                        <ul>
+                            <li>Authentication and authorised access management.</li>
+                            <li>Protection of information during transmission and storage.</li>
+                            <li>Secure configuration and maintenance of platform infrastructure.</li>
+                            <li>Security monitoring and incident response procedures.</li>
+                            <li>Periodic review of information security controls.</li>
+                        </ul>
+
+                        <p>
+                            The specific safeguards implemented by CLUSTRA,
+                            together with incident notification procedures,
+                            must be verified before this policy is finalised.
+                            No electronic system can guarantee absolute security.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 08. DATA RETENTION -->
+
+                    <section class="legal-content-section" id="data-retention">
+
+                        <span class="legal-section-number">
+                            08 / Information Lifecycle
+                        </span>
+
+                        <h2>Data Retention and Deletion</h2>
+
+                        <p>
+                            Personal information should be retained only
+                            for periods justified by the relevant processing
+                            purpose, applicable legal obligations and
+                            legitimate contractual requirements.
+                        </p>
+
+                        <p>
+                            Retention requirements may differ between
+                            account information, employee location records,
+                            operational records, support communications
+                            and technical logs.
+                        </p>
+
+                        <p>
+                            The final retention policy must explain:
+                        </p>
+
+                        <ul>
+                            <li>Applicable retention periods or the criteria used to determine them.</li>
+                            <li>Deletion or anonymisation procedures.</li>
+                            <li>Handling of information following account or service termination.</li>
+                            <li>Retention of backup records and legally required information.</li>
+                            <li>Procedures for submitting applicable deletion requests.</li>
+                        </ul>
+
+                    </section>
+
+
+                    <!-- 09. COOKIES -->
+
+                    <section class="legal-content-section" id="cookies">
+
+                        <span class="legal-section-number">
+                            09 / Website Technologies
+                        </span>
+
+                        <h2>Cookies and Website Technologies</h2>
+
+                        <p>
+                            Websites and online applications may use cookies,
+                            browser storage and similar technologies to
+                            support functionality, maintain preferences,
+                            provide security features or understand usage.
+                        </p>
+
+                        <p>
+                            Any technologies actually used by CLUSTRA
+                            must be identified and categorised according
+                            to their purpose, duration and applicable
+                            consent requirements.
+                        </p>
+
+                        <p>
+                            Where non-essential technologies are used,
+                            appropriate notices and preference controls
+                            should be provided as required by applicable law.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 10. PRIVACY RIGHTS -->
+
+                    <section class="legal-content-section" id="privacy-rights">
+
+                        <span class="legal-section-number">
+                            10 / Individual Rights
+                        </span>
+
+                        <h2>Privacy Rights and Choices</h2>
+
+                        <p>
+                            Individuals may have certain rights relating
+                            to their personal information, depending on
+                            applicable privacy laws and the circumstances
+                            of the processing.
+                        </p>
+
+                        <p>
+                            These rights may include:
+                        </p>
+
+                        <ul>
+                            <li>Requesting access to personal information.</li>
+                            <li>Requesting correction of inaccurate information.</li>
+                            <li>Requesting deletion where applicable.</li>
+                            <li>Objecting to or requesting restrictions on certain processing activities.</li>
+                            <li>Withdrawing consent where processing relies on consent.</li>
+                            <li>Requesting data portability where legally available.</li>
+                            <li>Submitting a complaint to a relevant privacy authority.</li>
+                        </ul>
+
+                        <p>
+                            Where information is managed on behalf of a
+                            customer organisation, individuals may need
+                            to contact that organisation to exercise their
+                            rights. Applicable procedures and response
+                            periods must be confirmed in the final policy.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 11. INTERNATIONAL TRANSFERS -->
+
+                    <section class="legal-content-section" id="international-transfers">
+
+                        <span class="legal-section-number">
+                            11 / Data Location
+                        </span>
+
+                        <h2>International Data Transfers</h2>
+
+                        <p>
+                            Depending on the location of customers,
+                            infrastructure and service providers,
+                            personal information may be processed in
+                            jurisdictions other than the jurisdiction
+                            in which it was originally collected.
+                        </p>
+
+                        <p>
+                            Any international transfers must be assessed
+                            against applicable data protection requirements,
+                            including relevant contractual safeguards and
+                            restrictions.
+                        </p>
+
+                        <p>
+                            The countries involved in actual CLUSTRA
+                            processing activities and the applicable
+                            transfer mechanisms must be confirmed before
+                            publication of this policy.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 12. CHILDREN -->
+
+                    <section class="legal-content-section" id="children">
+
+                        <span class="legal-section-number">
+                            12 / Age-related Privacy
+                        </span>
+
+                        <h2>Children's Privacy</h2>
+
+                        <p>
+                            CLUSTRA is designed primarily for organisational
+                            workforce management and workplace-related
+                            activities rather than services directed
+                            towards children.
+                        </p>
+
+                        <p>
+                            Where an organisation operates in an educational
+                            environment or otherwise handles information
+                            relating to minors, any such processing must
+                            be separately assessed against applicable
+                            children's privacy requirements.
+                        </p>
+
+                        <p>
+                            The permitted age requirements and procedures
+                            for handling information relating to minors
+                            must be established before such use is supported.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 13. THIRD PARTIES -->
+
+                    <section class="legal-content-section" id="third-party">
+
+                        <span class="legal-section-number">
+                            13 / External Services
+                        </span>
+
+                        <h2>Third-Party Services</h2>
+
+                        <p>
+                            CLUSTRA services may interact with external
+                            infrastructure, integrations or third-party
+                            platforms where such functionality is enabled.
+                        </p>
+
+                        <p>
+                            External websites accessed through links may
+                            operate under their own privacy policies and
+                            terms. Individuals should review the relevant
+                            notices before providing information to those
+                            services.
+                        </p>
+
+                        <p>
+                            Third-party services that process information
+                            on behalf of CLUSTRA must be distinguished from
+                            independent external websites in the final
+                            privacy documentation.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 14. POLICY CHANGES -->
+
+                    <section class="legal-content-section" id="policy-changes">
+
+                        <span class="legal-section-number">
+                            14 / Policy Maintenance
+                        </span>
+
+                        <h2>Changes to This Privacy Policy</h2>
+
+                        <p>
+                            Privacy documentation may require updates
+                            as CLUSTRA services, operational practices,
+                            processing activities and applicable legal
+                            requirements evolve.
+                        </p>
+
+                        <p>
+                            The approved policy should identify its
+                            effective date and describe how material
+                            changes will be communicated to customers
+                            and affected individuals.
+                        </p>
+
+                        <p>
+                            Where required by law, additional notice
+                            or consent should be obtained before
+                            implementing relevant changes to personal
+                            information processing.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 15. CONTACT -->
+
+                    <section class="legal-content-section" id="privacy-contact">
+
+                        <span class="legal-section-number">
+                            15 / Get in Touch
+                        </span>
+
+                        <h2>Contact and Privacy Enquiries</h2>
+
+                        <p>
+                            Questions concerning CLUSTRA's privacy
+                            practices, workforce information processing
+                            or applicable privacy rights may be directed
+                            to the appropriate organisational representative
+                            or designated privacy contact.
+                        </p>
+
+                        <p>
+                            The responsible legal entity, official privacy
+                            contact details and applicable grievance
+                            procedures will be included in the approved
+                            version of this policy.
+                        </p>
+
+                        <p>
+                            For general information about CLUSTRA,
+                            visit our
+                            <a href="/pages/contact/">Contact Us</a>
+                            page.
+                        </p>
+
+                    </section>
+
+                </article>
+
+            </div>
+
+        </section>
+
+<section class="home-contact-cta">
+
+    <div class="container">
+
+        <div class="contact-cta-wrapper">
+
+            <div class="contact-cta-content">
+
+                <span class="contact-cta-label">
+                    LET'S CONNECT
+                </span>
+
+                <h2>
+                    Your workplace. Your people.
+                    <span>Our priority.</span>
+                </h2>
+
+                <p>
+                    Explore how CLUSTRA can support your
+                    organisation's unique workforce needs.
+                </p>
+
+                <a href="/pages/contact/" class="contact-cta-button">
+                    Connect With Us
+
+                    <!-- <span class="contact-cta-arrow"
+                          aria-hidden="true">
+                        &#8599;
+                    </span> -->
+                </a>
+
+            </div>
+
+            <div class="contact-cta-visual" aria-hidden="true">
+
+                <div class="cta-orbit orbit-one"></div>
+                <div class="cta-orbit orbit-two"></div>
+                <div class="cta-orbit orbit-three"></div>
+
+                <div class="cta-point point-one"></div>
+                <div class="cta-point point-two"></div>
+                <div class="cta-point point-three"></div>
+                <div class="cta-point point-four"></div>
+
+                <div class="cta-shield">
+
+                    <svg viewBox="0 0 100 110" fill="none">
+
+                        <path
+                            d="M50 5L90 21V53C90 78 72 96 50 105C28 96 10 78 10 53V21L50 5Z"
+                            fill="#087F8C"
+                            stroke="#83DCD1"
+                            stroke-width="2"
+                        />
+
+                        <path
+                            d="M30 54L44 68L71 40"
+                            stroke="#FFFFFF"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+
+    <!-- COMMON FOOTER -->
+
+    <div id="site-footer"></div>
+
+    <script type="module" src="/src/main.js"></script>
+
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const toc = document.querySelector(".legal-toc");
+
+            const tocToggle = document.querySelector(
+                ".legal-toc-toggle"
+            );
+
+            const tocLinks = Array.from(
+                document.querySelectorAll(".legal-toc-list a")
+            );
+
+            const sections = Array.from(
+                document.querySelectorAll(".legal-content-section")
+            );
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            );
+
+            let scrollScheduled = false;
+
+
+            /* MOBILE TABLE OF CONTENTS */
+
+            function closeMobileToc() {
+
+                toc.classList.remove("is-open");
+
+                tocToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            }
+
+            tocToggle.addEventListener("click", function () {
+
+                const isOpen = toc.classList.toggle("is-open");
+
+                tocToggle.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+            });
+
+
+            /* ACTIVE SECTION HIGHLIGHT */
+
+            function setActiveLink(id) {
+
+                tocLinks.forEach(function (link) {
+
+                    const isActive =
+                        link.getAttribute("href") === "#" + id;
+
+                    link.classList.toggle("active", isActive);
+
+                    if (isActive) {
+
+                        link.setAttribute(
+                            "aria-current",
+                            "location"
+                        );
+
+                    } else {
+
+                        link.removeAttribute("aria-current");
+
+                    }
+
+                });
+
+            }
+
+
+            /* SMOOTH SECTION NAVIGATION */
+
+            tocLinks.forEach(function (link) {
+
+                link.addEventListener("click", function (event) {
+
+                    const id = link.getAttribute("href").slice(1);
+
+                    const target = document.getElementById(id);
+
+                    if (!target) return;
+
+                    event.preventDefault();
+
+                    closeMobileToc();
+
+                    setActiveLink(id);
+
+                    requestAnimationFrame(function () {
+
+                        target.scrollIntoView({
+
+                            behavior: reducedMotion.matches
+                                ? "instant"
+                                : "smooth",
+
+                            block: "start"
+
+                        });
+
+                    });
+
+                    history.replaceState(null, "", "#" + id);
+
+                });
+
+            });
+
+
+            /* SCROLL SPY */
+
+            function updateActiveSection() {
+
+                let currentSection = sections[0];
+
+                const offset = window.innerWidth <= 767
+                    ? 115
+                    : 140;
+
+                sections.forEach(function (section) {
+
+                    if (section.getBoundingClientRect().top <= offset) {
+
+                        currentSection = section;
+
+                    }
+
+                });
+
+                if (currentSection) {
+
+                    setActiveLink(currentSection.id);
+
+                }
+
+                scrollScheduled = false;
+
+            }
+
+            window.addEventListener("scroll", function () {
+
+                if (!scrollScheduled) {
+
+                    scrollScheduled = true;
+
+                    requestAnimationFrame(updateActiveSection);
+
+                }
+
+            }, { passive: true });
+
+            window.addEventListener(
+                "resize",
+                updateActiveSection
+            );
+
+            updateActiveSection();
+
+        });
+
+    </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".main-navigation");
+
+    if (!menuToggle || !navigation) return;
+
+    function closeMenu() {
+        navigation.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+
+        const isOpen = navigation.classList.toggle("is-open");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!navigation.contains(event.target) &&
+            !menuToggle.contains(event.target)) {
+            closeMenu();
+        }
+    });
+
+    window.addEventListener("scroll", closeMenu, {
+        passive: true
+    });
+
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+</body>
+</html>

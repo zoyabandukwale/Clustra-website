@@ -147,3 +147,683 @@ body {
 .main-navigation .login-btn {
     display: none !important;
 }
+
+
+/* header color same as the footer */
+/* ==========================================
+   ALL PAGES — DARK NAVY HERO BANNER
+   ========================================== */
+
+.home-hero,
+.about-hero,
+.contact-hero {
+    background: #102a43 !important;
+}
+
+/* Banner headings */
+
+.home-hero h1,
+.about-hero h1,
+.contact-hero h1 {
+    color: #ffffff !important;
+}
+
+/* Highlighted heading text */
+
+.home-hero h1 span,
+.about-hero h1 span,
+.contact-hero h1 span {
+    color: #83dcd1 !important;
+}
+
+/* Banner descriptions */
+
+.home-hero p,
+.about-hero p,
+.contact-hero p {
+    color: #cbd5e1 !important;
+}
+
+/* Section labels */
+
+.home-hero .section-label,
+.about-hero .section-label,
+.contact-hero .section-label {
+    color: #83dcd1 !important;
+}
+
+/* Outline button */
+
+.home-hero .btn-outline {
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+    background: transparent !important;
+}
+
+.home-hero .btn-outline:hover {
+    background: #ffffff !important;
+    color: #102a43 !important;
+}
+
+/* ==========================================
+   CONSISTENT HEADER — ALL PAGES
+   ========================================== */
+
+@media screen and (min-width: 768px) {
+
+    html body .site-header {
+        padding: 0 !important;
+    }
+
+    html body .site-header .header-container {
+        height: 74px !important;
+        min-height: 74px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        align-items: center !important;
+    }
+
+    html body .site-header .brand-logo,
+    html body .site-header .logo {
+        font-size: 27px !important;
+        font-weight: 800 !important;
+        line-height: 1.2 !important;
+    }
+
+    html body .site-header .main-navigation {
+        gap: 30px !important;
+        align-items: center !important;
+    }
+
+    html body .site-header .nav-link {
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.5 !important;
+    }
+
+}
+
+/* header */
+/* ==========================================
+   CLUSTRA — PREMIUM FLOATING HEADER
+   ========================================== */
+
+@media screen and (min-width: 768px) {
+
+    html body .site-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1000;
+        background: #102a43 !important;
+        padding: 12px 24px !important;
+        border: none !important;
+    }
+
+    html body .site-header .header-container {
+        background: #ffffff !important;
+        height: 64px !important;
+        min-height: 64px !important;
+        padding: 0 30px !important;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    html body .site-header .main-navigation {
+        gap: 32px !important;
+    }
+
+    html body .site-header .nav-link {
+        position: relative;
+        padding: 8px 0 !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        color: #102a43 !important;
+        transition: color 0.3s ease;
+    }
+
+    html body .site-header .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: #087f8c;
+        border-radius: 3px;
+        transition: width 0.3s ease;
+    }
+
+    html body .site-header .nav-link:hover,
+    html body .site-header .nav-link.active {
+        color: #087f8c !important;
+    }
+
+    html body .site-header .nav-link:hover::after,
+    html body .site-header .nav-link.active::after {
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header .nav-link,
+    .site-header .nav-link::after {
+        transition: none !important;
+    }
+}
+
+/* breadcrumbs */
+/* Breadcrumb visibility on dark backgrounds */
+
+html body .breadcrumb,
+html body .breadcrumb span,
+html body .industry-breadcrumb,
+html body .industry-breadcrumb span {
+    color: #cbd5e1 !important;
+}
+
+html body .breadcrumb a,
+html body .industry-breadcrumb a {
+    color: #83dcd1 !important;
+}
+
+html body .breadcrumb a:hover,
+html body .industry-breadcrumb a:hover {
+    color: #ffffff !important;
+}
+/* Consistent breadcrumb typography across all pages */
+
+html body .breadcrumb,
+html body .industry-breadcrumb,
+html body .breadcrumb a,
+html body .industry-breadcrumb a,
+html body .breadcrumb span,
+html body .industry-breadcrumb span {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+}
+
+/* ==========================================
+   CLUSTRA — COMMON ANIMATED CONTACT CTA
+   ========================================== */
+
+.home-contact-cta {
+    padding: 40px 0 50px;
+    background: #ffffff;
+}
+
+.home-contact-cta .contact-cta-wrapper {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 38px 48px;
+    background: #102a43;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* CTA Content */
+
+.home-contact-cta .contact-cta-content {
+    position: relative;
+    z-index: 2;
+}
+
+.home-contact-cta .contact-cta-label {
+    display: inline-block;
+    color: #83dcd1;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+}
+
+.home-contact-cta .contact-cta-content h2 {
+    color: #ffffff;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+    margin-bottom: 16px;
+}
+
+.home-contact-cta .contact-cta-content h2 span {
+    display: block;
+    color: #83dcd1;
+}
+
+.home-contact-cta .contact-cta-content p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 24px;
+}
+
+/* Connect With Us Button */
+
+.home-contact-cta .contact-cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 22px;
+    background: #ffffff;
+    color: #102a43;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.home-contact-cta .contact-cta-button:hover {
+    background: #087f8c;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* Remove Button Arrow */
+
+.home-contact-cta .contact-cta-arrow {
+    display: none !important;
+}
+
+/* Animated Graphic */
+
+.home-contact-cta .contact-cta-visual {
+    position: relative;
+    width: 260px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+/* Circular Rings */
+
+.home-contact-cta .cta-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px dashed rgba(131, 220, 209, 0.35);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.home-contact-cta .orbit-one {
+    width: 42%;
+    aspect-ratio: 1;
+}
+
+.home-contact-cta .orbit-two {
+    width: 68%;
+    aspect-ratio: 1;
+}
+
+.home-contact-cta .orbit-three {
+    width: 94%;
+    aspect-ratio: 1;
+}
+
+/* Central Shield */
+
+.home-contact-cta .cta-shield {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 85px;
+    z-index: 4;
+    transform: translate(-50%, -50%);
+    animation: commonShieldFloat 4s ease-in-out infinite;
+}
+
+.home-contact-cta .cta-shield svg {
+    width: 100%;
+    height: auto;
+}
+
+/* Moving Connection Points */
+
+.home-contact-cta .cta-point {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    width: 9px;
+    height: 9px;
+    background: #83dcd1;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(131, 220, 209, 0.12);
+    offset-path: circle(47% at 50% 50%);
+    offset-anchor: center;
+    offset-rotate: 0deg;
+    animation: commonPointOrbit 14s linear infinite;
+    z-index: 3;
+}
+
+.home-contact-cta .point-one {
+    animation-delay: 0s;
+}
+
+.home-contact-cta .point-two {
+    animation-delay: -7s;
+}
+
+.home-contact-cta .point-three {
+    offset-path: circle(34% at 50% 50%);
+    animation-duration: 11s;
+    animation-direction: reverse;
+    animation-delay: 0s;
+}
+
+.home-contact-cta .point-four {
+    offset-path: circle(34% at 50% 50%);
+    animation-duration: 11s;
+    animation-direction: reverse;
+    animation-delay: -5.5s;
+}
+
+/* Animation Keyframes */
+
+@keyframes commonPointOrbit {
+    from {
+        offset-distance: 0%;
+    }
+
+    to {
+        offset-distance: 100%;
+    }
+}
+
+@keyframes commonShieldFloat {
+    0%, 100% {
+        transform: translate(-50%, -50%);
+    }
+
+    50% {
+        transform: translate(-50%, -56%);
+    }
+}
+
+/* Mobile View */
+
+@media screen and (max-width: 767px) {
+
+    .home-contact-cta {
+        padding: 28px 0 36px;
+    }
+
+    .home-contact-cta .contact-cta-wrapper {
+        grid-template-columns: 1fr;
+        padding: 30px 22px;
+        gap: 24px;
+        text-align: center;
+    }
+
+    .home-contact-cta .contact-cta-content h2 {
+        font-size: 28px;
+    }
+
+    .home-contact-cta .contact-cta-content p {
+        font-size: 14px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .home-contact-cta .contact-cta-visual {
+        width: 180px;
+    }
+
+    .home-contact-cta .cta-shield {
+        width: 65px;
+    }
+
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-contact-cta *,
+    .home-contact-cta *::before,
+    .home-contact-cta *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .home-contact-cta .point-two,
+    .home-contact-cta .point-four {
+        offset-distance: 50%;
+    }
+
+    .home-contact-cta .contact-cta-button:hover {
+        transform: none;
+    }
+
+}
+
+/* =========================================
+   COMMON HERO TYPOGRAPHY
+   INDUSTRIES, ABOUT US AND CONTACT US
+   ========================================= */
+
+html body :is(.industries-hero, .about-hero, .contact-hero) {
+    font-family: 'Inter', Arial, sans-serif !important;
+}
+
+/* Uppercase section labels */
+html body :is(.industries-hero, .about-hero, .contact-hero)
+:is(.section-label, .hero-label, .about-section-label,
+     [class$="-label"], [class$="-intro"] > span) {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1.5px !important;
+    line-height: 1.5 !important;
+    text-transform: uppercase !important;
+}
+
+/* Main headings */
+html body :is(.industries-hero, .about-hero, .contact-hero) h1 {
+    font-size: 46px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -1px !important;
+}
+
+/* Highlighted heading text */
+html body :is(.industries-hero, .about-hero, .contact-hero) h1 span {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: inherit !important;
+}
+
+/* Description */
+html body :is(.industries-hero, .about-hero, .contact-hero) p {
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.8 !important;
+    letter-spacing: 0 !important;
+}
+
+/* MOBILE VIEW */
+@media screen and (max-width: 767px) {
+
+    html body :is(.industries-hero, .about-hero, .contact-hero)
+    :is(.section-label, .hero-label, .about-section-label,
+         [class$="-label"], [class$="-intro"] > span) {
+        font-size: 13px !important;
+    }
+
+    html body :is(.industries-hero, .about-hero, .contact-hero) h1 {
+        font-size: 32px !important;
+        letter-spacing: -0.5px !important;
+    }
+
+    html body :is(.industries-hero, .about-hero, .contact-hero) p {
+        font-size: 14px !important;
+    }
+}
+
+/* =========================================
+   GLOBAL — REQUEST A DEMO NAVIGATION BUTTON
+   ========================================= */
+
+html body .main-navigation .nav-demo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #087f8c;
+    color: #ffffff;
+    border: 1px solid #087f8c;
+    border-radius: 6px;
+    padding: 10px 22px;
+    min-height: 42px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+html body .main-navigation .nav-demo-btn:hover {
+    background: #102a43;
+    border-color: #102a43;
+    color: #ffffff;
+}
+
+/* MOBILE VIEW */
+
+@media screen and (max-width: 767px) {
+
+    html body .main-navigation .nav-demo-btn {
+        width: 100%;
+        min-height: 40px;
+        padding: 10px 12px;
+        margin-top: 8px;
+        font-size: 13px;
+    }
+
+}
+/* DESKTOP — CENTER NAVIGATION TITLES */
+@media screen and (min-width: 992px) {
+
+    html body .site-header .header-container {
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    html body .site-header .main-navigation {
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 32px !important;
+        width: max-content !important;
+    }
+
+    html body .site-header .main-navigation .nav-demo-btn {
+        position: absolute !important;
+        left: calc(100% + 32px) !important;
+        white-space: nowrap !important;
+    }
+
+    html body .site-header .main-navigation {
+        position: static !important;
+        transform: none !important;
+        margin: 0 !important;
+    }
+
+    html body .site-header .main-navigation .nav-demo-btn {
+        position: absolute !important;
+        left: auto !important;
+        right: 30px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+    }
+
+    html body .site-header .main-navigation {
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+
+    html body .site-header .main-navigation .nav-demo-btn {
+        position: fixed !important;
+        right: auto !important;
+        left: calc(50% + min(620px, 46vw) - 185px) !important;
+    }
+}
+
+/* DESKTOP — INCREASE NAVIGATION LINK SPACING */
+@media screen and (min-width: 992px) {
+
+    html body .site-header .main-navigation {
+        gap: 42px !important;
+    }
+
+}
+
+/* MOBILE — HAMBURGER AND CLOSE ICON */
+
+@media screen and (max-width: 767px) {
+
+    html body .site-header .menu-toggle {
+        position: relative !important;
+        width: 40px !important;
+        height: 40px !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        cursor: pointer !important;
+    }
+
+    html body .site-header .menu-toggle span {
+        position: absolute !important;
+        left: 8px !important;
+        width: 24px !important;
+        height: 2.5px !important;
+        background: #102a43 !important;
+        border-radius: 3px !important;
+        margin: 0 !important;
+        transform: none !important;
+        transition: transform 0.25s ease,
+                    opacity 0.25s ease !important;
+    }
+
+    .site-header .menu-toggle span:nth-child(1) {
+        top: 12px !important;
+    }
+
+    .site-header .menu-toggle span:nth-child(2) {
+        top: 19px !important;
+    }
+
+    .site-header .menu-toggle span:nth-child(3) {
+        top: 26px !important;
+    }
+
+    /* Open menu — clean X icon */
+
+    html body .site-header .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+        top: 19px !important;
+        transform: rotate(45deg) !important;
+    }
+
+    html body .site-header .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0 !important;
+    }
+
+    html body .site-header .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+        top: 19px !important;
+        transform: rotate(-45deg) !important;
+    }
+}
