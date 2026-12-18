@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Terms &amp; Conditions | CLUSTRA</title>
+
+    <meta name="description"
+      content="Understand the terms, conditions and responsibilities associated with accessing and using the CLUSTRA workforce management platform.">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <link rel="stylesheet" href="/src/styles/variables.css">
+    <link rel="stylesheet" href="/src/styles/reset.css">
+    <link rel="stylesheet" href="/src/styles/typography.css">
+    <link rel="stylesheet" href="/src/styles/global.css">
+    <link rel="stylesheet" href="/src/styles/utilities.css">
+
+    <style>
+
+        /* =====================================
+           TERMS & CONDITIONS — HERO
+        ===================================== */
+
+        .legal-hero {
+            background: #102a43;
+            padding: 24px 0 48px;
+            overflow: hidden;
+        }
+
+        .legal-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .legal-breadcrumb a {
+            color: #83dcd1;
+        }
+
+        .legal-breadcrumb a:hover {
+            color: #ffffff;
+        }
+
+        .legal-hero-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .legal-hero-label {
+            display: block;
+            color: #83dcd1;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        .legal-hero h1 {
+            font-size: 46px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .legal-hero h1 span {
+            display: block;
+            color: #83dcd1;
+        }
+
+        .legal-hero p {
+            color: #cbd5e1;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .legal-document-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #83dcd1;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 24px;
+        }
+
+        .legal-document-label svg {
+            width: 20px;
+            height: 20px;
+        }
+
+
+        /* =====================================
+           AGREEMENT DOCUMENT ANIMATION
+        ===================================== */
+
+        .legal-hero-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .terms-agreement-svg {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            overflow: visible;
+        }
+
+        .terms-paper {
+            animation: termsFloat 6s ease-in-out infinite;
+        }
+
+        .terms-signature {
+            stroke-dasharray: 150;
+            stroke-dashoffset: 150;
+            animation: termsSign 6s ease-in-out infinite;
+        }
+
+        .terms-pen {
+            transform-origin: 265px 230px;
+            animation: termsWrite 6s ease-in-out infinite;
+        }
+
+        .terms-seal {
+            transform-origin: 267px 265px;
+            animation: termsApprove 6s ease-in-out infinite;
+        }
+
+        @keyframes termsFloat {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+
+        }
+
+        @keyframes termsSign {
+
+            0%, 12% {
+                stroke-dashoffset: 150;
+            }
+
+            48%, 90% {
+                stroke-dashoffset: 0;
+            }
+
+            100% {
+                stroke-dashoffset: 150;
+            }
+
+        }
+
+        @keyframes termsWrite {
+
+            0%, 12% {
+                transform: translate(-124px, -10px)
+                           rotate(-10deg);
+            }
+
+            25% {
+                transform: translate(-100px, -19px)
+                           rotate(-5deg);
+            }
+
+            38% {
+                transform: translate(-65px, -12px);
+            }
+
+            48% {
+                transform: translate(-32px, -20px);
+            }
+
+            60%, 100% {
+                transform: translate(0, 0);
+            }
+
+        }
+
+        @keyframes termsApprove {
+
+            0%, 48% {
+                opacity: 0;
+                transform: scale(0.6);
+            }
+
+            60% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+
+            68%, 90% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+        }
+
+
+        /* =====================================
+           MAIN CONTENT LAYOUT
+        ===================================== */
+
+        .legal-main {
+            background: #ffffff;
+            padding: 60px 0;
+        }
+
+        .legal-layout {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 65px;
+            align-items: start;
+        }
+
+
+        /* =====================================
+           STICKY TABLE OF CONTENTS
+        ===================================== */
+
+        .legal-toc {
+            position: sticky;
+            top: 110px;
+            align-self: start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+
+        .legal-toc-heading {
+            color: #102a43;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            margin-bottom: 22px;
+        }
+
+        .legal-toc-toggle {
+            display: none;
+        }
+
+        .legal-toc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-left: 1px solid #e2e8f0;
+        }
+
+        .legal-toc-list li {
+            margin: 0;
+        }
+
+        .legal-toc-list a {
+            display: block;
+            padding: 10px 14px;
+            border-left: 3px solid transparent;
+            margin-left: -1px;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #64748b;
+            transition: color 0.2s ease,
+                        border-color 0.2s ease,
+                        background 0.2s ease;
+        }
+
+        .legal-toc-list a:hover {
+            color: #087f8c;
+            background: #f5f8fa;
+        }
+
+        .legal-toc-list a.active {
+            color: #087f8c;
+            font-weight: 600;
+            border-left-color: #087f8c;
+            background: #e8f5f4;
+        }
+
+
+        /* =====================================
+           TERMS CONTENT
+        ===================================== */
+
+        .legal-content {
+            min-width: 0;
+        }
+
+        .legal-draft-notice {
+            padding: 18px 22px;
+            background: #f5f8fa;
+            border-left: 3px solid #087f8c;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 35px;
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .legal-content-section {
+            padding-bottom: 32px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #e2e8f0;
+            scroll-margin-top: 120px;
+        }
+
+        .legal-content-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .legal-section-number {
+            display: block;
+            color: #087f8c;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .legal-content-section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #102a43;
+            margin-bottom: 18px;
+        }
+
+        .legal-content-section h3 {
+            font-size: 19px;
+            font-weight: 600;
+            color: #102a43;
+            margin: 24px 0 12px;
+        }
+
+        .legal-content-section p {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.9;
+            margin-bottom: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .legal-content-section ul {
+            padding: 0;
+            margin: 15px 0 20px;
+            list-style: none;
+        }
+
+        .legal-content-section li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #475569;
+        }
+
+        .legal-content-section li::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            background: #087f8c;
+            border-radius: 50%;
+        }
+
+        .legal-content-section strong {
+            color: #102a43;
+            font-weight: 600;
+        }
+
+        .legal-content-section a {
+            color: #087f8c;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.25s ease;
+        }
+
+        .legal-content-section a:hover {
+            color: #102a43;
+        }
+
+        .legal-highlight {
+            background: #e8f5f4;
+            padding: 22px;
+            border-radius: 8px;
+            margin: 22px 0;
+        }
+
+        .legal-highlight p {
+            margin: 0;
+        }
+
+
+        /* =====================================
+           DESKTOP NAVBAR
+        ===================================== */
+
+        @media screen and (min-width: 992px) {
+
+            html body .header-container {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                flex-direction: row !important;
+                height: 64px !important;
+            }
+
+            html body .main-navigation {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-end !important;
+                flex-direction: row !important;
+                gap: 32px !important;
+            }
+
+            html body .main-navigation ul {
+                display: flex !important;
+                align-items: center !important;
+                flex-direction: row !important;
+                gap: 32px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            html body .main-navigation a {
+                white-space: nowrap !important;
+            }
+
+        }
+
+
+        /* =====================================
+           TABLET RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 991px) {
+
+            .legal-layout {
+                grid-template-columns: 220px minmax(0, 1fr);
+                gap: 30px;
+            }
+
+            .legal-hero-grid {
+                gap: 30px;
+            }
+
+            .legal-hero h1 {
+                font-size: 38px;
+            }
+
+            .legal-toc-list a {
+                font-size: 13px;
+            }
+
+        }
+
+
+        /* =====================================
+           MOBILE RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 767px) {
+
+            .legal-hero {
+                padding: 20px 0 30px;
+            }
+
+            .legal-breadcrumb {
+                font-size: 13px;
+                margin-bottom: 22px;
+            }
+
+            .legal-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .legal-hero-label {
+                font-size: 13px;
+                margin-bottom: 12px;
+            }
+
+            .legal-hero h1 {
+                font-size: 32px;
+                letter-spacing: -0.5px;
+            }
+
+            .legal-hero p {
+                font-size: 14px;
+            }
+
+            .terms-agreement-svg {
+                max-width: 240px;
+            }
+
+            .legal-main {
+                padding: 30px 0 40px;
+            }
+
+            .legal-layout {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 30px;
+            }
+
+            .legal-toc {
+                position: static;
+                max-height: none;
+                overflow: visible;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                background: #f5f8fa;
+            }
+
+            .legal-toc-heading {
+                display: none;
+            }
+
+            .legal-toc-toggle {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+                padding: 17px 18px;
+                border: none;
+                background: transparent;
+                color: #102a43;
+                font-size: 15px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .legal-toc-toggle svg {
+                width: 18px;
+                height: 18px;
+                transition: transform 0.25s ease;
+            }
+
+            .legal-toc.is-open .legal-toc-toggle svg {
+                transform: rotate(180deg);
+            }
+
+            .legal-toc-list {
+                display: none;
+                margin: 0 16px 16px;
+            }
+
+            .legal-toc.is-open .legal-toc-list {
+                display: block;
+            }
+
+            .legal-content-section {
+                scroll-margin-top: 100px;
+                margin-bottom: 25px;
+                padding-bottom: 25px;
+            }
+
+            .legal-content-section h2 {
+                font-size: 23px;
+            }
+
+            .legal-content-section h3 {
+                font-size: 18px;
+            }
+
+            .legal-content-section p,
+            .legal-content-section li {
+                font-size: 14px;
+                line-height: 1.85;
+            }
+
+            .legal-highlight {
+                padding: 16px;
+            }
+
+            .legal-draft-notice {
+                padding: 15px;
+            }
+
+        }
+
+
+        /* =====================================
+           REDUCED MOTION ACCESSIBILITY
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .terms-paper,
+            .terms-signature,
+            .terms-pen,
+            .terms-seal {
+                animation: none !important;
+            }
+
+            .terms-signature {
+                stroke-dashoffset: 0;
+            }
+
+            .terms-seal {
+                opacity: 1;
+                transform: none;
+            }
+
+        }
+
+        /* TERMS AND CONDITIONS — MOBILE NAVBAR FIX */
+
+@media screen and (max-width: 767px) {
+
+    html body .site-header {
+        position: relative !important;
+        z-index: 9999 !important;
+    }
+
+    html body .site-header .header-container {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        min-height: 64px !important;
+        padding: 10px 20px !important;
+        width: 100% !important;
+    }
+
+    html body .site-header .brand-logo,
+    html body .site-header .logo {
+        font-size: 26px !important;
+        font-weight: 800 !important;
+        color: #102a43 !important;
+        line-height: 1.2 !important;
+    }
+
+    html body .site-header .menu-toggle {
+        display: flex !important;
+        position: relative !important;
+        width: 40px !important;
+        height: 40px !important;
+        background: transparent !important;
+        border: none !important;
+        margin: 0 !important;
+        cursor: pointer !important;
+    }
+
+    html body .site-header .main-navigation {
+        display: none !important;
+        position: absolute !important;
+        top: calc(100% + 8px) !important;
+        right: 16px !important;
+        left: auto !important;
+        transform: none !important;
+        z-index: 9999 !important;
+    }
+
+    html body .site-header .main-navigation.is-open {
+        display: flex !important;
+        flex-direction: column !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <a href="/"
+               class="brand-logo"
+               aria-label="CLUSTRA Home">
+
+                CLUSTRA<span>.</span>
+
+            </a>
+
+            <button class="menu-toggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="main-navigation">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav class="main-navigation"
+                 id="main-navigation"
+                 aria-label="Main navigation">
+
+                <a href="/" class="nav-link">
+                    Home
+                </a>
+
+                <a href="/pages/industries/"
+                   class="nav-link">
+
+                    Industries
+
+                </a>
+
+                <a href="/pages/about/"
+                   class="nav-link">
+
+                    About Us
+
+                </a>
+
+                <a href="/pages/contact/"
+                   class="nav-link">
+
+                    Contact Us
+
+                </a>
+
+                <a href="/pages/contact/?enquiry=demo#contact-form-section"
+                   class="btn nav-demo-btn">
+
+                    Request a Demo
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             TERMS & CONDITIONS HERO
+        ====================================== -->
+
+        <section class="legal-hero">
+
+            <div class="container">
+
+                <nav class="legal-breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="/">Home</a>
+
+                    <span aria-hidden="true">/</span>
+
+                    <span aria-current="page">
+                        Terms &amp; Conditions
+                    </span>
+
+                </nav>
+
+                <div class="legal-hero-grid">
+
+                    <div class="legal-hero-content">
+
+                        <span class="legal-hero-label">
+                            TERMS &amp; CONDITIONS
+                        </span>
+
+                        <h1>
+                            Clear Terms.
+                            <span>Responsible Use.</span>
+                        </h1>
+
+                        <p>
+                            Understand the terms, guidelines and
+                            responsibilities that govern your
+                            access to and use of the CLUSTRA
+                            platform.
+                        </p>
+
+                        <!-- <div class="legal-document-label">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.6"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+
+                                <path d="M14 2v6h6"/>
+
+                                <path d="m9 15 2 2 4-4"/>
+
+                            </svg>
+
+                            Terms &amp; Conditions
+
+                        </div> -->
+
+                    </div>
+
+
+                    <!-- ANIMATED AGREEMENT DOCUMENT -->
+
+                    <div class="legal-hero-visual"
+                         aria-hidden="true">
+
+                        <svg class="terms-agreement-svg"
+                             viewBox="0 0 383 336"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <g class="terms-paper">
+
+                                <!-- Background document -->
+
+                                <rect x="77"
+                                      y="54"
+                                      width="197"
+                                      height="245"
+                                      rx="12"
+                                      fill="#21485e"
+                                      stroke="#568c96"
+                                      transform="rotate(-7 175 176)"/>
+
+                                <!-- Main document -->
+
+                                <rect x="98"
+                                      y="35"
+                                      width="198"
+                                      height="244"
+                                      rx="12"
+                                      fill="#f3f7f9"
+                                      stroke="#dce7ed"/>
+
+                                <!-- Document heading -->
+
+                                <rect x="121"
+                                      y="58"
+                                      width="103"
+                                      height="10"
+                                      rx="5"
+                                      fill="#087f8c"/>
+
+                                <!-- Document text -->
+
+                                <g stroke="#a8bdc8"
+                                   stroke-width="5"
+                                   stroke-linecap="round">
+
+                                    <path d="M124 88H269
+                                             M124 104H269
+                                             M124 119H224
+                                             M124 147H269
+                                             M124 162H269
+                                             M124 178H224
+                                             M124 247H197"/>
+
+                                </g>
+
+                                <!-- Signature line -->
+
+                                <path d="M121 230H273"
+                                      stroke="#a8bdc8"
+                                      stroke-dasharray="4 3"/>
+
+                                <!-- Animated signature -->
+
+                                <path class="terms-signature"
+                                      d="M126 222
+                                         Q148 187 148 208
+                                         Q135 240 160 213
+                                         Q179 190 174 219
+                                         Q188 198 199 217
+                                         L226 211"
+                                      fill="none"
+                                      stroke="#087f8c"
+                                      stroke-width="3"
+                                      stroke-linecap="round"/>
+
+                                <!-- Animated pen -->
+
+                                <g class="terms-pen">
+
+                                    <g transform="rotate(35 265 230)">
+
+                                        <rect x="257"
+                                              y="134"
+                                              width="17"
+                                              height="98"
+                                              rx="6"
+                                              fill="#087f8c"
+                                              stroke="#83dcd1"/>
+
+                                        <rect x="257"
+                                              y="146"
+                                              width="17"
+                                              height="9"
+                                              fill="#83dcd1"/>
+
+                                        <path d="M257 229
+                                                 L265.5 247
+                                                 L274 229Z"
+                                              fill="#83dcd1"/>
+
+                                        <path d="M262 240
+                                                 L265.5 247
+                                                 L269 240Z"
+                                              fill="#102a43"/>
+
+                                    </g>
+
+                                </g>
+
+                                <!-- Approval checkmark -->
+
+                                <g class="terms-seal">
+
+                                    <circle cx="267"
+                                            cy="265"
+                                            r="27"
+                                            fill="#087f8c"
+                                            stroke="#83dcd1"
+                                            stroke-width="2.5"/>
+
+                                    <path d="M253 265
+                                             l10 10
+                                             17-20"
+                                          stroke="#ffffff"
+                                          stroke-width="3.5"
+                                          fill="none"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+
+                                </g>
+
+                            </g>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MAIN TERMS CONTENT
+        ====================================== -->
+
+        <section class="legal-main">
+
+            <div class="container legal-layout">
+
+                <!-- TABLE OF CONTENTS -->
+
+                <aside class="legal-toc">
+
+                    <h2 class="legal-toc-heading">
+                        ON THIS PAGE
+                    </h2>
+
+                    <button type="button"
+                            class="legal-toc-toggle"
+                            aria-expanded="false"
+                            aria-controls="legal-toc-list">
+
+                        Table of Contents
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             aria-hidden="true">
+
+                            <path d="m6 9 6 6 6-6"/>
+
+                        </svg>
+
+                    </button>
+
+                    <nav aria-label="Terms and Conditions contents">
+
+                        <ul class="legal-toc-list"
+                            id="legal-toc-list">
+
+                            <li>
+                                <a href="#acceptance" class="active">
+                                    01. Acceptance of Terms
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#services">
+                                    02. Scope of Services
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#accounts">
+                                    03. Accounts and Authorised Access
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#acceptable-use">
+                                    04. Acceptable Use
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#workforce-tracking">
+                                    05. Workforce Tracking and Responsibilities
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#subscriptions">
+                                    06. Subscriptions and Service Agreements
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#privacy">
+                                    07. Privacy and Data Protection
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#intellectual-property">
+                                    08. Intellectual Property Rights
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#service-conditions">
+                                    09. Service Availability and Liability
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#legal-contact">
+                                    10. Legal Terms, Updates and Contact
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </nav>
+
+                </aside>
+
+
+                <!-- TERMS AND CONDITIONS CONTENT -->
+
+                <article class="legal-content">
+
+                    <!--
+                        REVIEW NOTE:
+                        Proposed terms for the website prototype.
+                        Management and legal approval are required
+                        before publication as binding terms.
+                    -->
+
+
+                    <!-- 01. ACCEPTANCE OF TERMS -->
+
+                    <section class="legal-content-section"
+                             id="acceptance">
+
+                        <span class="legal-section-number">
+                            01 / Overview
+                        </span>
+
+                        <h2>Acceptance of Terms</h2>
+
+                        <p>
+                            These Terms and Conditions outline the
+                            proposed conditions governing access to
+                            and use of the CLUSTRA website, applications
+                            and workforce management services.
+                        </p>
+
+                        <p>
+                            Organisations and authorised users are
+                            expected to review and comply with the
+                            applicable approved terms before accessing
+                            or using CLUSTRA services.
+                        </p>
+
+                        <p>
+                            Where a separate service agreement exists,
+                            the relevant contractual provisions will
+                            govern the services provided to the
+                            customer organisation.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 02. SCOPE OF SERVICES -->
+
+                    <section class="legal-content-section"
+                             id="services">
+
+                        <span class="legal-section-number">
+                            02 / Platform Services
+                        </span>
+
+                        <h2>Scope of Services</h2>
+
+                        <p>
+                            CLUSTRA is a workforce management platform
+                            designed to support employee location
+                            tracking, workforce visibility, workplace
+                            safety and operational coordination.
+                        </p>
+
+                        <p>
+                            The platform aims to help organisations
+                            access relevant workforce information and
+                            make informed operational decisions.
+                        </p>
+
+                        <p>
+                            Available features and service capabilities
+                            may vary depending on the organisation's
+                            requirements, platform configuration and
+                            applicable service agreement.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 03. ACCOUNTS AND AUTHORISED ACCESS -->
+
+                    <section class="legal-content-section"
+                             id="accounts">
+
+                        <span class="legal-section-number">
+                            03 / Account Management
+                        </span>
+
+                        <h2>Accounts and Authorised Access</h2>
+
+                        <p>
+                            Access to restricted platform functionality
+                            should be limited to authorised individuals
+                            within the respective organisation.
+                        </p>
+
+                        <p>Users are expected to:</p>
+
+                        <ul>
+
+                            <li>
+                                Provide accurate and relevant account
+                                information.
+                            </li>
+
+                            <li>
+                                Maintain the confidentiality of their
+                                login credentials.
+                            </li>
+
+                            <li>
+                                Prevent unauthorised access to their
+                                accounts and organisational information.
+                            </li>
+
+                            <li>
+                                Report suspected security incidents
+                                or account misuse promptly.
+                            </li>
+
+                        </ul>
+
+                        <p>
+                            Customer organisations are responsible for
+                            managing appropriate user permissions and
+                            access restrictions within their workforce
+                            environment.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 04. ACCEPTABLE USE -->
+
+                    <section class="legal-content-section"
+                             id="acceptable-use">
+
+                        <span class="legal-section-number">
+                            04 / Platform Usage
+                        </span>
+
+                        <h2>Acceptable Use</h2>
+
+                        <p>
+                            CLUSTRA should be used responsibly and for
+                            legitimate organisational purposes in
+                            accordance with applicable laws and
+                            approved service agreements.
+                        </p>
+
+                        <p>Users must not:</p>
+
+                        <ul>
+
+                            <li>
+                                Attempt to gain unauthorised access
+                                to systems, accounts or information.
+                            </li>
+
+                            <li>
+                                Interfere with the security or normal
+                                operation of the platform.
+                            </li>
+
+                            <li>
+                                Misuse employee information or
+                                workforce location data.
+                            </li>
+
+                            <li>
+                                Introduce malicious software or
+                                harmful content into the platform.
+                            </li>
+
+                            <li>
+                                Use CLUSTRA for unlawful, fraudulent
+                                or harmful activities.
+                            </li>
+
+                        </ul>
+
+                    </section>
+
+
+                    <!-- 05. WORKFORCE TRACKING -->
+
+                    <section class="legal-content-section"
+                             id="workforce-tracking">
+
+                        <span class="legal-section-number">
+                            05 / Organisational Responsibility
+                        </span>
+
+                        <h2>Workforce Tracking and Responsibilities</h2>
+
+                        <p>
+                            Organisations using CLUSTRA are responsible
+                            for ensuring that employee location tracking
+                            and workforce monitoring are conducted for
+                            legitimate and lawful business purposes.
+                        </p>
+
+                        <p>
+                            Organisations should establish appropriate
+                            internal policies, provide relevant employee
+                            notices and obtain consent where legally
+                            required.
+                        </p>
+
+                        <div class="legal-highlight">
+
+                            <p>
+                                <strong>
+                                    Responsible workforce monitoring:
+                                </strong>
+
+                                Employee location information should
+                                be accessed only by authorised
+                                individuals and used in a manner
+                                that respects employee privacy,
+                                dignity and applicable legal rights.
+                            </p>
+
+                        </div>
+
+                        <p>
+                            Workforce information should not be used
+                            for purposes that are incompatible with
+                            the organisation's stated monitoring
+                            policies or applicable legal requirements.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 06. SUBSCRIPTIONS -->
+
+                    <section class="legal-content-section"
+                             id="subscriptions">
+
+                        <span class="legal-section-number">
+                            06 / Commercial Arrangements
+                        </span>
+
+                        <h2>Subscriptions and Service Agreements</h2>
+
+                        <p>
+                            Access to commercial CLUSTRA services may
+                            be subject to a subscription or a separate
+                            service agreement between CLUSTRA and the
+                            customer organisation.
+                        </p>
+
+                        <p>
+                            Applicable fees, billing arrangements,
+                            subscription periods, renewal conditions,
+                            cancellation and refund provisions will
+                            be governed by the relevant approved
+                            commercial agreement.
+                        </p>
+
+                        <p>
+                            Service features and support arrangements
+                            will depend on the agreed scope of services
+                            and the customer's contractual requirements.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 07. PRIVACY -->
+
+                    <section class="legal-content-section"
+                             id="privacy">
+
+                        <span class="legal-section-number">
+                            07 / Information Protection
+                        </span>
+
+                        <h2>Privacy and Data Protection</h2>
+
+                        <p>
+                            The collection, processing and management
+                            of personal information associated with
+                            CLUSTRA services are subject to applicable
+                            data protection requirements and agreed
+                            contractual responsibilities.
+                        </p>
+
+                        <p>
+                            Customer organisations and authorised users
+                            should handle personal and workforce
+                            information responsibly and maintain
+                            appropriate access restrictions.
+                        </p>
+
+                        <p>
+                            For further information about the proposed
+                            handling of personal and workforce
+                            information, please refer to our
+
+                            <a href="/pages/privacy-policy/">
+                                Privacy Policy
+                            </a>.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 08. INTELLECTUAL PROPERTY -->
+
+                    <section class="legal-content-section"
+                             id="intellectual-property">
+
+                        <span class="legal-section-number">
+                            08 / Ownership and Usage Rights
+                        </span>
+
+                        <h2>Intellectual Property Rights</h2>
+
+                        <p>
+                            The CLUSTRA platform, website, branding,
+                            software, designs and associated materials
+                            are subject to applicable intellectual
+                            property rights.
+                        </p>
+
+                        <p>
+                            Users may access and use these materials
+                            only as permitted by the applicable service
+                            agreement, relevant licences and applicable
+                            law.
+                        </p>
+
+                        <p>
+                            Unauthorised copying, modification,
+                            distribution or commercial exploitation
+                            of protected platform materials is
+                            prohibited.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 09. SERVICE AVAILABILITY -->
+
+                    <section class="legal-content-section"
+                             id="service-conditions">
+
+                        <span class="legal-section-number">
+                            09 / Service Conditions
+                        </span>
+
+                        <h2>Service Availability and Liability</h2>
+
+                        <p>
+                            Platform availability may be affected by
+                            scheduled maintenance, connectivity issues,
+                            system updates or circumstances outside
+                            the service provider's reasonable control.
+                        </p>
+
+                        <p>
+                            CLUSTRA is intended to support workforce
+                            management and workplace safety processes.
+                            It should not replace established emergency
+                            procedures, professional judgement or
+                            organisational safety measures.
+                        </p>
+
+                        <p>
+                            Service commitments, limitations of
+                            liability, suspension and termination
+                            conditions are subject to applicable law
+                            and the relevant approved service agreement.
+                        </p>
+
+                    </section>
+
+
+                    <!-- 10. LEGAL TERMS AND CONTACT -->
+
+                    <section class="legal-content-section"
+                             id="legal-contact">
+
+                        <span class="legal-section-number">
+                            10 / Legal Information
+                        </span>
+
+                        <h2>Legal Terms, Updates and Contact</h2>
+
+                        <p>
+                            These Terms and Conditions may be updated
+                            to reflect changes in platform functionality,
+                            business practices or applicable legal
+                            requirements.
+                        </p>
+
+                        <p>
+                            Governing law and dispute resolution
+                            arrangements will be specified in the
+                            applicable approved service agreement,
+                            subject to mandatory legal requirements.
+                        </p>
+
+                        <p>
+                            For questions regarding these terms,
+                            service agreements or CLUSTRA services,
+                            please contact our team through the
+
+                            <a href="/pages/contact/">
+                                Contact Us
+                            </a>
+
+                            page.
+                        </p>
+
+                    </section>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             COMMON CTA SECTION
+        ====================================== -->
+
+        <section class="home-contact-cta">
+
+            <div class="container">
+
+                <div class="contact-cta-wrapper">
+
+                    <div class="contact-cta-content">
+
+                        <span class="contact-cta-label">
+                            LET'S CONNECT
+                        </span>
+
+                        <h2>
+                            Your workplace. Your people.
+                            <span>Our priority.</span>
+                        </h2>
+
+                        <p>
+                            Explore how CLUSTRA can support your
+                            organisation's unique workforce needs.
+                        </p>
+
+                        <a href="/pages/contact/"
+                           class="contact-cta-button">
+
+                            Connect With Us
+
+                        </a>
+
+                    </div>
+
+                    <div class="contact-cta-visual"
+                         aria-hidden="true">
+
+                        <div class="cta-orbit orbit-one"></div>
+                        <div class="cta-orbit orbit-two"></div>
+                        <div class="cta-orbit orbit-three"></div>
+
+                        <div class="cta-point point-one"></div>
+                        <div class="cta-point point-two"></div>
+                        <div class="cta-point point-three"></div>
+                        <div class="cta-point point-four"></div>
+
+                        <div class="cta-shield">
+
+                            <svg viewBox="0 0 100 110"
+                                 fill="none">
+
+                                <path
+                                    d="M50 5L90 21V53C90 78 72 96 50 105C28 96 10 78 10 53V21L50 5Z"
+                                    fill="#087F8C"
+                                    stroke="#83DCD1"
+                                    stroke-width="2"
+                                />
+
+                                <path
+                                    d="M30 54L44 68L71 40"
+                                    stroke="#FFFFFF"
+                                    stroke-width="5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         COMMON FOOTER
+    ====================================== -->
+
+    <div id="site-footer"></div>
+
+    <script type="module" src="/src/main.js"></script>
+
+
+    <!-- =====================================
+         INLINE JAVASCRIPT
+    ====================================== -->
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================
+       TABLE OF CONTENTS
+    ===================================== */
+
+    const toc = document.querySelector(".legal-toc");
+    const tocToggle = document.querySelector(".legal-toc-toggle");
+
+    const tocLinks = Array.from(
+        document.querySelectorAll(".legal-toc-list a")
+    );
+
+    const sections = Array.from(
+        document.querySelectorAll(".legal-content-section")
+    );
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let scrollScheduled = false;
+
+    function closeMobileToc() {
+        if (!toc || !tocToggle) return;
+
+        toc.classList.remove("is-open");
+        tocToggle.setAttribute("aria-expanded", "false");
+    }
+
+    if (toc && tocToggle) {
+
+        tocToggle.addEventListener("click", function () {
+
+            const isOpen = toc.classList.toggle("is-open");
+
+            tocToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+        });
+
+    }
+
+    /* =====================================
+       ACTIVE SECTION HIGHLIGHT
+    ===================================== */
+
+    function setActiveLink(id) {
+
+        tocLinks.forEach(function (link) {
+
+            const isActive =
+                link.getAttribute("href") === "#" + id;
+
+            link.classList.toggle("active", isActive);
+
+            if (isActive) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+
+        });
+
+    }
+
+    /* =====================================
+       SMOOTH SECTION NAVIGATION
+    ===================================== */
+
+    tocLinks.forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            const id = link.getAttribute("href").slice(1);
+            const target = document.getElementById(id);
+
+            if (!target) return;
+
+            event.preventDefault();
+
+            closeMobileToc();
+            setActiveLink(id);
+
+            requestAnimationFrame(function () {
+
+                target.scrollIntoView({
+
+                    behavior: reducedMotion.matches
+                        ? "instant"
+                        : "smooth",
+
+                    block: "start"
+
+                });
+
+            });
+
+            history.replaceState(null, "", "#" + id);
+
+        });
+
+    });
+
+    /* =====================================
+       SCROLL SPY
+    ===================================== */
+
+    function updateActiveSection() {
+
+        let currentSection = sections[0];
+
+        const offset = window.innerWidth <= 767
+            ? 115
+            : 140;
+
+        sections.forEach(function (section) {
+
+            if (section.getBoundingClientRect().top <= offset) {
+                currentSection = section;
+            }
+
+        });
+
+        if (currentSection) {
+            setActiveLink(currentSection.id);
+        }
+
+        scrollScheduled = false;
+
+    }
+
+    window.addEventListener("scroll", function () {
+
+        if (!scrollScheduled) {
+
+            scrollScheduled = true;
+
+            requestAnimationFrame(updateActiveSection);
+
+        }
+
+    }, { passive: true });
+
+    window.addEventListener("resize", updateActiveSection);
+
+    updateActiveSection();
+
+
+    /* =====================================
+       MOBILE HAMBURGER NAVIGATION
+    ===================================== */
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNavigation = document.querySelector(".main-navigation");
+
+    if (menuToggle && mainNavigation) {
+
+        function closeMenu() {
+
+            menuToggle.classList.remove("active");
+
+            mainNavigation.classList.remove(
+                "active",
+                "is-open"
+            );
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+        closeMenu();
+
+        menuToggle.addEventListener("click", function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            const isOpen =
+                menuToggle.getAttribute("aria-expanded") !== "true";
+
+            menuToggle.classList.toggle("active", isOpen);
+
+            mainNavigation.classList.toggle("active", isOpen);
+
+            mainNavigation.classList.toggle("is-open", isOpen);
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+        });
+
+        mainNavigation.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", closeMenu);
+
+        });
+
+        document.addEventListener("click", function (event) {
+
+            if (
+                !mainNavigation.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+
+                closeMenu();
+
+            }
+
+        });
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+
+        });
+
+        window.addEventListener("scroll", function () {
+
+            if (window.innerWidth <= 767) {
+                closeMenu();
+            }
+
+        }, { passive: true });
+
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth >= 992) {
+                closeMenu();
+            }
+
+        });
+
+    }
+
+});
+</script>
+
+
+
+</body>
+
+</html>

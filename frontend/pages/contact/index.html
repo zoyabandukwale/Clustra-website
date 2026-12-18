@@ -8,20 +8,21 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-          content="Contact CLUSTRA to learn more about employee safety, workforce tracking and connected workplaces.">
+   <meta name="description"
+      content="Connect with CLUSTRA to explore workforce tracking and employee safety solutions, discuss your business requirements or request a product demo.">
 
     <meta name="theme-color" content="#102A43">
 
-    <title>Contact Us | CLUSTRA</title>
+    <title>Contact Us &amp; Request a Demo | CLUSTRA</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
     <link rel="stylesheet" href="/src/styles/variables.css">
-<link rel="stylesheet" href="/src/styles/reset.css">
-<link rel="stylesheet" href="/src/styles/typography.css">
-<link rel="stylesheet" href="/src/styles/global.css">
-<link rel="stylesheet" href="/src/styles/utilities.css">
-<link rel="stylesheet" href="/src/components/footer/footer.css">
-<link rel="stylesheet" href="/src/pages/contact/contact.css">
+    <link rel="stylesheet" href="/src/styles/reset.css">
+    <link rel="stylesheet" href="/src/styles/typography.css">
+    <link rel="stylesheet" href="/src/styles/global.css">
+    <link rel="stylesheet" href="/src/styles/utilities.css">
+    <link rel="stylesheet" href="/src/components/footer/footer.css">
+    <link rel="stylesheet" href="/src/pages/contact/contact.css">
 
 </head>
 
@@ -35,7 +36,9 @@
 
             <a href="/" class="brand-logo"
                aria-label="CLUSTRA Home">
+
                 CLUSTRA<span>.</span>
+
             </a>
 
             <button class="menu-toggle"
@@ -58,6 +61,10 @@
                     Home
                 </a>
 
+                <a href="/pages/industries/" class="nav-link">
+                    Industries
+                </a>
+
                 <a href="/pages/about/" class="nav-link">
                     About Us
                 </a>
@@ -65,13 +72,15 @@
                 <a href="/pages/contact/"
                    class="nav-link active"
                    aria-current="page">
+
                     Contact Us
+
                 </a>
 
-                <a href="/pages/login/" class="btn login-btn">
-                    Login
-                    <span aria-hidden="true">&#8599;</span>
-                </a>
+                <a href="/pages/contact/?enquiry=demo#contact-form-section"
+   class="btn nav-demo-btn">
+    Request a Demo
+</a>
 
             </nav>
 
@@ -86,30 +95,36 @@
 
         <section class="contact-hero">
 
-            <div class="container">
+            <div class="contact-banner-container">
 
-                <div class="breadcrumb">
+                <div class="contact-banner-breadcrumb">
 
                     <a href="/">Home</a>
 
-                    <span aria-hidden="true">&rsaquo;</span>
+                    <span>&rsaquo;</span>
 
                     <span>Contact Us</span>
 
                 </div>
 
-                <span class="section-label">
-                    Contact CLUSTRA
-                </span>
+                <div class="contact-banner-content">
 
-                <h1>
-                    Let's start a <span>conversation.</span>
-                </h1>
+                    <span class="section-label">
+                        CONTACT US
+                    </span>
 
-                <p>
-                    Connect with us to learn how CLUSTRA
-                    can support your workplace.
-                </p>
+                    <h1>
+                        Great Solutions Begin With
+                        <span>a Conversation.</span>
+                    </h1>
+
+                    <p>
+                        Connect with our team to explore CLUSTRA,
+                        discuss your business requirements and
+                        discover new possibilities for your workforce.
+                    </p>
+
+                </div>
 
             </div>
 
@@ -140,117 +155,175 @@
                 </div>
 
 
-                <div class="enquiry-grid">
+                <div class="enquiry-open-grid">
 
-                    <!-- General Enquiries -->
+                    <!-- 01 — GENERAL ENQUIRY -->
 
-                    <article class="enquiry-card">
+                    <button type="button"
+                            class="enquiry-option active"
+                            data-enquiry="general"
+                            aria-pressed="true">
 
-                        <div class="enquiry-icon">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="1.7"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-
-                                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
-                                         8.5 8.5 0 0 1-7.6 4.7
-                                         8.4 8.4 0 0 1-3.8-.9
-                                         L3 21l1.9-5.7
-                                         a8.4 8.4 0 0 1-.9-3.8
-                                         8.5 8.5 0 0 1 4.7-7.6
-                                         8.4 8.4 0 0 1 3.8-.9h.5
-                                         a8.5 8.5 0 0 1 8 8z"/>
-
-                            </svg>
-
-                        </div>
-
-                        <h3>General Enquiries</h3>
-
-                        <p>
-                            Learn more about CLUSTRA
-                            and how it can support your workplace.
-                        </p>
-
-                    </article>
-
-
-                    <!-- Business Enquiries -->
-
-                    <article class="enquiry-card">
-
-                        <div class="enquiry-icon">
+                        <span class="enquiry-circle">
 
                             <svg viewBox="0 0 24 24"
                                  fill="none"
                                  stroke="currentColor"
-                                 stroke-width="1.7"
+                                 stroke-width="1.5"
                                  stroke-linecap="round"
                                  stroke-linejoin="round"
                                  aria-hidden="true">
 
-                                <rect x="4" y="3"
-                                      width="12" height="18"
-                                      rx="2"/>
+                                <path d="M21 11a8 8 0 0 1-8 8H9l-5 3
+                                         1-6a8 8 0 1 1 16-5z"/>
 
-                                <path d="M16 9h4v12H4"/>
-
-                                <path d="M8 7h4M8 11h4M8 15h4"/>
+                                <path d="M8 10h8M8 14h5"/>
 
                             </svg>
 
-                        </div>
+                        </span>
 
-                        <h3>Business Enquiries</h3>
+                        <span class="enquiry-option-title">
+                            General Enquiry
+                        </span>
 
-                        <p>
-                            Discuss your organisation's
-                            workforce safety requirements.
-                        </p>
+                        <span class="enquiry-option-description">
+                            Connect with our team for additional
+                            information and general questions.
+                        </span>
 
-                    </article>
+                        <span class="enquiry-action">
+                            Selected &#10003;
+                        </span>
+
+                    </button>
 
 
-                    <!-- Product Information -->
+                    <!-- 02 — PRODUCT ENQUIRY -->
 
-                    <article class="enquiry-card">
+                    <button type="button"
+                            class="enquiry-option"
+                            data-enquiry="product"
+                            aria-pressed="false">
 
-                        <div class="enquiry-icon">
+                        <span class="enquiry-circle">
 
                             <svg viewBox="0 0 24 24"
                                  fill="none"
                                  stroke="currentColor"
-                                 stroke-width="1.7"
+                                 stroke-width="1.5"
                                  stroke-linecap="round"
                                  stroke-linejoin="round"
                                  aria-hidden="true">
 
-                                <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
-
-                                <rect x="3" y="12"
-                                      width="5" height="8"
-                                      rx="2"/>
-
-                                <rect x="16" y="12"
-                                      width="5" height="8"
-                                      rx="2"/>
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 12l10 5 10-5"/>
+                                <path d="M2 17l10 5 10-5"/>
 
                             </svg>
 
-                        </div>
+                        </span>
 
-                        <h3>Product Information</h3>
+                        <span class="enquiry-option-title">
+                            Product Enquiry
+                        </span>
 
-                        <p>
-                            Explore our employee safety
-                            and workforce tracking solution.
-                        </p>
+                        <span class="enquiry-option-description">
+                            Explore CLUSTRA's features and
+                            workforce tracking capabilities.
+                        </span>
 
-                    </article>
+                        <span class="enquiry-action">
+                            Select enquiry &rarr;
+                        </span>
+
+                    </button>
+
+
+                    <!-- 03 — BUSINESS ENQUIRY -->
+
+                    <button type="button"
+                            class="enquiry-option"
+                            data-enquiry="business"
+                            aria-pressed="false">
+
+                        <span class="enquiry-circle">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.5"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <rect x="3" y="3"
+                                      width="12" height="18" rx="2"/>
+
+                                <path d="M15 9h6v12h-6"/>
+                                <path d="M7 7h4M7 11h4M7 15h4"/>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="enquiry-option-title">
+                            Business Enquiry
+                        </span>
+
+                        <span class="enquiry-option-description">
+                            Discuss your organisation's workforce
+                            and operational requirements.
+                        </span>
+
+                        <span class="enquiry-action">
+                            Select enquiry &rarr;
+                        </span>
+
+                    </button>
+
+
+                    <!-- 04 — REQUEST A DEMO -->
+
+                    <button type="button"
+                            class="enquiry-option"
+                            data-enquiry="demo"
+                            aria-pressed="false">
+
+                        <span class="enquiry-circle">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.5"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <rect x="2" y="3"
+                                      width="20" height="14" rx="2"/>
+
+                                <path d="M8 21h8M12 17v4"/>
+                                <path d="M10 7l5 3-5 3z"/>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="enquiry-option-title">
+                            Request a Demo
+                        </span>
+
+                        <span class="enquiry-option-description">
+                            Experience CLUSTRA through a guided
+                            product demonstration.
+                        </span>
+
+                        <span class="enquiry-action">
+                            Select enquiry &rarr;
+                        </span>
+
+                    </button>
 
                 </div>
 
@@ -264,66 +337,207 @@
         <section class="contact-form-section"
                  id="contact-form-section">
 
-            <div class="container">
+            <div class="container contact-conversation-grid">
 
-                <div class="contact-form-card">
+                <!-- LEFT SIDE CONTENT -->
 
-                    <div class="form-heading">
+                <div class="conversation-content conversation-reveal">
 
-                        <h2>Send us a message</h2>
+                    <span class="section-label">
+                        LET'S START A CONVERSATION
+                    </span>
 
-                        <p>
-                            Fill in the details below to
-                            connect with our team.
+                    <h2>
+                        Every workplace is different.
+                        <span>Tell us about yours.</span>
+                    </h2>
+
+                    <p>
+                        Whether you manage a manufacturing facility,
+                        a healthcare organisation or multiple business
+                        locations, understanding your requirements is
+                        the first step towards finding the right
+                        workforce solution.
+                    </p>
+
+                    <div class="conversation-image">
+
+                        <img
+                            src="/assets/images/contact/meeting.jpg"
+                            alt="Business professionals discussing workforce requirements"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="conversation-topics">
+
+                        <h3>What can we discuss?</h3>
+
+                        <ul>
+
+                            <li>
+                                Your existing workforce management process
+                            </li>
+
+                            <li>
+                                Employee location tracking requirements
+                            </li>
+
+                            <li>
+                                Workplace size and operational needs
+                            </li>
+
+                            <li>
+                                Exploring CLUSTRA for your organisation
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE FORM -->
+
+                <div class="contact-form-card conversation-reveal">
+
+                    <!-- COMPACT FORM TABS -->
+
+                    <div class="contact-form-tabs"
+                         role="group"
+                         aria-label="Contact form type">
+
+                        <button type="button"
+                                class="contact-form-tab active"
+                                data-form-type="message"
+                                aria-pressed="true">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 aria-hidden="true">
+
+                                <rect x="3" y="5"
+                                      width="18" height="14" rx="2"/>
+
+                                <path d="m3 7 9 6 9-6"/>
+
+                            </svg>
+
+                            Send Us a Message
+
+                        </button>
+
+                        <button type="button"
+                                class="contact-form-tab"
+                                data-form-type="demo"
+                                aria-pressed="false">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 aria-hidden="true">
+
+                                <rect x="3" y="3"
+                                      width="18" height="14" rx="2"/>
+
+                                <path d="M8 21h8M12 17v4"/>
+                                <path d="m10 7 5 3-5 3z"/>
+
+                            </svg>
+
+                            Request a Demo
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- DYNAMIC FORM HEADING -->
+
+                    <div class="conversation-form-heading">
+
+                        <h2 id="contact-form-title">
+                            Send Us a Message
+                        </h2>
+
+                        <p id="contact-form-description">
+                            Fill in the details below to connect with our team.
                         </p>
 
                     </div>
+
 
                     <form id="contact-form">
 
                         <div class="form-grid">
 
-                            <!-- First Name -->
+                            <!-- AUTOMATIC SUBJECT -->
 
-                            <div class="form-group">
+                            <div class="form-group full-width">
 
-                                <label for="first-name">
-                                    First Name <span>*</span>
+                                <label for="enquiry-subject">
+                                    Subject <span>*</span>
                                 </label>
 
-                                <input
-                                    type="text"
-                                    id="first-name"
-                                    name="firstName"
-                                    placeholder="First name"
-                                    autocomplete="given-name"
-                                    maxlength="80"
-                                    required>
+                                <div class="subject-field">
+
+                                    <input
+                                        type="text"
+                                        id="enquiry-subject"
+                                        name="subject"
+                                        value="General Enquiry"
+                                        readonly
+                                    >
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.7"
+                                         aria-hidden="true">
+
+                                        <rect x="5" y="10"
+                                              width="14" height="11" rx="2"/>
+
+                                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <small class="subject-note">
+                                    Automatically filled based on your selection.
+                                </small>
 
                             </div>
 
 
-                            <!-- Last Name -->
+                            <!-- FULL NAME -->
 
                             <div class="form-group">
 
-                                <label for="last-name">
-                                    Last Name <span>*</span>
+                                <label for="full-name">
+                                    Full Name <span>*</span>
                                 </label>
 
                                 <input
                                     type="text"
-                                    id="last-name"
-                                    name="lastName"
-                                    placeholder="Last name"
-                                    autocomplete="family-name"
-                                    maxlength="80"
-                                    required>
+                                    id="full-name"
+                                    name="fullName"
+                                    placeholder="Full name"
+                                    autocomplete="name"
+                                    maxlength="100"
+                                    required
+                                >
 
                             </div>
 
 
-                            <!-- Email -->
+                            <!-- EMAIL -->
 
                             <div class="form-group">
 
@@ -338,12 +552,34 @@
                                     placeholder="Email address"
                                     autocomplete="email"
                                     maxlength="254"
-                                    required>
+                                    required
+                                >
 
                             </div>
 
 
-                            <!-- Phone -->
+                            <!-- COMPANY -->
+
+                            <div class="form-group">
+
+                                <label for="company">
+                                    Company Name
+                                    <span id="company-required" hidden>*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="company"
+                                    name="company"
+                                    placeholder="Company name"
+                                    autocomplete="organization"
+                                    maxlength="150"
+                                >
+
+                            </div>
+
+
+                            <!-- PHONE -->
 
                             <div class="form-group">
 
@@ -357,33 +593,164 @@
                                     name="phone"
                                     placeholder="Phone number"
                                     autocomplete="tel"
-                                    maxlength="25">
+                                    maxlength="25"
+                                >
 
                             </div>
 
 
-                            <!-- Company -->
+                            <!-- DEMO ONLY: INDUSTRY -->
 
-                            <div class="form-group full-width">
+                            <div class="form-group demo-only" hidden>
 
-                                <label for="company">
-                                    Company Name
+                                <label for="industry">
+                                    Industry <span>*</span>
                                 </label>
 
-                                <input
-                                    type="text"
-                                    id="company"
-                                    name="company"
-                                    placeholder="Your organisation"
-                                    autocomplete="organization"
-                                    maxlength="150">
+                                <select id="industry"
+                                        name="industry"
+                                        disabled>
+
+                                    <option value="">
+                                        Select industry
+                                    </option>
+
+                                    <option value="manufacturing">
+                                        Manufacturing
+                                    </option>
+
+                                    <option value="healthcare">
+                                        Healthcare
+                                    </option>
+
+                                    <option value="construction">
+                                        Construction
+                                    </option>
+
+                                    <option value="logistics">
+                                        Logistics
+                                    </option>
+
+                                    <option value="corporate">
+                                        Corporate
+                                    </option>
+
+                                    <option value="education">
+                                        Education
+                                    </option>
+
+                                    <option value="other">
+                                        Other
+                                    </option>
+
+                                </select>
 
                             </div>
 
 
-                            <!-- Message -->
+                            <!-- DEMO ONLY: ORGANISATION SIZE -->
 
-                            <div class="form-group full-width">
+                            <div class="form-group demo-only" hidden>
+
+                                <label for="organisation-size">
+                                    Organisation Size
+                                </label>
+
+                                <select id="organisation-size"
+                                        name="organisationSize"
+                                        disabled>
+
+                                    <option value="">
+                                        Select size
+                                    </option>
+
+                                    <option value="1-50">
+                                        1–50 employees
+                                    </option>
+
+                                    <option value="51-200">
+                                        51–200 employees
+                                    </option>
+
+                                    <option value="201-500">
+                                        201–500 employees
+                                    </option>
+
+                                    <option value="501-1000">
+                                        501–1,000 employees
+                                    </option>
+
+                                    <option value="1000+">
+                                        More than 1,000 employees
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- DEMO ONLY: INTERESTS -->
+
+                            <div class="form-group full-width demo-only" hidden>
+
+                                <fieldset class="demo-interests">
+
+                                    <legend>
+                                        What would you like to explore?
+                                    </legend>
+
+                                    <label class="demo-checkbox">
+
+                                        <input type="checkbox"
+                                               name="demoInterests"
+                                               value="employee-location-tracking"
+                                               disabled>
+
+                                        Employee Location Tracking
+
+                                    </label>
+
+                                    <label class="demo-checkbox">
+
+                                        <input type="checkbox"
+                                               name="demoInterests"
+                                               value="workforce-management"
+                                               disabled>
+
+                                        Workforce Management
+
+                                    </label>
+
+                                    <label class="demo-checkbox">
+
+                                        <input type="checkbox"
+                                               name="demoInterests"
+                                               value="workplace-safety"
+                                               disabled>
+
+                                        Workplace Safety
+
+                                    </label>
+
+                                    <label class="demo-checkbox">
+
+                                        <input type="checkbox"
+                                               name="demoInterests"
+                                               value="platform-overview"
+                                               disabled>
+
+                                        Complete Platform Overview
+
+                                    </label>
+
+                                </fieldset>
+
+                            </div>
+
+
+                            <!-- NORMAL MESSAGE -->
+
+                            <div class="form-group full-width message-only">
 
                                 <label for="message">
                                     Message <span>*</span>
@@ -392,23 +759,46 @@
                                 <textarea
                                     id="message"
                                     name="message"
-                                    rows="5"
+                                    rows="4"
                                     maxlength="2000"
-                                    placeholder="How can we help you?"
-                                    required></textarea>
+                                    placeholder="Enter your message here..."
+                                    required
+                                ></textarea>
 
                             </div>
 
 
-                            <!-- Submit Button -->
+                            <!-- DEMO ADDITIONAL REQUIREMENTS -->
+
+                            <div class="form-group full-width demo-only" hidden>
+
+                                <label for="demo-requirements">
+                                    Additional Requirements
+                                </label>
+
+                                <textarea
+                                    id="demo-requirements"
+                                    name="demoRequirements"
+                                    rows="4"
+                                    maxlength="2000"
+                                    placeholder="Tell us about your demonstration requirements..."
+                                    disabled
+                                ></textarea>
+
+                            </div>
+
+
+                            <!-- SUBMIT BUTTON -->
 
                             <div class="form-group full-width">
 
-                                <button
-                                    type="submit"
-                                    class="btn btn-primary submit-btn">
+                                <button type="submit"
+                                        class="btn btn-primary submit-btn">
 
-                                    Send Message
+                                    <span id="contact-submit-text">
+                                        Send Message
+                                    </span>
+
                                     <span aria-hidden="true">&rarr;</span>
 
                                 </button>
@@ -420,11 +810,10 @@
                         <p class="form-note">
                             * Required fields
                         </p>
-
+<!-- 
                         <p class="prototype-note">
-                            Prototype form — messages are not
-                            sent or stored at this stage.
-                        </p>
+                            Prototype form — information is not sent or stored.
+                        </p> -->
 
                         <div id="form-status"
                              class="form-status"
@@ -444,7 +833,7 @@
 
         <!-- ================= CTA BANNER ================= -->
 
-        <section class="contact-cta">
+        <!-- <section class="contact-cta">
 
             <div class="container">
 
@@ -474,7 +863,300 @@
 
             </div>
 
-        </section>
+        </section> -->
+
+        <!-- ================= CTA BANNER ================= -->
+
+<section class="contact-discover-cta">
+
+    <div class="container">
+
+        <div class="discover-cta-wrapper">
+
+            <!-- LEFT CONTENT -->
+
+            <div class="discover-cta-content">
+
+                <span class="discover-cta-label">
+                    DISCOVER MORE ABOUT CLUSTRA
+                </span>
+
+                <h2>
+                    Get to Know the Platform.
+                    <span>Discover the Purpose Behind It.</span>
+                </h2>
+
+                <p>
+                    Explore our approach to employee location
+                    tracking, workforce management and workplace
+                    safety. Learn what drives CLUSTRA and how
+                    it can support your organisation.
+                </p>
+
+                <div class="discover-cta-buttons">
+
+                    <a href="/pages/about/"
+                       class="discover-btn discover-btn-primary">
+
+                        About CLUSTRA
+
+                    </a>
+
+                    <a href="/"
+                       class="discover-btn discover-btn-outline">
+
+                        Explore Platform
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT ANIMATED DASHBOARD -->
+
+            <div class="discover-dashboard-visual">
+
+                <svg viewBox="0 0 340 220"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="img"
+                     aria-label="Conceptual CLUSTRA workforce dashboard illustration">
+
+                    <!-- DASHBOARD FRAME -->
+
+                    <rect x="42" y="30"
+                          width="256" height="160"
+                          rx="12"
+                          fill="#193b55"
+                          stroke="#507887"/>
+
+                    <path d="M42 54H298"
+                          stroke="#507887"/>
+
+                    <!-- WINDOW CONTROLS -->
+
+                    <circle cx="54" cy="42" r="3"
+                            fill="#83dcd1"/>
+
+                    <circle cx="64" cy="42" r="3"
+                            fill="#83dcd1"/>
+
+                    <circle cx="74" cy="42" r="3"
+                            fill="#83dcd1"/>
+
+
+                    <!-- SIDEBAR -->
+
+                    <rect x="55" y="67"
+                          width="65" height="110"
+                          rx="5"
+                          fill="#102a43"/>
+
+                    <g fill="#83dcd1" opacity="0.4">
+
+                        <rect x="65" y="83"
+                              width="43" height="5" rx="2"/>
+
+                        <rect x="65" y="102"
+                              width="43" height="5" rx="2"/>
+
+                        <rect x="65" y="121"
+                              width="43" height="5" rx="2"/>
+
+                        <rect x="65" y="140"
+                              width="43" height="5" rx="2"/>
+
+                        <rect x="65" y="159"
+                              width="43" height="5" rx="2"/>
+
+                    </g>
+
+
+                    <!-- DASHBOARD INFORMATION CARD 1 -->
+
+                    <rect x="132" y="67"
+                          width="72" height="42"
+                          rx="5"
+                          fill="#245169"/>
+
+                    <rect x="141" y="77"
+                          width="38" height="4"
+                          rx="2"
+                          fill="#83dcd1"/>
+
+                    <rect x="141" y="88"
+                          width="24" height="10"
+                          rx="2"
+                          fill="#ffffff"
+                          opacity="0.8"/>
+
+
+                    <!-- DASHBOARD INFORMATION CARD 2 -->
+
+                    <rect x="213" y="67"
+                          width="72" height="42"
+                          rx="5"
+                          fill="#245169"/>
+
+                    <rect x="222" y="77"
+                          width="38" height="4"
+                          rx="2"
+                          fill="#83dcd1"/>
+
+                    <rect x="222" y="88"
+                          width="24" height="10"
+                          rx="2"
+                          fill="#ffffff"
+                          opacity="0.8"/>
+
+
+                    <!-- CHART BACKGROUND -->
+
+                    <rect x="132" y="120"
+                          width="153" height="57"
+                          rx="5"
+                          fill="#102a43"/>
+
+                    <!-- CHART GRID -->
+
+                    <g stroke="#83dcd1"
+                       stroke-width="0.5"
+                       opacity="0.12">
+
+                        <path d="M140 135H277"/>
+                        <path d="M140 150H277"/>
+                        <path d="M140 168H277"/>
+
+                    </g>
+
+
+                    <!-- ANIMATED CHART BARS -->
+
+                    <rect class="discover-chart-bar bar-1"
+                          x="142" y="148"
+                          width="10" height="20"
+                          rx="2"
+                          fill="#14b8a6"/>
+
+                    <rect class="discover-chart-bar bar-2"
+                          x="159" y="134"
+                          width="10" height="34"
+                          rx="2"
+                          fill="#83dcd1"/>
+
+                    <rect class="discover-chart-bar bar-3"
+                          x="176" y="142"
+                          width="10" height="26"
+                          rx="2"
+                          fill="#14b8a6"/>
+
+                    <rect class="discover-chart-bar bar-4"
+                          x="193" y="126"
+                          width="10" height="42"
+                          rx="2"
+                          fill="#83dcd1"/>
+
+                    <rect class="discover-chart-bar bar-5"
+                          x="210" y="137"
+                          width="10" height="31"
+                          rx="2"
+                          fill="#14b8a6"/>
+
+                    <rect class="discover-chart-bar bar-6"
+                          x="227" y="123"
+                          width="10" height="45"
+                          rx="2"
+                          fill="#83dcd1"/>
+
+                    <rect class="discover-chart-bar bar-7"
+                          x="244" y="131"
+                          width="10" height="37"
+                          rx="2"
+                          fill="#14b8a6"/>
+
+                    <rect class="discover-chart-bar bar-8"
+                          x="261" y="119"
+                          width="10" height="49"
+                          rx="2"
+                          fill="#83dcd1"/>
+
+
+                    <!-- FLOATING CONNECTED CARD -->
+
+                    <g class="discover-floating-card connected-card">
+
+                        <rect x="8" y="76"
+                              width="90" height="36"
+                              rx="7"
+                              fill="#ffffff"/>
+
+                        <circle cx="23" cy="94"
+                                r="7"
+                                fill="#087f8c"/>
+
+                        <path d="M19 94L22 97L27 91"
+                              stroke="#ffffff"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              fill="none"/>
+
+                        <text x="34" y="97"
+                              font-size="9"
+                              font-weight="600"
+                              fill="#102a43">
+
+                            Connected
+
+                        </text>
+
+                    </g>
+
+
+                    <!-- FLOATING WORKFORCE CARD -->
+
+                    <g class="discover-floating-card workforce-card">
+
+                        <rect x="235" y="145"
+                              width="98" height="36"
+                              rx="7"
+                              fill="#e8f5f4"/>
+
+                        <!-- PEOPLE ICON -->
+
+                        <g stroke="#087f8c"
+                           stroke-width="1.3"
+                           stroke-linecap="round"
+                           fill="none">
+
+                            <circle cx="250" cy="158" r="3"/>
+
+                            <path d="M244 169V166
+                                     Q250 160 256 166V169"/>
+
+                        </g>
+
+                        <text x="264" y="166"
+                              font-size="10"
+                              font-weight="600"
+                              fill="#087f8c">
+
+                            Workforce
+
+                        </text>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
     </main>
 
