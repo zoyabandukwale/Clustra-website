@@ -1047,3 +1047,4033 @@
         min-width: 0 !important;
     }
 }
+
+
+/* =========================================
+   VERSION 3 — INDUSTRIES MOVING GALLERY HERO
+   ========================================= */
+
+.industries-hero.industries-gallery-hero {
+    position: relative;
+
+    padding: 65px 0 40px;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+
+        ellipse at center bottom,
+
+        #164451 0%,
+
+        #102a43 70%
+
+    ) !important;
+}
+
+
+/* =========================================
+   CENTRED HERO CONTENT
+   ========================================= */
+
+.industries-gallery-hero .industries-hero-content {
+
+    width: 100%;
+
+    max-width: 950px;
+
+    margin: 0 auto;
+
+    padding: 0;
+
+    text-align: center;
+}
+
+.industries-gallery-hero .section-label {
+
+    display: inline-block;
+
+    color: #83dcd1 !important;
+
+    animation: industryHeroEntrance
+        0.65s ease both;
+}
+
+.industries-gallery-hero .industries-hero-content h1 {
+
+    color: #ffffff !important;
+
+    margin: 18px 0;
+
+    animation: industryHeroEntrance
+        0.8s ease 0.1s both;
+}
+
+.industries-gallery-hero .industries-hero-content h1 span {
+
+    display: block;
+
+    color: #83dcd1 !important;
+}
+
+.industries-gallery-hero .industries-hero-content p {
+
+    max-width: 740px;
+
+    margin: 0 auto;
+
+    color: #c5d9e3 !important;
+
+    line-height: 1.8;
+
+    animation: industryHeroEntrance
+        0.8s ease 0.2s both;
+}
+
+@keyframes industryHeroEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   MOVING GALLERY CONTAINER
+   ========================================= */
+
+.industries-moving-gallery {
+
+    position: relative;
+
+    width: 100%;
+
+    margin-top: 40px;
+
+    overflow: hidden;
+
+    mask-image: linear-gradient(
+
+        to right,
+
+        transparent 0%,
+
+        #000000 7%,
+
+        #000000 93%,
+
+        transparent 100%
+
+    );
+
+}
+
+
+/* =========================================
+   CONTINUOUS GALLERY TRACK
+   ========================================= */
+
+.industries-gallery-track {
+
+    display: flex;
+
+    width: max-content;
+
+    animation: industryGalleryMove
+        26s linear infinite;
+
+}
+
+.industries-gallery-group {
+
+    display: flex;
+
+    flex-shrink: 0;
+
+    gap: 18px;
+
+    padding-right: 18px;
+
+}
+
+
+/* =========================================
+   INDUSTRY IMAGE CARDS
+   ========================================= */
+
+.industries-gallery-item {
+
+    position: relative;
+
+    flex-shrink: 0;
+
+    width: 260px;
+    height: 175px;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(
+        255, 255, 255, 0.15
+    );
+
+    background: #193d50;
+}
+
+.industries-gallery-item img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+
+/* =========================================
+   INDUSTRY IMAGE LABELS
+   ========================================= */
+
+.industries-gallery-item span {
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    padding: 30px 15px 14px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: center;
+
+    background: linear-gradient(
+
+        to top,
+
+        rgba(16, 42, 67, 0.95),
+
+        transparent
+
+    );
+
+}
+
+
+/* =========================================
+   CONTINUOUS SLIDING ANIMATION
+   ========================================= */
+
+@keyframes industryGalleryMove {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* Pause when interacting with the gallery */
+
+.industries-moving-gallery:hover
+.industries-gallery-track,
+
+.industries-moving-gallery:focus-within
+.industries-gallery-track {
+
+    animation-play-state: paused;
+
+}
+
+@media (hover: hover) {
+
+    .industries-gallery-item:hover img {
+
+        transform: scale(1.06);
+
+    }
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+   ========================================= */
+
+@media screen and (max-width: 991px) {
+
+    .industries-gallery-item {
+
+        width: 220px;
+        height: 150px;
+
+    }
+
+    .industries-gallery-group {
+
+        gap: 14px;
+        padding-right: 14px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media screen and (max-width: 767px) {
+
+    .industries-hero.industries-gallery-hero {
+
+        padding: 42px 0 28px;
+
+    }
+
+    .industries-gallery-hero
+    .industries-hero-content h1 {
+
+        font-size: 30px;
+        line-height: 1.25;
+
+    }
+
+    .industries-gallery-hero
+    .industries-hero-content p {
+
+        font-size: 14px;
+        line-height: 1.7;
+
+    }
+
+    .industries-moving-gallery {
+
+        margin-top: 28px;
+
+        mask-image: linear-gradient(
+
+            to right,
+
+            transparent,
+
+            #000000 4%,
+
+            #000000 96%,
+
+            transparent
+
+        );
+
+    }
+
+    .industries-gallery-item {
+
+        width: 170px;
+        height: 125px;
+
+        border-radius: 8px;
+
+    }
+
+    .industries-gallery-group {
+
+        gap: 10px;
+        padding-right: 10px;
+
+    }
+
+    .industries-gallery-item span {
+
+        font-size: 12px;
+
+        padding: 20px 8px 10px;
+
+    }
+
+    .industries-gallery-track {
+
+        animation-duration: 22s;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .industries-gallery-track {
+
+        animation: none !important;
+
+        transform: none !important;
+
+    }
+
+    .industries-moving-gallery {
+
+        overflow-x: auto;
+
+        mask-image: none;
+
+    }
+
+    .industries-gallery-group[aria-hidden="true"] {
+
+        display: none;
+
+    }
+
+    .industries-gallery-hero .section-label,
+    .industries-gallery-hero .industries-hero-content h1,
+    .industries-gallery-hero .industries-hero-content p {
+
+        animation: none !important;
+
+    }
+
+}
+
+/* ==========================================
+   INDUSTRY GALLERY — CLICKABLE IMAGES
+   ========================================== */
+
+.industries-gallery-item {
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.industries-gallery-item img {
+    transition: filter 0.3s ease;
+}
+
+.industries-gallery-item:hover img {
+    filter: brightness(1.08);
+}
+
+.industries-gallery-item:focus-visible {
+    outline: 2px solid #83dcd1;
+    outline-offset: -3px;
+}
+
+
+/* ==========================================
+   INDUSTRY CARDS — ADVANCED SCROLL REVEAL
+   ========================================== */
+
+.industry-card.industry-reveal {
+    opacity: 0;
+    transform: translateX(-28px);
+
+    transition:
+        opacity 0.45s ease,
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease,
+        outline-color 0.3s ease;
+}
+
+.industry-card.industry-reveal:nth-child(even) {
+    transform: translateX(28px);
+}
+
+.industry-card.industry-reveal.is-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+
+/* ==========================================
+   INDUSTRY CARD — IMAGE HOVER
+   ========================================== */
+
+.industry-card {
+    scroll-margin-top: 110px;
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+}
+
+.industry-card-image {
+    overflow: hidden;
+}
+
+.industry-card-image img {
+    transition: transform 0.45s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .industry-card:hover .industry-card-image img {
+        transform: scale(1.06);
+    }
+
+    .industry-card:hover {
+        box-shadow: 0 12px 30px rgba(8, 127, 140, 0.15);
+    }
+
+}
+
+
+/* ==========================================
+   SELECTED INDUSTRY HIGHLIGHT
+   ========================================== */
+
+.industry-card.is-selected-industry {
+    outline-color: #087f8c;
+    box-shadow: 0 0 24px rgba(8, 127, 140, 0.22);
+}
+
+.industry-card.is-selected-industry .industry-learn-more {
+    color: #087f8c;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 767px) {
+
+    .industry-card.industry-reveal,
+    .industry-card.industry-reveal:nth-child(even) {
+        transform: translateY(20px);
+    }
+
+    .industry-card.industry-reveal.is-visible {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    .industry-card.is-selected-industry {
+        outline-offset: 2px;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .industry-card.industry-reveal,
+    .industry-card.industry-reveal:nth-child(even) {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .industry-card-image img {
+        transition: none;
+    }
+
+}
+
+/* ==========================================
+   INDUSTRIES — SEAMLESS INFINITE GALLERY
+   ========================================== */
+
+.industries-moving-gallery {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    --gallery-gap: 18px;
+}
+
+.industries-gallery-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    justify-content: flex-start !important;
+    width: max-content !important;
+    max-width: none !important;
+    gap: 0 !important;
+    margin: 0;
+    padding: 0;
+
+    animation: continuousIndustryGallery 22s linear infinite !important;
+
+    will-change: transform;
+}
+
+.industries-gallery-group {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    justify-content: flex-start !important;
+
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    gap: var(--gallery-gap) !important;
+    padding: 0 var(--gallery-gap) 0 0;
+    margin: 0;
+
+    transform: none !important;
+    animation: none !important;
+}
+
+.industries-gallery-item {
+    position: relative;
+    display: block !important;
+
+    flex: 0 0 auto !important;
+
+    width: max(260px, 17vw) !important;
+    height: 215px !important;
+
+    margin: 0 !important;
+
+    border-radius: 16px;
+    overflow: hidden;
+
+    transform: none !important;
+    animation: none !important;
+
+    cursor: pointer;
+}
+
+.industries-gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* CONTINUOUS SLIDING */
+
+@keyframes continuousIndustryGallery {
+
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+
+}
+
+
+/* PAUSE FOR KEYBOARD NAVIGATION */
+
+.industries-moving-gallery:focus-within
+.industries-gallery-track {
+    animation-play-state: paused !important;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 767px) {
+
+    .industries-moving-gallery {
+        --gallery-gap: 12px;
+    }
+
+    .industries-gallery-item {
+        width: 180px !important;
+        height: 135px !important;
+        border-radius: 12px;
+    }
+
+    .industries-gallery-track {
+        animation-duration: 18s !important;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .industries-moving-gallery {
+        overflow-x: auto;
+    }
+
+    .industries-gallery-track {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .industries-gallery-group[aria-hidden="true"] {
+        display: none !important;
+    }
+
+}
+
+
+/* ==========================================
+   INDUSTRIES — WIDER CARD LAYOUT
+   ========================================== */
+
+.industries-section {
+    background:
+        radial-gradient(
+            ellipse at left center,
+            rgba(8, 127, 140, 0.055),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at right center,
+            rgba(8, 127, 140, 0.055),
+            transparent 40%
+        ),
+        #ffffff;
+}
+
+
+/* DESKTOP AND LARGE SCREENS */
+
+@media (min-width: 1200px) {
+
+    .industries-section > .container {
+        width: calc(100% - 80px);
+        max-width: 1440px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .industries-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .industry-card-image {
+        height: 245px;
+    }
+
+    .industries-section {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+}
+
+/* ==========================================
+   UNDERSTANDING THE INDUSTRY — VERSION 2
+   ========================================== */
+
+.industry-overview-v2 {
+    position: relative;
+    overflow: hidden;
+
+    padding: 65px 0;
+
+    background: radial-gradient(
+        ellipse at right center,
+        rgba(8, 127, 140, 0.065),
+        transparent 65%
+    ), #ffffff;
+}
+
+
+/* SECTION HEADER */
+
+.overview-v2-header {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+
+    gap: 65px;
+    margin-bottom: 52px;
+}
+
+.overview-v2-heading h2 {
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+
+    color: #102a43;
+
+    margin: 8px 0 0;
+}
+
+.overview-v2-description p {
+    margin: 0;
+    line-height: 1.85;
+}
+
+
+/* CONNECTED CHALLENGE LAYOUT */
+
+.overview-v2-challenges {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 34px;
+
+    padding-top: 28px;
+}
+
+
+/* HORIZONTAL CONNECTING LINE */
+
+.overview-v2-challenges::before {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    background: linear-gradient(
+        to right,
+        #087f8c,
+        #83dcd1
+    );
+
+    transform-origin: left center;
+}
+
+
+/* CHALLENGE CONTENT */
+
+.overview-v2-challenge {
+    position: relative;
+    min-width: 0;
+}
+
+.overview-v2-challenge h3 {
+    font-size: 19px;
+    line-height: 1.4;
+
+    color: #102a43;
+
+    margin: 0 0 12px;
+
+    transition: color 0.25s ease;
+}
+
+.overview-v2-challenge p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* CONNECTION POINTS */
+
+.overview-v2-point {
+    position: absolute;
+
+    top: -34px;
+    left: 0;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+    background: #087f8c;
+    border: 2px solid #ffffff;
+
+    box-shadow: 0 0 0 4px rgba(
+        8, 127, 140, 0.15
+    );
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* SUBTLE HOVER EFFECT */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .overview-v2-challenge:hover h3 {
+        color: #087f8c;
+    }
+
+    .overview-v2-challenge:hover .overview-v2-point {
+        background: #83dcd1;
+
+        box-shadow: 0 0 0 7px rgba(
+            8, 127, 140, 0.15
+        );
+    }
+
+}
+
+
+/* ==========================================
+   SCROLL ANIMATIONS
+   ========================================== */
+
+.overview-v2-animation-ready .overview-v2-heading {
+    opacity: 0;
+    transform: translateX(-24px);
+
+    transition:
+        opacity 0.45s ease,
+        transform 0.55s ease;
+}
+
+.overview-v2-animation-ready .overview-v2-description {
+    opacity: 0;
+    transform: translateX(24px);
+
+    transition:
+        opacity 0.45s ease,
+        transform 0.55s ease;
+}
+
+.overview-v2-animation-ready
+.overview-v2-header.is-overview-visible
+.overview-v2-heading,
+
+.overview-v2-animation-ready
+.overview-v2-header.is-overview-visible
+.overview-v2-description {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* CONNECTING LINE ANIMATION */
+
+.overview-v2-animation-ready
+.overview-v2-challenges::before {
+    transform: scaleX(0);
+    transition: transform 0.65s ease;
+}
+
+.overview-v2-animation-ready
+.overview-v2-challenges.is-overview-visible::before {
+    transform: scaleX(1);
+}
+
+
+/* SEQUENTIAL CHALLENGE REVEAL */
+
+.overview-v2-animation-ready .overview-v2-challenge {
+    opacity: 0;
+    transform: translateY(16px);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.5s ease;
+}
+
+.overview-v2-animation-ready
+.overview-v2-challenges.is-overview-visible
+.overview-v2-challenge {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition-delay: var(--challenge-delay, 0ms);
+}
+
+
+/* ==========================================
+   LARGE SCREEN RESPONSIVENESS
+   ========================================== */
+
+@media (min-width: 1200px) {
+
+    .industry-overview-v2 > .container {
+        width: calc(100% - 80px);
+        max-width: 1440px;
+        margin-inline: auto;
+        padding-inline: 16px;
+    }
+
+}
+
+
+/* ==========================================
+   TABLET
+   ========================================== */
+
+@media (max-width: 1024px) {
+
+    .overview-v2-header {
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .overview-v2-challenges {
+        gap: 22px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE — VERTICAL CONNECTED LAYOUT
+   ========================================== */
+
+@media (max-width: 767px) {
+
+    .industry-overview-v2 {
+        padding: 38px 0;
+    }
+
+    .overview-v2-header {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 30px;
+    }
+
+    .overview-v2-heading h2 {
+        font-size: 27px;
+        line-height: 1.3;
+    }
+
+    .overview-v2-challenges {
+        grid-template-columns: 1fr;
+
+        padding: 0 0 0 26px;
+        gap: 27px;
+    }
+
+    .overview-v2-challenges::before {
+        top: 5px;
+        bottom: 5px;
+        left: 6px;
+        right: auto;
+
+        height: auto;
+        width: 2px;
+
+        transform-origin: top center;
+    }
+
+    .overview-v2-point {
+        top: 6px;
+        left: -26px;
+
+        width: 14px;
+        height: 14px;
+    }
+
+    .overview-v2-challenge h3 {
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .overview-v2-challenge p {
+        font-size: 14px;
+    }
+
+    .overview-v2-animation-ready
+    .overview-v2-challenges::before {
+        transform: scaleY(0);
+    }
+
+    .overview-v2-animation-ready
+    .overview-v2-challenges.is-overview-visible::before {
+        transform: scaleY(1);
+    }
+
+    .overview-v2-animation-ready .overview-v2-heading,
+    .overview-v2-animation-ready .overview-v2-description {
+        transform: translateY(14px);
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .industry-overview-v2 *,
+    .industry-overview-v2 *::before {
+
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+
+    }
+
+}
+
+/* ==========================================
+   CLUSTRA IN ACTION — INTERACTIVE MAP
+   ========================================== */
+
+.app-map-section {
+    position: relative;
+    overflow: hidden;
+
+    padding: 65px 0;
+
+    background: radial-gradient(
+        ellipse at right bottom,
+        #164451,
+        #102a43 70%
+    );
+}
+
+
+/* SECTION HEADING */
+
+.app-map-heading {
+    max-width: 850px;
+
+    margin: 0 auto 38px;
+
+    text-align: center;
+}
+
+.app-map-label {
+    display: inline-block;
+
+    color: #83dcd1;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 14px;
+}
+
+.app-map-heading h2 {
+    color: #ffffff;
+
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.25;
+
+    margin: 0 0 16px;
+}
+
+#industry-detail-view .app-map-section p {
+    color: #c5d9e3;
+    line-height: 1.8;
+}
+
+
+/* MAIN LAYOUT */
+
+.app-map-layout {
+    display: grid;
+
+    grid-template-columns: 1.15fr 1fr;
+
+    align-items: center;
+
+    gap: 38px;
+}
+
+.app-map-visual,
+.app-map-content {
+    min-width: 0;
+}
+
+
+/* ==========================================
+   INTERACTIVE MAP
+   ========================================== */
+
+.app-map-frame {
+    background: rgba(11, 33, 49, 0.7);
+
+    border: 1px solid #416676;
+    border-radius: 16px;
+
+    padding: 16px;
+    overflow: hidden;
+}
+
+.app-workplace-map {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+.app-map-outline {
+    fill: #102a43;
+
+    stroke: #416676;
+    stroke-width: 1.5;
+}
+
+.app-zone-area {
+    fill: #193c50;
+
+    stroke: #426b7a;
+    stroke-width: 1;
+
+    transition:
+        fill 0.4s ease,
+        stroke 0.4s ease;
+}
+
+.app-map-zone.is-active .app-zone-area {
+    fill: #087f8c;
+
+    stroke: #83dcd1;
+    stroke-width: 1.5;
+}
+
+.app-zone-label {
+    fill: #c5d9e3;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.app-map-zone.is-active .app-zone-label {
+    fill: #ffffff;
+}
+
+.app-zone-object {
+    fill: rgba(131, 220, 209, 0.12);
+
+    stroke: rgba(131, 220, 209, 0.25);
+    stroke-width: 1;
+}
+
+
+/* ANIMATED NETWORK LINE */
+
+.app-map-connection {
+    fill: none;
+
+    stroke: #83dcd1;
+    stroke-width: 1.5;
+
+    stroke-dasharray: 5 7;
+
+    opacity: 0.65;
+
+    animation: appConnectionFlow 1.6s linear infinite;
+}
+
+@keyframes appConnectionFlow {
+
+    to {
+        stroke-dashoffset: -24;
+    }
+
+}
+
+.app-map-fixed-point {
+    fill: #83dcd1;
+    opacity: 0.6;
+}
+
+
+/* MOVING LOCATION MARKER */
+
+.app-map-marker {
+    transition: transform 0.55s cubic-bezier(
+        0.22, 1, 0.36, 1
+    );
+}
+
+.app-marker-pulse {
+    fill: rgba(131, 220, 209, 0.2);
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: appLocationPulse 2s ease-out infinite;
+}
+
+.app-marker-ring {
+    fill: rgba(131, 220, 209, 0.3);
+
+    stroke: #83dcd1;
+    stroke-width: 1;
+}
+
+.app-marker-core {
+    fill: #83dcd1;
+
+    stroke: #ffffff;
+    stroke-width: 2;
+}
+
+@keyframes appLocationPulse {
+
+    0% {
+        transform: scale(0.7);
+        opacity: 0.9;
+    }
+
+    75%,
+    100% {
+        transform: scale(1.65);
+        opacity: 0;
+    }
+
+}
+
+#industry-detail-view .app-map-note {
+    margin-top: 12px;
+
+    color: #a8c6d0;
+
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* ==========================================
+   APPLICATION BUTTONS
+   ========================================== */
+
+.app-map-options {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.app-map-option {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-height: 74px;
+
+    padding: 15px;
+
+    text-align: left;
+
+    color: #d9e8ef;
+    background: #193c50;
+
+    border: 1px solid #426676;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.app-map-option:hover {
+    border-color: #83dcd1;
+}
+
+.app-map-option.is-active {
+    color: #ffffff;
+
+    background: #087f8c;
+    border-color: #83dcd1;
+}
+
+.app-map-option:focus-visible {
+    outline: 2px solid #83dcd1;
+    outline-offset: 3px;
+}
+
+.app-option-indicator {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #648b98;
+}
+
+.app-map-option.is-active .app-option-indicator {
+    background: #83dcd1;
+
+    box-shadow: 0 0 0 4px rgba(
+        131, 220, 209, 0.2
+    );
+}
+
+
+/* ==========================================
+   APPLICATION DESCRIPTION
+   STABLE HEIGHT AND SMOOTH TRANSITION
+   ========================================== */
+
+.app-map-descriptions {
+    display: grid;
+
+    background: rgba(22, 68, 81, 0.7);
+
+    border: 1px solid #416676;
+    border-radius: 10px;
+
+    margin-top: 18px;
+    padding: 24px;
+}
+
+.app-map-description {
+    grid-area: 1 / 1;
+
+    visibility: hidden;
+    opacity: 0;
+
+    transform: translateX(12px);
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.4s ease;
+}
+
+.app-map-description.is-active {
+    visibility: visible;
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+.app-map-description h3 {
+    color: #83dcd1;
+
+    font-size: 20px;
+    line-height: 1.4;
+
+    margin-bottom: 12px;
+}
+
+#industry-detail-view .app-map-description p {
+    color: #d4e5eb;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   REPEATABLE SCROLL REVEAL
+   ========================================== */
+
+.app-map-animation-ready .app-map-heading,
+.app-map-animation-ready .app-map-visual,
+.app-map-animation-ready .app-map-content {
+    opacity: 0;
+
+    transition:
+        opacity 0.45s ease,
+        transform 0.55s ease;
+}
+
+.app-map-animation-ready .app-map-heading {
+    transform: translateY(18px);
+}
+
+.app-map-animation-ready .app-map-visual {
+    transform: translateX(-25px);
+}
+
+.app-map-animation-ready .app-map-content {
+    transform: translateX(25px);
+}
+
+.app-map-animation-ready .is-map-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+
+/* ==========================================
+   LARGE SCREENS
+   ========================================== */
+
+@media (min-width: 1200px) {
+
+    .app-map-section > .container {
+        width: calc(100% - 80px);
+        max-width: 1440px;
+
+        margin-inline: auto;
+        padding-inline: 16px;
+    }
+
+}
+
+
+/* ==========================================
+   TABLET AND MOBILE
+   ========================================== */
+
+@media (max-width: 991px) {
+
+    .app-map-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .app-map-section {
+        padding: 38px 0;
+    }
+
+    .app-map-heading {
+        margin-bottom: 25px;
+    }
+
+    .app-map-heading h2 {
+        font-size: 27px;
+    }
+
+    .app-map-frame {
+        padding: 8px;
+        border-radius: 10px;
+    }
+
+    .app-map-options {
+        gap: 8px;
+    }
+
+    .app-map-option {
+        padding: 12px;
+        font-size: 12px;
+        min-height: 72px;
+    }
+
+    .app-map-descriptions {
+        padding: 18px;
+    }
+
+    .app-map-description h3 {
+        font-size: 18px;
+    }
+
+    .app-map-animation-ready .app-map-visual,
+    .app-map-animation-ready .app-map-content {
+        transform: translateY(16px);
+    }
+
+    .app-map-animation-ready .is-map-visible {
+        transform: translate(0, 0);
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .app-map-section *,
+    .app-map-section *::before,
+    .app-map-section *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .app-map-animation-ready .app-map-heading,
+    .app-map-animation-ready .app-map-visual,
+    .app-map-animation-ready .app-map-content {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+
+/* ==========================================
+   BUSINESS VALUE — ASYMMETRIC FEATURE LAYOUT
+   ========================================== */
+
+.rich-industry-benefits {
+    position: relative;
+    overflow: hidden;
+
+    padding: 65px 0;
+
+    background: radial-gradient(
+        ellipse at left bottom,
+        rgba(8, 127, 140, 0.07),
+        transparent 65%
+    ), #f3f7f8;
+}
+
+
+/* BUSINESS VALUE GRID */
+
+.rich-industry-benefits .rich-benefits-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1.1fr;
+
+    gap: 16px;
+
+    align-items: stretch;
+}
+
+
+/* SUPPORTING BENEFIT CARDS */
+
+.rich-industry-benefits .rich-benefit-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: #ffffff;
+
+    border: 1px solid #dce5e9;
+    border-radius: 12px;
+
+    padding: 25px 26px;
+
+    overflow: hidden;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ==========================================
+   FIRST FEATURE CARD
+   ========================================== */
+
+.rich-industry-benefits .rich-benefit-card:first-child {
+    grid-row: span 3;
+
+    justify-content: center;
+
+    padding: 45px;
+
+    background: radial-gradient(
+        ellipse at bottom right,
+        #164c58,
+        #102a43 75%
+    );
+
+    border-color: transparent;
+}
+
+
+/* MAIN FEATURE HEADING */
+
+.rich-industry-benefits .rich-benefit-card:first-child h3 {
+    font-size: clamp(25px, 2.7vw, 34px);
+
+    line-height: 1.25;
+
+    color: #ffffff;
+
+    margin-bottom: 18px;
+}
+
+
+/* MAIN FEATURE DESCRIPTION */
+
+#industry-detail-view
+.rich-industry-benefits
+.rich-benefit-card:first-child p {
+    color: #c5d9e3;
+
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* MAIN FEATURE ICON */
+
+.rich-industry-benefits
+.rich-benefit-card:first-child
+.rich-benefit-icon {
+
+    width: 76px;
+    height: 76px;
+
+    background: rgba(131, 220, 209, 0.12);
+
+    color: #83dcd1;
+
+    border: 1px solid rgba(
+        131, 220, 209, 0.3
+    );
+
+    border-radius: 16px;
+
+    margin-bottom: 30px;
+}
+
+.rich-industry-benefits
+.rich-benefit-card:first-child
+.rich-benefit-icon svg {
+
+    width: 40px;
+    height: 40px;
+}
+
+
+/* ==========================================
+   REMAINING THREE BENEFITS
+   ========================================== */
+
+.rich-industry-benefits
+.rich-benefit-card:not(:first-child) {
+
+    display: grid;
+
+    grid-template-columns:
+        52px minmax(0, 1fr);
+
+    column-gap: 18px;
+    row-gap: 8px;
+
+    align-content: center;
+}
+
+.rich-industry-benefits
+.rich-benefit-card:not(:first-child)
+.rich-benefit-icon {
+
+    grid-column: 1;
+    grid-row: 1 / span 2;
+
+    width: 52px;
+    height: 52px;
+
+    margin: 0;
+}
+
+.rich-industry-benefits
+.rich-benefit-card:not(:first-child) h3 {
+
+    grid-column: 2;
+
+    color: #102a43;
+
+    font-size: 19px;
+
+    margin: 0;
+}
+
+.rich-industry-benefits
+.rich-benefit-card:not(:first-child) p {
+
+    grid-column: 2;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   ANIMATED ACCENT LINES
+   ========================================== */
+
+.rich-industry-benefits
+.rich-benefit-card:not(:first-child)::before {
+
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 3px;
+
+    background: #087f8c;
+
+    transform-origin: top center;
+
+    transition: transform 0.55s ease;
+}
+
+
+/* ==========================================
+   ADVANCED SCROLL REVEAL
+   ========================================== */
+
+.rich-industry-benefits
+.rich-benefit-card.rich-industry-reveal {
+
+    opacity: 0;
+
+    translate: 26px 0;
+
+    transition:
+        opacity 0.45s ease,
+        translate 0.55s cubic-bezier(
+            0.22, 1, 0.36, 1
+        ),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* MAIN CARD ENTERS FROM LEFT */
+
+.rich-industry-benefits
+.rich-benefit-card:first-child.rich-industry-reveal {
+
+    translate: -26px 0;
+}
+
+
+/* SUPPORTING CARDS ENTER SEQUENTIALLY */
+
+.rich-industry-benefits
+.rich-benefit-card:nth-child(2).is-visible {
+    transition-delay: 0.08s;
+}
+
+.rich-industry-benefits
+.rich-benefit-card:nth-child(3).is-visible {
+    transition-delay: 0.16s;
+}
+
+.rich-industry-benefits
+.rich-benefit-card:nth-child(4).is-visible {
+    transition-delay: 0.24s;
+}
+
+
+/* VISIBLE STATE */
+
+.rich-industry-benefits
+.rich-benefit-card.rich-industry-reveal.is-visible {
+
+    opacity: 1;
+
+    translate: 0 0;
+}
+
+
+/* ANIMATE SIDE ACCENT LINES */
+
+.rich-industry-benefits
+.rich-benefit-card.rich-industry-reveal:not(:first-child)::before {
+
+    transform: scaleY(0);
+}
+
+.rich-industry-benefits
+.rich-benefit-card.is-visible:not(:first-child)::before {
+
+    transform: scaleY(1);
+}
+
+
+/* ==========================================
+   MAIN FEATURE — SUBTLE ICON PULSE
+   ========================================== */
+
+.rich-industry-benefits
+.rich-benefit-card:first-child.is-visible
+.rich-benefit-icon {
+
+    animation: benefitIconPulse 3s ease-in-out infinite;
+}
+
+
+@keyframes benefitIconPulse {
+
+    0%,
+    100% {
+
+        transform: scale(1);
+
+        box-shadow: 0 0 0 0 rgba(
+            131, 220, 209, 0
+        );
+
+    }
+
+    50% {
+
+        transform: scale(1.045);
+
+        box-shadow: 0 0 20px rgba(
+            131, 220, 209, 0.12
+        );
+
+    }
+
+}
+
+
+/* ==========================================
+   SUBTLE HOVER EFFECTS
+   ========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .rich-industry-benefits
+    .rich-benefit-card:not(:first-child):hover {
+
+        background: #f0f8f7;
+
+        border-color: #83dcd1;
+
+        box-shadow: 0 8px 20px rgba(
+            8, 127, 140, 0.08
+        );
+
+        transform: none;
+    }
+
+    .rich-industry-benefits
+    .rich-benefit-card:not(:first-child):hover h3 {
+
+        color: #087f8c;
+    }
+
+    .rich-industry-benefits
+    .rich-benefit-card:first-child:hover {
+
+        background: radial-gradient(
+            ellipse at bottom right,
+            #164c58,
+            #102a43 75%
+        );
+
+        border-color: transparent;
+        transform: none;
+    }
+
+    .rich-industry-benefits
+    .rich-benefit-card:first-child:hover
+    .rich-benefit-icon {
+
+        background: rgba(131, 220, 209, 0.12);
+        color: #83dcd1;
+    }
+
+}
+
+
+/* ==========================================
+   LARGE SCREEN RESPONSIVENESS
+   ========================================== */
+
+@media (min-width: 1200px) {
+
+    .rich-industry-benefits > .container {
+
+        width: calc(100% - 80px);
+
+        max-width: 1440px;
+
+        margin-inline: auto;
+
+        padding-inline: 16px;
+
+    }
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 1024px) {
+
+    .rich-industry-benefits .rich-benefit-card:first-child {
+
+        padding: 30px;
+
+    }
+
+    .rich-industry-benefits .rich-benefit-card {
+
+        padding: 22px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 767px) {
+
+    .rich-industry-benefits {
+
+        padding: 38px 0;
+
+    }
+
+    .rich-industry-benefits .rich-benefits-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+
+    }
+
+    .rich-industry-benefits .rich-benefit-card:first-child {
+
+        grid-row: auto;
+
+        padding: 28px 22px;
+
+    }
+
+    .rich-industry-benefits
+    .rich-benefit-card:first-child h3 {
+
+        font-size: 25px;
+
+    }
+
+    #industry-detail-view
+    .rich-industry-benefits
+    .rich-benefit-card:first-child p {
+
+        font-size: 14px;
+
+    }
+
+    .rich-industry-benefits
+    .rich-benefit-card:first-child
+    .rich-benefit-icon {
+
+        width: 60px;
+        height: 60px;
+
+        margin-bottom: 20px;
+
+    }
+
+    .rich-industry-benefits
+    .rich-benefit-card:not(:first-child) {
+
+        grid-template-columns:
+            42px minmax(0, 1fr);
+
+        column-gap: 12px;
+
+        padding: 20px 16px;
+
+    }
+
+    .rich-industry-benefits
+    .rich-benefit-card:not(:first-child)
+    .rich-benefit-icon {
+
+        width: 42px;
+        height: 42px;
+
+    }
+
+    .rich-industry-benefits
+    .rich-benefit-card:not(:first-child) h3 {
+
+        font-size: 17px;
+
+    }
+
+    .rich-industry-benefits
+    .rich-benefit-card.rich-industry-reveal,
+
+    .rich-industry-benefits
+    .rich-benefit-card:first-child.rich-industry-reveal {
+
+        translate: 0 16px;
+
+    }
+
+    .rich-industry-benefits
+    .rich-benefit-card.rich-industry-reveal.is-visible {
+
+        opacity: 1;
+
+        translate: 0 0;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rich-industry-benefits .rich-benefit-card,
+    .rich-industry-benefits .rich-benefit-icon,
+    .rich-industry-benefits .rich-benefit-card::before {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transform: none !important;
+
+        translate: none !important;
+
+        opacity: 1 !important;
+
+    }
+
+}
+
+/* ==========================================
+   APPLICATION ENVIRONMENTS — OPEN WHITE DESIGN
+   ========================================== */
+
+.rich-industry-environments.environments-v2 {
+
+    position: relative;
+
+    background: #ffffff;
+
+    padding: 65px 0;
+
+    overflow: hidden;
+
+}
+
+
+/* SECTION HEADER */
+
+.environments-v2 .rich-environments-wrapper {
+
+    display: block;
+
+}
+
+.environments-v2 .rich-environments-heading {
+
+    max-width: 850px;
+
+    margin: 0 auto 46px;
+
+    text-align: center;
+
+}
+
+.environments-v2 .rich-environments-heading p {
+
+    margin: 0 auto;
+
+    max-width: 740px;
+
+}
+
+
+/* ==========================================
+   ENVIRONMENTS — OPEN GRID
+   ========================================== */
+
+.environments-v2 .rich-environments-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 38px 28px;
+
+}
+
+
+/* ENVIRONMENT ITEM */
+
+.environments-v2 .rich-environment-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 16px;
+
+    padding: 20px 12px;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 0;
+
+    text-align: center;
+
+    transition: none;
+
+}
+
+
+/* ==========================================
+   ENVIRONMENT ICON
+   ========================================== */
+
+.environment-v2-icon {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 78px;
+    height: 78px;
+
+    border-radius: 50%;
+
+    color: #087f8c;
+
+    background: #e8f5f4;
+
+    transition:
+
+        background 0.3s ease,
+
+        color 0.3s ease,
+
+        transform 0.3s ease;
+
+}
+
+.environments-v2 .environment-v2-icon svg {
+
+    width: 34px;
+    height: 34px;
+
+    color: inherit;
+
+}
+
+
+/* ICON PULSE RING */
+
+.environment-v2-icon::before {
+
+    content: '';
+
+    position: absolute;
+
+    inset: 0;
+
+    border: 1px solid #83dcd1;
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+}
+
+
+/* ENVIRONMENT TITLE */
+
+.environments-v2 .rich-environment-item h3 {
+
+    color: #102a43;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    margin: 0;
+
+}
+
+
+/* SMALL ANIMATED UNDERLINE */
+
+.environment-v2-line {
+
+    display: block;
+
+    width: 34px;
+
+    height: 2px;
+
+    background: #83dcd1;
+
+    transform-origin: center;
+
+    transition: transform 0.45s ease;
+
+}
+
+
+/* ==========================================
+   HOVER EFFECTS
+   ========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .environments-v2 .rich-environment-item:hover {
+
+        background: transparent;
+
+        border: none;
+
+    }
+
+    .environments-v2
+    .rich-environment-item:hover
+    .environment-v2-icon {
+
+        background: #087f8c;
+
+        color: #ffffff;
+
+        transform: translateY(-5px);
+
+    }
+
+    .environments-v2
+    .rich-environment-item:hover
+    .environment-v2-line {
+
+        transform: scaleX(1.6);
+
+    }
+
+}
+
+
+/* ==========================================
+   SEQUENTIAL SCROLL ANIMATION
+   ========================================== */
+
+.environments-v2
+.rich-environment-item.rich-industry-reveal {
+
+    opacity: 0;
+
+    translate: 0 20px;
+
+    transition:
+
+        opacity 0.4s ease,
+
+        translate 0.5s cubic-bezier(
+            0.22, 1, 0.36, 1
+        );
+
+}
+
+
+/* VISIBLE STATE */
+
+.environments-v2
+.rich-environment-item.rich-industry-reveal.is-visible {
+
+    opacity: 1;
+
+    translate: 0 0;
+
+    transition-delay: var(--environment-delay, 0ms);
+
+}
+
+
+/* ICON ENTRANCE ANIMATION */
+
+.environments-v2
+.rich-environment-item.is-visible
+.environment-v2-icon {
+
+    animation: environmentIconEntrance 0.55s ease both;
+
+    animation-delay: var(--environment-delay, 0ms);
+
+}
+
+@keyframes environmentIconEntrance {
+
+    0% {
+
+        scale: 0.7;
+
+        opacity: 0;
+
+    }
+
+    65% {
+
+        scale: 1.08;
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        scale: 1;
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* EXPANDING ICON PULSE */
+
+.environments-v2
+.rich-environment-item.is-visible
+.environment-v2-icon::before {
+
+    animation: environmentIconPulse 0.9s ease-out both;
+
+    animation-delay: var(--environment-delay, 0ms);
+
+}
+
+@keyframes environmentIconPulse {
+
+    0% {
+
+        transform: scale(0.85);
+
+        opacity: 0.7;
+
+    }
+
+    100% {
+
+        transform: scale(1.45);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* ANIMATED UNDERLINE */
+
+.environments-v2
+.rich-environment-item.rich-industry-reveal
+.environment-v2-line {
+
+    transform: scaleX(0);
+
+}
+
+.environments-v2
+.rich-environment-item.is-visible
+.environment-v2-line {
+
+    transform: scaleX(1);
+
+    transition-delay: var(--environment-delay, 0ms);
+
+}
+
+
+/* ==========================================
+   LARGE SCREEN RESPONSIVENESS
+   ========================================== */
+
+@media (min-width: 1200px) {
+
+    .environments-v2 > .container {
+
+        width: calc(100% - 80px);
+
+        max-width: 1440px;
+
+        margin-inline: auto;
+
+        padding-inline: 16px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 767px) {
+
+    .rich-industry-environments.environments-v2 {
+
+        padding: 38px 0;
+
+    }
+
+    .environments-v2 .rich-environments-heading {
+
+        margin-bottom: 28px;
+
+    }
+
+    .environments-v2 .rich-environments-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 24px 12px;
+
+    }
+
+    .environments-v2 .rich-environment-item {
+
+        gap: 12px;
+
+        padding: 12px 5px;
+
+    }
+
+    .environment-v2-icon {
+
+        width: 60px;
+        height: 60px;
+
+    }
+
+    .environments-v2 .environment-v2-icon svg {
+
+        width: 27px;
+        height: 27px;
+
+    }
+
+    .environments-v2 .rich-environment-item h3 {
+
+        font-size: 15px;
+
+    }
+
+    .environment-v2-line {
+
+        width: 26px;
+
+    }
+
+}
+
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 340px) {
+
+    .environments-v2 .rich-environments-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .environments-v2 .rich-environment-item,
+
+    .environments-v2 .environment-v2-icon,
+
+    .environments-v2 .environment-v2-icon::before,
+
+    .environments-v2 .environment-v2-line {
+
+        opacity: 1;
+
+        transform: none !important;
+
+        translate: none !important;
+
+        scale: 1 !important;
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    .environments-v2 .environment-v2-icon::before {
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* ==========================================
+   INDUSTRY DETAIL HERO — ANIMATED LAYERED FRAME
+   ========================================== */
+
+.industry-detail-hero {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at right center,
+        #194c58 0%,
+        #102a43 70%
+    );
+
+    padding-bottom: 48px;
+
+}
+
+
+/* ==========================================
+   HERO CONTENT
+   ========================================== */
+
+.industry-detail-hero-grid {
+
+    gap: 55px;
+
+}
+
+
+/* ANIMATED ACCENT LINE */
+
+.industry-detail-hero-grid > div:first-child::after {
+
+    content: '';
+
+    display: block;
+
+    width: 85px;
+
+    height: 3px;
+
+    margin-top: 24px;
+
+    border-radius: 2px;
+
+    background: #83dcd1;
+
+    transform-origin: left center;
+
+}
+
+
+/* ==========================================
+   HERO IMAGE — LAYERED FRAME
+   ========================================== */
+
+.industry-detail-hero .industry-detail-image {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: visible;
+
+    border-radius: 14px;
+
+}
+
+
+/* PRIMARY OUTLINE FRAME */
+
+.industry-detail-hero .industry-detail-image::before {
+
+    content: '';
+
+    position: absolute;
+
+    top: -11px;
+    left: -11px;
+    right: 12px;
+    bottom: 12px;
+
+    border: 1px solid rgba(
+        131, 220, 209, 0.65
+    );
+
+    border-radius: 14px;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+
+/* SECONDARY ACCENT FRAME */
+
+.industry-detail-hero .industry-detail-image::after {
+
+    content: '';
+
+    position: absolute;
+
+    width: 72%;
+    height: 75%;
+
+    right: -11px;
+    bottom: -11px;
+
+    border-right: 2px solid #83dcd1;
+
+    border-bottom: 2px solid #83dcd1;
+
+    border-bottom-right-radius: 14px;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+
+/* PHOTOGRAPH */
+
+.industry-detail-hero .industry-detail-image img {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    border-radius: 14px;
+
+    object-fit: cover;
+
+    z-index: 1;
+
+    box-shadow: 0 15px 30px rgba(
+        0, 0, 0, 0.12
+    );
+
+}
+
+
+/* ==========================================
+   REPEATABLE HERO REVEAL
+   ========================================== */
+
+.industry-detail-hero.hero-animation-ready:not(.is-hero-visible)
+.industry-detail-hero-grid > div:first-child,
+
+.industry-detail-hero.hero-animation-ready:not(.is-hero-visible)
+.industry-detail-image {
+
+    opacity: 0;
+
+}
+
+
+/* TEXT ENTERS FROM THE LEFT */
+
+.industry-detail-hero.is-hero-visible
+.industry-detail-hero-grid > div:first-child {
+
+    animation: industryHeroTextReveal
+
+        0.6s cubic-bezier(
+            0.22, 1, 0.36, 1
+        ) both;
+
+}
+
+
+@keyframes industryHeroTextReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(-28px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+}
+
+
+/* IMAGE ENTERS FROM THE RIGHT */
+
+.industry-detail-hero.is-hero-visible
+.industry-detail-image {
+
+    animation: industryHeroImageReveal
+
+        0.65s cubic-bezier(
+            0.22, 1, 0.36, 1
+        ) both;
+
+}
+
+
+@keyframes industryHeroImageReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(28px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+}
+
+
+/* PRIMARY FRAME REVEAL */
+
+.industry-detail-hero.is-hero-visible
+.industry-detail-image::before {
+
+    animation: industryFrameReveal
+
+        0.65s ease 0.15s both;
+
+}
+
+
+/* SECONDARY FRAME REVEAL */
+
+.industry-detail-hero.is-hero-visible
+.industry-detail-image::after {
+
+    animation: industryFrameRevealSecondary
+
+        0.65s ease 0.25s both;
+
+}
+
+
+@keyframes industryFrameReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translate(15px, 12px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translate(0, 0);
+
+    }
+
+}
+
+
+@keyframes industryFrameRevealSecondary {
+
+    from {
+
+        opacity: 0;
+
+        transform: translate(-15px, -12px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translate(0, 0);
+
+    }
+
+}
+
+
+/* TEAL ACCENT LINE ANIMATION */
+
+.industry-detail-hero.is-hero-visible
+.industry-detail-hero-grid > div:first-child::after {
+
+    animation: industryHeroAccentReveal
+
+        0.55s ease 0.25s both;
+
+}
+
+
+@keyframes industryHeroAccentReveal {
+
+    from {
+
+        transform: scaleX(0);
+
+    }
+
+    to {
+
+        transform: scaleX(1);
+
+    }
+
+}
+
+
+/* ==========================================
+   LARGE SCREEN RESPONSIVENESS
+   ========================================== */
+
+@media (min-width: 1200px) {
+
+    .industry-detail-hero > .container {
+
+        width: calc(100% - 100px);
+
+        max-width: 1440px;
+
+        margin-inline: auto;
+
+        padding-inline: 16px;
+
+    }
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 1024px) {
+
+    .industry-detail-hero-grid {
+
+        gap: 30px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 767px) {
+
+    .industry-detail-hero {
+
+        padding-bottom: 35px;
+
+    }
+
+    .industry-detail-hero-grid {
+
+        gap: 28px !important;
+
+    }
+
+    .industry-detail-hero .industry-detail-image {
+
+        width: calc(100% - 16px) !important;
+
+        margin: 0 auto !important;
+
+    }
+
+    .industry-detail-hero
+    .industry-detail-image::before {
+
+        top: -6px;
+        left: -6px;
+        right: 8px;
+        bottom: 8px;
+
+        border-radius: 10px;
+
+    }
+
+    .industry-detail-hero
+    .industry-detail-image::after {
+
+        right: -6px;
+        bottom: -6px;
+
+        border-bottom-right-radius: 10px;
+
+    }
+
+    .industry-detail-hero-grid > div:first-child::after {
+
+        width: 65px;
+
+        margin-top: 18px;
+
+    }
+
+
+    /* MOBILE ENTRANCE ANIMATIONS */
+
+    .industry-detail-hero.is-hero-visible
+    .industry-detail-hero-grid > div:first-child,
+
+    .industry-detail-hero.is-hero-visible
+    .industry-detail-image {
+
+        animation: industryHeroMobileReveal
+
+            0.5s ease both;
+
+    }
+
+}
+
+
+@keyframes industryHeroMobileReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(16px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .industry-detail-hero
+    .industry-detail-hero-grid > div:first-child,
+
+    .industry-detail-hero
+    .industry-detail-hero-grid > div:first-child::after,
+
+    .industry-detail-hero .industry-detail-image,
+
+    .industry-detail-hero .industry-detail-image::before,
+
+    .industry-detail-hero .industry-detail-image::after {
+
+        opacity: 1 !important;
+
+        transform: none !important;
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   UNDERSTANDING THE INDUSTRY — VERSION 3
+   CENTRED INTRODUCTION & CHALLENGE PANELS
+   ========================================== */
+
+.industry-overview-v2 {
+
+    background: #ffffff;
+
+    padding: 65px 0;
+
+}
+
+
+/* ==========================================
+   CENTRED INTRODUCTION
+   ========================================== */
+
+.overview-v2-header {
+
+    display: block;
+
+    max-width: 900px;
+
+    margin: 0 auto 38px;
+
+    text-align: center;
+
+}
+
+.overview-v2-heading {
+
+    max-width: 780px;
+
+    margin: 0 auto;
+
+}
+
+.overview-v2-heading h2 {
+
+    font-size: clamp(28px, 3vw, 38px);
+
+    line-height: 1.25;
+
+    margin: 12px 0 20px;
+
+}
+
+.overview-v2-description {
+
+    max-width: 900px;
+
+    margin: 0 auto;
+
+}
+
+.overview-v2-description p {
+
+    line-height: 1.85;
+
+    margin: 0;
+
+}
+
+
+/* ==========================================
+   CHALLENGE PANELS
+   ========================================== */
+
+.overview-v2-challenges {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+
+    padding: 0;
+
+}
+
+
+/* REMOVE PREVIOUS CONNECTING LINE */
+
+.overview-v2-challenges::before {
+
+    display: none !important;
+
+}
+
+
+/* INDIVIDUAL CHALLENGE PANEL */
+
+.overview-v2-challenge {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    min-width: 0;
+
+    padding: 26px;
+
+    background: #f2f7f7;
+
+    border: 1px solid #dce9e9;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+.overview-v2-challenge h3 {
+
+    color: #102a43;
+
+    font-size: 19px;
+
+    line-height: 1.4;
+
+    margin: 18px 0 12px;
+
+}
+
+.overview-v2-challenge p {
+
+    color: #475569;
+
+    font-size: 15px;
+
+    line-height: 1.85;
+
+    margin: 0;
+
+}
+
+
+/* ==========================================
+   REPLACE CONNECTION DOT WITH ICON
+   ========================================== */
+
+.overview-v2-point {
+
+    position: relative;
+
+    top: auto;
+
+    left: auto;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 50px;
+
+    height: 50px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #102a43;
+
+    box-shadow: none;
+
+    transition:
+
+        transform 0.3s ease,
+
+        background 0.3s ease;
+
+}
+
+
+/* COMMON ICON STYLE */
+
+.overview-v2-point::before {
+
+    content: '';
+
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    background: #83dcd1;
+
+    -webkit-mask-repeat: no-repeat;
+
+    -webkit-mask-position: center;
+
+    -webkit-mask-size: contain;
+
+    mask-repeat: no-repeat;
+
+    mask-position: center;
+
+    mask-size: contain;
+
+}
+
+
+/* FIRST ICON — WORKPLACE AWARENESS */
+
+.overview-v2-challenge:nth-child(1)
+.overview-v2-point::before {
+
+    --overview-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+
+    -webkit-mask-image: var(--overview-icon);
+
+    mask-image: var(--overview-icon);
+
+}
+
+
+/* SECOND ICON — LOCATION AWARENESS */
+
+.overview-v2-challenge:nth-child(2)
+.overview-v2-point::before {
+
+    --overview-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+
+    -webkit-mask-image: var(--overview-icon);
+
+    mask-image: var(--overview-icon);
+
+}
+
+
+/* THIRD ICON — WORKFORCE COORDINATION */
+
+.overview-v2-challenge:nth-child(3)
+.overview-v2-point::before {
+
+    --overview-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='3'/%3E%3Cpath d='M2 21v-3a7 7 0 0 1 14 0v3M17 4a3 3 0 0 1 0 6M22 21v-3a6 6 0 0 0-4-6'/%3E%3C/svg%3E");
+
+    -webkit-mask-image: var(--overview-icon);
+
+    mask-image: var(--overview-icon);
+
+}
+
+
+/* ==========================================
+   ANIMATED TOP ACCENT BORDER
+   ========================================== */
+
+.overview-v2-challenge::before {
+
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background: linear-gradient(
+
+        to right,
+
+        #087f8c,
+
+        #83dcd1
+
+    );
+
+    transform-origin: left center;
+
+    transition: transform 0.6s ease;
+
+}
+
+
+/* ==========================================
+   SCROLL ANIMATIONS
+   ========================================== */
+
+.overview-v2-animation-ready
+.overview-v2-heading,
+
+.overview-v2-animation-ready
+.overview-v2-description {
+
+    opacity: 0;
+
+    transform: translateY(22px);
+
+    transition:
+
+        opacity 0.4s ease,
+
+        transform 0.5s ease;
+
+}
+
+.overview-v2-animation-ready
+.overview-v2-header.is-overview-visible
+.overview-v2-heading,
+
+.overview-v2-animation-ready
+.overview-v2-header.is-overview-visible
+.overview-v2-description {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* PANEL ENTRANCE */
+
+.overview-v2-animation-ready
+.overview-v2-challenge {
+
+    opacity: 0;
+
+    transform: translateY(22px);
+
+    transition:
+
+        opacity 0.45s ease,
+
+        transform 0.5s ease,
+
+        background 0.3s ease,
+
+        border-color 0.3s ease,
+
+        box-shadow 0.3s ease;
+
+}
+
+
+/* SEQUENTIAL PANEL REVEAL */
+
+.overview-v2-animation-ready
+.overview-v2-challenges.is-overview-visible
+.overview-v2-challenge {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+    transition-delay: var(--challenge-delay, 0ms);
+
+}
+
+
+/* ACCENT BORDER REVEAL */
+
+.overview-v2-animation-ready
+.overview-v2-challenge::before {
+
+    transform: scaleX(0);
+
+}
+
+.overview-v2-animation-ready
+.overview-v2-challenges.is-overview-visible
+.overview-v2-challenge::before {
+
+    transform: scaleX(1);
+
+    transition-delay: var(--challenge-delay, 0ms);
+
+}
+
+
+/* ==========================================
+   HOVER EFFECTS
+   ========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .industry-overview-v2
+    .overview-v2-challenge:hover {
+
+        background: #e8f5f4;
+
+        border-color: #83dcd1;
+
+        box-shadow: 0 8px 20px rgba(
+            8, 127, 140, 0.08
+        );
+
+        transition-delay: 0s;
+
+    }
+
+    .industry-overview-v2
+    .overview-v2-challenge:hover
+    .overview-v2-point {
+
+        background: #087f8c;
+
+        box-shadow: none;
+
+        transform: translateY(-3px);
+
+    }
+
+    .industry-overview-v2
+    .overview-v2-challenge:hover
+    .overview-v2-point::before {
+
+        background: #ffffff;
+
+    }
+
+}
+
+
+/* ==========================================
+   DESKTOP CONTENT WIDTH
+   ========================================== */
+
+@media (min-width: 1200px) {
+
+    .industry-overview-v2 > .container {
+
+        width: calc(100% - 100px);
+
+        max-width: 1320px;
+
+        margin-inline: auto;
+
+        padding-inline: 16px;
+
+    }
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 1024px) {
+
+    .overview-v2-challenges {
+
+        gap: 16px;
+
+    }
+
+    .overview-v2-challenge {
+
+        padding: 20px;
+
+    }
+
+    .overview-v2-challenge h3 {
+
+        font-size: 17px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 767px) {
+
+    .industry-overview-v2 {
+
+        padding: 38px 0;
+
+    }
+
+    .overview-v2-header {
+
+        margin-bottom: 26px;
+
+        text-align: center;
+
+    }
+
+    .overview-v2-heading h2 {
+
+        font-size: 27px;
+
+        margin-bottom: 15px;
+
+    }
+
+    .overview-v2-challenges {
+
+        grid-template-columns: 1fr;
+
+        padding: 0;
+
+        gap: 16px;
+
+    }
+
+    .overview-v2-challenge {
+
+        padding: 22px;
+
+    }
+
+    .overview-v2-point {
+
+        position: relative;
+
+        top: auto;
+
+        left: auto;
+
+        width: 46px;
+        height: 46px;
+
+    }
+
+    .overview-v2-challenge h3 {
+
+        font-size: 17px;
+
+        margin: 14px 0 10px;
+
+    }
+
+    .overview-v2-challenge p {
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .industry-overview-v2 *,
+
+    .industry-overview-v2 *::before {
+
+        opacity: 1 !important;
+
+        transform: none !important;
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+
+/* =========================================
+   INDUSTRIES — ADVANCED PAGE ANIMATIONS
+   ========================================= */
+
+
+/* =========================================
+   1. SCROLL PROGRESS INDICATOR
+   ========================================= */
+
+.industry-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.industry-scroll-progress-bar {
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #087f8c,
+        #83dcd1
+    );
+
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    box-shadow: 0 0 10px rgba(131, 220, 209, 0.5);
+}
+
+
+/* =========================================
+   2. ANIMATED BACKGROUND
+   ========================================= */
+
+.clustra-industries-motion .industries-hero,
+.clustra-industries-motion .industry-detail-hero,
+.clustra-industries-motion .app-map-section {
+    position: relative;
+    isolation: isolate;
+}
+
+.industry-ambient-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(8, 127, 140, 0.24),
+        transparent 65%
+    );
+
+    background-size: 150% 150%;
+    background-position: 0% 50%;
+
+    animation: industryAmbientMovement
+        7s ease-in-out infinite alternate;
+}
+
+@keyframes industryAmbientMovement {
+
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 100% 70%;
+    }
+
+}
+
+
+/* =========================================
+   3. REPEATABLE ENTRANCE ANIMATION
+   ========================================= */
+
+.industry-page-entrance.is-page-visible {
+    animation: industryPageEntrance
+        0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes industryPageEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Avoid duplicate hero text animations */
+
+.clustra-industries-motion
+.industries-hero-content.industry-page-entrance
+.section-label,
+
+.clustra-industries-motion
+.industries-hero-content.industry-page-entrance h1,
+
+.clustra-industries-motion
+.industries-hero-content.industry-page-entrance p {
+    animation: none !important;
+}
+
+
+/* =========================================
+   4. STAGGERED INDUSTRY CARDS
+   ========================================= */
+
+.clustra-industries-motion
+.industry-card.industry-reveal.is-visible {
+    transition-delay:
+        var(--industry-card-delay, 0ms),
+        var(--industry-card-delay, 0ms),
+        0ms,
+        0ms;
+}
+
+.clustra-industries-motion
+.industry-card.industry-reveal:not(.is-visible) {
+    transition-delay: 0ms;
+}
+
+.clustra-industries-motion
+.industry-card.industry-reveal:focus-within {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* =========================================
+   5. WIDER DESKTOP LAYOUT
+   ========================================= */
+
+@media (min-width: 1200px) {
+
+    .clustra-industries-motion
+    .industries-section > .container {
+        width: 92%;
+        max-width: 1600px;
+        margin-inline: auto;
+    }
+
+}
+
+
+/* =========================================
+   6. SUBTLE SIDE BACKGROUND PATTERNS
+   ========================================= */
+
+@media (min-width: 992px) {
+
+    .clustra-industries-motion .industries-section {
+
+        background-color: #ffffff;
+
+        background-image:
+            radial-gradient(
+                ellipse at left center,
+                rgba(8, 127, 140, 0.065),
+                transparent 70%
+            ),
+            radial-gradient(
+                ellipse at right center,
+                rgba(8, 127, 140, 0.065),
+                transparent 70%
+            );
+
+        background-size:
+            180px 500px,
+            180px 500px;
+
+        background-position:
+            left center,
+            right center;
+
+        background-repeat: repeat-y;
+    }
+
+}
+
+
+/* Prevent animated elements causing horizontal scroll */
+
+.clustra-industries-motion main {
+    overflow-x: clip;
+}
+
+
+/* =========================================
+   7. CLUSTRA BRANDED PAGE INTRO
+   ========================================= */
+
+.industry-brand-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #102a43;
+    pointer-events: none;
+
+    animation: industryIntroExit
+        0.95s ease-in-out forwards;
+}
+
+.industry-brand-intro-content {
+    text-align: center;
+}
+
+.industry-brand-intro-logo {
+    color: #ffffff;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    letter-spacing: -2px;
+
+    animation: industryIntroLogo
+        0.4s ease-out both;
+}
+
+.industry-brand-intro-logo span {
+    color: #83dcd1;
+}
+
+.industry-intro-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.industry-intro-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #83dcd1;
+
+    animation: industryIntroDot
+        0.55s ease-in-out both;
+}
+
+.industry-intro-dots span:nth-child(2) {
+    animation-delay: 80ms;
+}
+
+.industry-intro-dots span:nth-child(3) {
+    animation-delay: 160ms;
+}
+
+@keyframes industryIntroLogo {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+        letter-spacing: 3px;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: -2px;
+    }
+
+}
+
+@keyframes industryIntroDot {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes industryIntroExit {
+
+    0%, 60% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+}
+
+
+/* =========================================
+   8. MOBILE ANIMATION OPTIMISATION
+   ========================================= */
+
+@media (max-width: 767px) {
+
+    .industry-scroll-progress {
+        height: 3px;
+    }
+
+    .industry-ambient-background {
+        animation: none;
+        background-position: center;
+    }
+
+    .industry-page-entrance.is-page-visible {
+        animation-duration: 0.35s;
+    }
+
+    .clustra-industries-motion
+    .industry-card.industry-reveal.is-visible {
+        transition-delay: 0ms;
+    }
+
+    .industry-brand-intro {
+        animation-duration: 0.75s;
+    }
+
+}
+
+
+/* =========================================
+   9. REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .industry-brand-intro {
+        display: none !important;
+    }
+
+    .industry-ambient-background,
+    .industry-page-entrance.is-page-visible {
+        animation: none !important;
+    }
+
+    .industry-page-entrance {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .clustra-industries-motion
+    .industry-card.industry-reveal {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+}

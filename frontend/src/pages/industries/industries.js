@@ -37,7 +37,7 @@ const industries = [
             ],
             [
                 'Maintenance operations',
-                'Help maintain awareness of personnel working in isolated operational areas.'
+                'Help maintain awareness of personnel working in isolated maintenance areas.'
             ],
             [
                 'Shift coordination',
@@ -259,22 +259,13 @@ const industries = [
 ];
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* ==========================================
+   DETAILED INDUSTRY CONTENT
+   ========================================== */
 
 const industryContent = {
+
+    /* MANUFACTURING */
 
     manufacturing: {
 
@@ -350,6 +341,9 @@ const industryContent = {
 
     },
 
+
+    /* HEALTHCARE */
+
     healthcare: {
 
         headline: 'Protecting the workforce behind patient care.',
@@ -423,6 +417,9 @@ const industryContent = {
         ]
 
     },
+
+
+    /* CONSTRUCTION */
 
     construction: {
 
@@ -498,6 +495,9 @@ const industryContent = {
 
     },
 
+
+    /* LOGISTICS */
+
     logistics: {
 
         headline: 'People-first safety in high-movement facilities.',
@@ -572,6 +572,9 @@ const industryContent = {
 
     },
 
+
+    /* CORPORATE */
+
     corporate: {
 
         headline: 'A safer workplace is a stronger workplace.',
@@ -645,6 +648,9 @@ const industryContent = {
         ]
 
     },
+
+
+    /* EDUCATION */
 
     education: {
 
@@ -723,32 +729,6 @@ const industryContent = {
 };
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* ==========================================
    GENERATE INDUSTRY CARDS
    ========================================== */
@@ -764,11 +744,13 @@ const listView =
 const detailView =
     document.getElementById('industry-detail-view');
 
+
 function renderIndustryCards() {
 
     industriesGrid.innerHTML = industries.map(industry => `
 
         <a class="industry-card"
+           id="industry-${industry.id}"
            href="/pages/industries/?industry=${industry.id}">
 
             <div class="industry-card-image">
@@ -793,7 +775,9 @@ function renderIndustryCards() {
 
                     <span class="industry-arrow"
                           aria-hidden="true">
+
                         &#8599;
+
                     </span>
 
                 </div>
@@ -811,177 +795,70 @@ function renderIndustryCards() {
    GENERATE INDUSTRY DETAILS
    ========================================== */
 
-// function renderIndustryDetails(industry) {
-
-//     listView.hidden = true;
-//     detailView.hidden = false;
-
-//     document.title = `${industry.name} | CLUSTRA`;
-
-//     detailView.innerHTML = `
-
-//         <section class="industry-detail-hero">
-
-//             <div class="container">
-
-//                 <div class="industry-breadcrumb">
-
-//                     <a href="/">Home</a>
-
-//                     <span>/</span>
-
-//                     <a href="/pages/industries/">
-//                         Industries
-//                     </a>
-
-//                     <span>/</span>
-
-//                     <span>${industry.name}</span>
-
-//                 </div>
-
-//                 <div class="industry-detail-hero-grid">
-
-//                     <div>
-
-//                         <span class="section-label">
-//                             INDUSTRY APPLICATIONS
-//                         </span>
-
-//                         <h1>${industry.name}</h1>
-
-//                         <p>${industry.description}</p>
-
-//                         <a href="/pages/industries/"
-//                            class="industry-back">
-
-//                             &larr; Back to Industries
-
-//                         </a>
-
-//                     </div>
-
-//                     <div class="industry-detail-image">
-
-//                         <img
-//                             src="${imagePath}${industry.image}"
-//                             alt="${industry.name} workplace"
-//                             fetchpriority="high"
-//                         >
-
-//                     </div>
-
-//                 </div>
-
-//             </div>
-
-//         </section>
-
-
-//         <section class="industry-challenges">
-
-//             <div class="container">
-
-//                 <div class="industry-challenges-grid">
-
-//                     <div>
-
-//                         <span class="section-label">
-//                             UNDERSTANDING THE INDUSTRY
-//                         </span>
-
-//                         <h2>
-//                             Workplace challenges.
-//                         </h2>
-
-//                         <p>${industry.overview}</p>
-
-//                     </div>
-
-//                     <div>
-
-//                         ${industry.challenges.map((item, index) => `
-
-//                             <article class="industry-challenge-item">
-
-//                                 <span class="challenge-number"
-//                                       aria-hidden="true">
-//                                     ${String(index + 1).padStart(2, '0')}
-//                                 </span>
-
-//                                 <div>
-
-//                                     <h3>${item[0]}</h3>
-
-//                                     <p>${item[1]}</p>
-
-//                                 </div>
-
-//                             </article>
-
-//                         `).join('')}
-
-//                     </div>
-
-//                 </div>
-
-//             </div>
-
-//         </section>
-
-
-//         <section class="industry-applications">
-
-//             <div class="container">
-
-//                 <div class="industry-applications-heading">
-
-//                     <span class="section-label">
-//                         PRACTICAL APPLICATIONS
-//                     </span>
-
-//                     <h2>
-//                         Where CLUSTRA could make a difference.
-//                     </h2>
-
-//                 </div>
-
-//                 <div class="industry-application-list">
-
-//                     ${industry.applications.map(item => `
-
-//                         <article class="industry-application-item">
-
-//                             <h3>${item[0]}</h3>
-
-//                             <p>${item[1]}</p>
-
-//                         </article>
-
-//                     `).join('')}
-
-//                 </div>
-
-//             </div>
-
-//         </section>
-
-//     `;
-
-// }
-
 function renderIndustryDetails(industry) {
 
     const content = industryContent[industry.id];
 
+
+    /* INDUSTRY-SPECIFIC MAP ZONES */
+
+    const applicationZones = {
+
+        manufacturing: [
+            'Production zone',
+            'Maintenance area',
+            'Response area',
+            'Departments'
+        ],
+
+        healthcare: [
+            'Hospital departments',
+            'After-hours areas',
+            'Facility services',
+            'Emergency response'
+        ],
+
+        construction: [
+            'Construction phase',
+            'Contractor area',
+            'Remote work zone',
+            'Incident response'
+        ],
+
+        logistics: [
+            'Receiving & dispatch',
+            'Picking & packing',
+            'Storage area',
+            'Operational zone'
+        ],
+
+        corporate: [
+            'Office buildings',
+            'Facility services',
+            'Extended-hours areas',
+            'Emergency response'
+        ],
+
+        education: [
+            'Academic buildings',
+            'Research areas',
+            'Campus facilities',
+            'Emergency response'
+        ]
+
+    }[industry.id];
+
+
     listView.hidden = true;
+
     detailView.hidden = false;
 
     document.title = `${industry.name} | CLUSTRA`;
 
+
     detailView.innerHTML = `
 
-        <!-- INDUSTRY HERO -->
+        <!-- ================= INDUSTRY HERO ================= -->
 
         <section class="industry-detail-hero">
 
@@ -990,9 +867,11 @@ function renderIndustryDetails(industry) {
                 <div class="industry-breadcrumb">
 
                     <a href="/">Home</a>
+
                     <span>/</span>
 
                     <a href="/pages/industries/">Industries</a>
+
                     <span>/</span>
 
                     <span>${industry.name}</span>
@@ -1030,15 +909,15 @@ function renderIndustryDetails(industry) {
         </section>
 
 
-        <!-- INDUSTRY CHALLENGES -->
+        <!-- ================= INDUSTRY CHALLENGES ================= -->
 
-        <section class="rich-industry-overview">
+        <section class="rich-industry-overview industry-overview-v2">
 
             <div class="container">
 
-                <div class="rich-overview-grid">
+                <div class="overview-v2-header">
 
-                    <div class="rich-overview-content">
+                    <div class="overview-v2-heading">
 
                         <span class="rich-section-label">
                             UNDERSTANDING THE INDUSTRY
@@ -1046,33 +925,37 @@ function renderIndustryDetails(industry) {
 
                         <h2>${content.headline}</h2>
 
+                    </div>
+
+                    <div class="overview-v2-description">
+
                         <p>${content.introduction}</p>
 
                     </div>
 
-                    <div class="rich-challenges">
+                </div>
 
-                        ${content.challenges.map((item, index) => `
 
-                            <article class="rich-challenge-item">
+                <!-- CONNECTED INDUSTRY CHALLENGES -->
 
-                                <span class="rich-challenge-number">
-                                    ${String(index + 1).padStart(2, '0')}
-                                </span>
+                <div class="overview-v2-challenges">
 
-                                <div>
+                    ${content.challenges.map((item, index) => `
 
-                                    <h3>${item[0]}</h3>
+                        <article class="overview-v2-challenge"
+                                 style="--challenge-delay: ${index * 120}ms;">
 
-                                    <p>${item[1]}</p>
+                            <span class="overview-v2-point"
+                                  aria-hidden="true">
+                            </span>
 
-                                </div>
+                            <h3>${item[0]}</h3>
 
-                            </article>
+                            <p>${item[1]}</p>
 
-                        `).join('')}
+                        </article>
 
-                    </div>
+                    `).join('')}
 
                 </div>
 
@@ -1081,15 +964,15 @@ function renderIndustryDetails(industry) {
         </section>
 
 
-        <!-- CLUSTRA IN ACTION -->
+        <!-- ================= CLUSTRA IN ACTION ================= -->
 
-        <section class="rich-industry-applications">
+        <section class="rich-industry-applications app-map-section">
 
             <div class="container">
 
-                <div class="rich-section-heading">
+                <div class="app-map-heading">
 
-                    <span class="rich-section-label">
+                    <span class="app-map-label">
                         CLUSTRA IN ACTION
                     </span>
 
@@ -1102,55 +985,215 @@ function renderIndustryDetails(industry) {
 
                 </div>
 
-                <div class="rich-applications-grid">
 
-                    <div class="rich-application-image">
+                <div class="app-map-layout">
 
-                        <img
-                            src="${imagePath}${industry.image}"
-                            alt="${industry.name} operational environment"
-                            loading="lazy"
-                        >
 
-                        <div class="rich-image-caption">
-                            ${industry.name}
+                    <!-- INTERACTIVE WORKPLACE MAP -->
+
+                    <div class="app-map-visual">
+
+                        <div class="app-map-frame">
+
+                            <svg class="app-workplace-map"
+                                 viewBox="0 0 600 320"
+                                 role="img"
+                                 aria-label="Illustrative workplace location map">
+
+
+                                <!-- MAP OUTLINE -->
+
+                                <rect
+                                    x="8"
+                                    y="8"
+                                    width="584"
+                                    height="304"
+                                    rx="14"
+                                    class="app-map-outline"
+                                />
+
+
+                                <!-- WORKPLACE ZONES -->
+
+                                ${applicationZones.map((zone, index) => {
+
+                                    const x = index % 2 === 0 ? 24 : 308;
+
+                                    const y = index < 2 ? 24 : 166;
+
+                                    return `
+
+                                        <g class="app-map-zone ${index === 0 ? 'is-active' : ''}">
+
+                                            <rect
+                                                x="${x}"
+                                                y="${y}"
+                                                width="268"
+                                                height="130"
+                                                rx="10"
+                                                class="app-zone-area"
+                                            />
+
+                                            <text
+                                                x="${x + 134}"
+                                                y="${y + 30}"
+                                                text-anchor="middle"
+                                                class="app-zone-label">
+
+                                                ${zone}
+
+                                            </text>
+
+                                            <rect
+                                                x="${x + 20}"
+                                                y="${y + 53}"
+                                                width="42"
+                                                height="22"
+                                                rx="4"
+                                                class="app-zone-object"
+                                            />
+
+                                            <rect
+                                                x="${x + 206}"
+                                                y="${y + 53}"
+                                                width="42"
+                                                height="22"
+                                                rx="4"
+                                                class="app-zone-object"
+                                            />
+
+                                        </g>
+
+                                    `;
+
+                                }).join('')}
+
+
+                                <!-- ANIMATED NETWORK CONNECTION -->
+
+                                <path
+                                    d="M158 100 H442 V242 H158 Z"
+                                    class="app-map-connection"
+                                />
+
+
+                                <!-- STATIC LOCATION POINTS -->
+
+                                <circle
+                                    cx="158"
+                                    cy="100"
+                                    r="4"
+                                    class="app-map-fixed-point"
+                                />
+
+                                <circle
+                                    cx="442"
+                                    cy="100"
+                                    r="4"
+                                    class="app-map-fixed-point"
+                                />
+
+                                <circle
+                                    cx="158"
+                                    cy="242"
+                                    r="4"
+                                    class="app-map-fixed-point"
+                                />
+
+                                <circle
+                                    cx="442"
+                                    cy="242"
+                                    r="4"
+                                    class="app-map-fixed-point"
+                                />
+
+
+                                <!-- MOVING LOCATION INDICATOR -->
+
+                                <g class="app-map-marker"
+                                   style="transform: translate(158px, 100px);">
+
+                                    <circle
+                                        cx="0"
+                                        cy="0"
+                                        r="19"
+                                        class="app-marker-pulse"
+                                    />
+
+                                    <circle
+                                        cx="0"
+                                        cy="0"
+                                        r="12"
+                                        class="app-marker-ring"
+                                    />
+
+                                    <circle
+                                        cx="0"
+                                        cy="0"
+                                        r="6"
+                                        class="app-marker-core"
+                                    />
+
+                                </g>
+
+                            </svg>
+
                         </div>
+
+                        <p class="app-map-note">
+                            Illustrative workforce location visualization
+                        </p>
 
                     </div>
 
-                    <div class="rich-application-items">
 
-                        ${content.applications.map(item => `
+                    <!-- APPLICATION OPTIONS -->
 
-                            <article class="rich-application-item">
+                    <div class="app-map-content">
 
-                                <div class="rich-application-icon">
+                        <div class="app-map-options">
 
-                                    <svg viewBox="0 0 24 24"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         stroke-width="1.7"
-                                         aria-hidden="true">
+                            ${content.applications.map((item, index) => `
 
-                                        <circle cx="12" cy="12" r="9"/>
+                                <button
+                                    type="button"
+                                    class="app-map-option ${index === 0 ? 'is-active' : ''}"
+                                    data-app-index="${index}"
+                                    aria-pressed="${index === 0}">
 
-                                        <path d="m8 12 3 3 5-6"/>
+                                    <span class="app-option-indicator"
+                                          aria-hidden="true">
+                                    </span>
 
-                                    </svg>
+                                    <span>${item[0]}</span>
 
-                                </div>
+                                </button>
 
-                                <div>
+                            `).join('')}
+
+                        </div>
+
+
+                        <!-- SELECTED APPLICATION DESCRIPTION -->
+
+                        <div class="app-map-descriptions"
+                             aria-live="polite">
+
+                            ${content.applications.map((item, index) => `
+
+                                <article
+                                    class="app-map-description ${index === 0 ? 'is-active' : ''}"
+                                    aria-hidden="${index !== 0}">
 
                                     <h3>${item[0]}</h3>
 
                                     <p>${item[1]}</p>
 
-                                </div>
+                                </article>
 
-                            </article>
+                            `).join('')}
 
-                        `).join('')}
+                        </div>
 
                     </div>
 
@@ -1161,7 +1204,7 @@ function renderIndustryDetails(industry) {
         </section>
 
 
-        <!-- BUSINESS VALUE -->
+        <!-- ================= BUSINESS VALUE ================= -->
 
         <section class="rich-industry-benefits">
 
@@ -1212,71 +1255,243 @@ function renderIndustryDetails(industry) {
         </section>
 
 
-        <!-- APPLICATION ENVIRONMENTS -->
+        <!-- ================= APPLICATION ENVIRONMENTS ================= -->
 
-        <section class="rich-industry-environments">
+       <!-- ================= APPLICATION ENVIRONMENTS ================= -->
 
-            <div class="container">
+<section class="rich-industry-environments environments-v2">
 
-                <div class="rich-environments-wrapper">
+    <div class="container">
 
-                    <div class="rich-environments-heading">
+        <div class="rich-environments-wrapper">
 
-                        <span class="rich-section-label">
-                            APPLICATION ENVIRONMENTS
-                        </span>
+            <div class="rich-environments-heading">
 
-                        <h2>
-                            Different facilities.
-                            <span>Shared safety priorities.</span>
-                        </h2>
+                <span class="rich-section-label">
+                    APPLICATION ENVIRONMENTS
+                </span>
 
-                        <p>
-                            Potential working environments where
-                            CLUSTRA could be considered as part
-                            of a workforce safety strategy.
-                        </p>
+                <h2>
+                    Different facilities.
+                    <span>Shared safety priorities.</span>
+                </h2>
 
-                    </div>
-
-                    <div class="rich-environments-grid">
-
-                        ${content.environments.map(item => `
-
-                            <div class="rich-environment-item">
-
-                                <svg viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="1.8"
-                                     aria-hidden="true">
-
-                                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
-
-                                    <circle cx="12" cy="10" r="2.5"/>
-
-                                </svg>
-
-                                <span>${item}</span>
-
-                            </div>
-
-                        `).join('')}
-
-                    </div>
-
-                </div>
+                <p>
+                    Potential working environments where
+                    CLUSTRA could be considered as part
+                    of a workforce safety strategy.
+                </p>
 
             </div>
 
-        </section>
 
+            <!-- ANIMATED ENVIRONMENT ICONS -->
+
+            <div class="rich-environments-grid">
+
+                ${content.environments.map((item, index) => `
+
+                    <article class="rich-environment-item"
+                             style="--environment-delay: ${index * 90}ms;">
+
+                        <div class="environment-v2-icon">
+
+                            ${getIndustryEnvironmentIcon(industry.id, index)}
+
+                        </div>
+
+                        <h3>${item}</h3>
+
+                        <span class="environment-v2-line"
+                              aria-hidden="true">
+                        </span>
+
+                    </article>
+
+                `).join('')}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
     `;
+
+
+    /* ==========================================
+       CLUSTRA IN ACTION — INTERACTIVE MAP
+       ========================================== */
+
+    const appMap = detailView.querySelector(
+        '.app-map-section'
+    );
+
+    const options = appMap.querySelectorAll(
+        '.app-map-option'
+    );
+
+    const zones = appMap.querySelectorAll(
+        '.app-map-zone'
+    );
+
+    const descriptions = appMap.querySelectorAll(
+        '.app-map-description'
+    );
+
+    const marker = appMap.querySelector(
+        '.app-map-marker'
+    );
+
+
+    /* LOCATION MARKER POSITIONS */
+
+    const positions = [
+        [158, 100],
+        [442, 100],
+        [158, 242],
+        [442, 242]
+    ];
+
+
+    /* SELECT APPLICATION */
+
+    function selectMapApplication(index) {
+
+        if (!positions[index]) return;
+
+
+        /* UPDATE APPLICATION BUTTONS */
+
+        options.forEach((option, i) => {
+
+            option.classList.toggle(
+                'is-active',
+                i === index
+            );
+
+            option.setAttribute(
+                'aria-pressed',
+                String(i === index)
+            );
+
+        });
+
+
+        /* HIGHLIGHT SELECTED WORKPLACE ZONE */
+
+        zones.forEach((zone, i) => {
+
+            zone.classList.toggle(
+                'is-active',
+                i === index
+            );
+
+        });
+
+
+        /* SHOW CORRESPONDING DESCRIPTION */
+
+        descriptions.forEach((description, i) => {
+
+            description.classList.toggle(
+                'is-active',
+                i === index
+            );
+
+            description.setAttribute(
+                'aria-hidden',
+                String(i !== index)
+            );
+
+        });
+
+
+        /* MOVE LOCATION MARKER */
+
+        const [x, y] = positions[index];
+
+        marker.style.transform =
+            `translate(${x}px, ${y}px)`;
+
+    }
+
+
+    /* APPLICATION BUTTON CLICK EVENTS */
+
+    options.forEach((option, index) => {
+
+        option.addEventListener('click', () => {
+
+            selectMapApplication(index);
+
+        });
+
+    });
+
+
+    /* SELECT FIRST APPLICATION */
+
+    selectMapApplication(0);
+
+
+    /* ==========================================
+       INTERACTIVE MAP — REPEATABLE SCROLL REVEAL
+       ========================================== */
+
+    if (
+        'IntersectionObserver' in window &&
+        !window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
+    ) {
+
+        appMap.classList.add(
+            'app-map-animation-ready'
+        );
+
+        const mapObserver = new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    entry.target.classList.toggle(
+                        'is-map-visible',
+                        entry.isIntersecting
+                    );
+
+                });
+
+            },
+
+            {
+                threshold: 0.08
+            }
+
+        );
+
+        appMap.querySelectorAll(
+
+            '.app-map-heading, ' +
+            '.app-map-visual, ' +
+            '.app-map-content'
+
+        ).forEach(element => {
+
+            mapObserver.observe(element);
+
+        });
+
+    }
 
 }
 
 
-/* BUSINESS VALUE ICONS */
+/* ==========================================
+   BUSINESS VALUE ICONS
+   ========================================== */
 
 function getIndustryBenefitIcon(index) {
 
@@ -1298,6 +1513,7 @@ function getIndustryBenefitIcon(index) {
     ];
 
     return `
+
         <svg viewBox="0 0 24 24"
              fill="none"
              stroke="currentColor"
@@ -1309,9 +1525,11 @@ function getIndustryBenefitIcon(index) {
             ${icons[index % icons.length]}
 
         </svg>
+
     `;
 
 }
+
 
 /* ==========================================
    DETECT SELECTED INDUSTRY
@@ -1322,7 +1540,9 @@ const params = new URLSearchParams(
 );
 
 const selectedIndustry = industries.find(
+
     industry => industry.id === params.get('industry')
+
 );
 
 if (selectedIndustry) {
@@ -1337,22 +1557,28 @@ if (selectedIndustry) {
 
 
 /* ==========================================
-   SCROLL ANIMATIONS
+   INDUSTRY CARDS — SCROLL ANIMATIONS
    ========================================== */
 
 const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
 ).matches;
 
-if ('IntersectionObserver' in window && !reducedMotion) {
+if (
+    'IntersectionObserver' in window &&
+    !reducedMotion
+) {
 
     const revealElements = document.querySelectorAll(
+
         '.industry-card, ' +
         '.industry-challenge-item, ' +
         '.industry-application-item'
+
     );
 
     const observer = new IntersectionObserver(
+
         (entries, observer) => {
 
             entries.forEach(entry => {
@@ -1361,7 +1587,25 @@ if ('IntersectionObserver' in window && !reducedMotion) {
 
                     entry.target.classList.add('is-visible');
 
-                    observer.unobserve(entry.target);
+                    if (
+                        !entry.target.classList.contains(
+                            'industry-card'
+                        )
+                    ) {
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                } else if (
+                    entry.target.classList.contains(
+                        'industry-card'
+                    )
+                ) {
+
+                    entry.target.classList.remove(
+                        'is-visible'
+                    );
 
                 }
 
@@ -1369,7 +1613,9 @@ if ('IntersectionObserver' in window && !reducedMotion) {
 
         },
 
-        { threshold: 0.1 }
+        {
+            threshold: 0.1
+        }
 
     );
 
@@ -1388,9 +1634,13 @@ if ('IntersectionObserver' in window && !reducedMotion) {
    MOBILE NAVIGATION
    ========================================== */
 
-const menuToggle = document.querySelector('.menu-toggle');
+const menuToggle = document.querySelector(
+    '.menu-toggle'
+);
 
-const navigation = document.querySelector('.main-navigation');
+const navigation = document.querySelector(
+    '.main-navigation'
+);
 
 if (menuToggle && navigation) {
 
@@ -1400,15 +1650,24 @@ if (menuToggle && navigation) {
 
         menuToggle.classList.remove('is-active');
 
-        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute(
+            'aria-expanded',
+            'false'
+        );
 
     }
 
+
     menuToggle.addEventListener('click', () => {
 
-        const isOpen = navigation.classList.toggle('is-open');
+        const isOpen = navigation.classList.toggle(
+            'is-open'
+        );
 
-        menuToggle.classList.toggle('is-active', isOpen);
+        menuToggle.classList.toggle(
+            'is-active',
+            isOpen
+        );
 
         menuToggle.setAttribute(
             'aria-expanded',
@@ -1417,11 +1676,16 @@ if (menuToggle && navigation) {
 
     });
 
+
     navigation.querySelectorAll('a').forEach(link => {
 
-        link.addEventListener('click', closeMenu);
+        link.addEventListener(
+            'click',
+            closeMenu
+        );
 
     });
+
 
     document.addEventListener('click', event => {
 
@@ -1436,6 +1700,7 @@ if (menuToggle && navigation) {
 
     });
 
+
     document.addEventListener('keydown', event => {
 
         if (event.key === 'Escape') {
@@ -1445,6 +1710,7 @@ if (menuToggle && navigation) {
         }
 
     });
+
 
     window.addEventListener('resize', () => {
 
@@ -1458,11 +1724,17 @@ if (menuToggle && navigation) {
 
 }
 
+
 /* ==========================================
-   RICH INDUSTRY CONTENT — SCROLL ANIMATION
+   RICH INDUSTRY CONTENT — SCROLL ANIMATIONS
+   ========================================== */
+
+/* ==========================================
+   RICH INDUSTRY CONTENT — SCROLL ANIMATIONS
    ========================================== */
 
 const richIndustryElements = document.querySelectorAll(
+
     '.rich-overview-content, ' +
     '.rich-challenge-item, ' +
     '.rich-section-heading, ' +
@@ -1471,38 +1743,810 @@ const richIndustryElements = document.querySelectorAll(
     '.rich-benefit-card, ' +
     '.rich-environments-heading, ' +
     '.rich-environment-item'
+
 );
+
 
 if (
     'IntersectionObserver' in window &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    !window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches
 ) {
 
     const richIndustryObserver = new IntersectionObserver(
+
         (entries, observer) => {
 
             entries.forEach(entry => {
 
+                const isBusinessValue = Boolean(
+
+    entry.target.closest(
+        '.rich-industry-benefits, .environments-v2'
+    )
+
+);
+
+
                 if (entry.isIntersecting) {
 
-                    entry.target.classList.add('is-visible');
+                    entry.target.classList.add(
+                        'is-visible'
+                    );
 
-                    observer.unobserve(entry.target);
+                    // Preserve existing animation behaviour
+                    // for the other sections.
+
+                    if (!isBusinessValue) {
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                } else if (isBusinessValue) {
+
+                    // Replay the animation when visible again.
+
+                    entry.target.classList.remove(
+                        'is-visible'
+                    );
 
                 }
 
             });
 
         },
-        { threshold: 0.1 }
+
+        {
+            threshold: 0.08
+        }
+
     );
+
 
     richIndustryElements.forEach(element => {
 
-        element.classList.add('rich-industry-reveal');
+        element.classList.add(
+            'rich-industry-reveal'
+        );
 
         richIndustryObserver.observe(element);
 
     });
 
 }
+
+
+/* ==========================================
+   INDUSTRY GALLERY — SCROLL TO SELECTED CARD
+   ========================================== */
+
+const industryGallery = document.querySelector(
+    '.industries-moving-gallery'
+);
+
+
+if (industryGallery && !selectedIndustry) {
+
+    industryGallery.addEventListener('click', event => {
+
+        const galleryItem = event.target.closest(
+            '.industries-gallery-item'
+        );
+
+        if (!galleryItem) return;
+
+        const targetId = galleryItem.getAttribute('href');
+
+        if (
+            !targetId ||
+            !targetId.startsWith('#')
+        ) return;
+
+
+        const targetCard = document.getElementById(
+            targetId.substring(1)
+        );
+
+        if (!targetCard) return;
+
+
+        event.preventDefault();
+
+
+        /* REMOVE PREVIOUS HIGHLIGHTS */
+
+        document.querySelectorAll(
+            '.industry-card'
+        ).forEach(card => {
+
+            card.classList.remove(
+                'is-selected-industry'
+            );
+
+        });
+
+
+        /* HIGHLIGHT SELECTED INDUSTRY */
+
+        targetCard.classList.add(
+            'is-selected-industry'
+        );
+
+        targetCard.classList.add(
+            'is-visible'
+        );
+
+        targetCard.focus({
+
+            preventScroll: true
+
+        });
+
+
+        /* SMOOTHLY SCROLL TO THE SELECTED CARD */
+
+        targetCard.scrollIntoView({
+
+            behavior: window.matchMedia(
+
+                '(prefers-reduced-motion: reduce)'
+
+            ).matches ? 'instant' : 'smooth',
+
+            block: 'center',
+
+            inline: 'nearest'
+
+        });
+
+    });
+
+}
+
+
+/* ==========================================
+   UNDERSTANDING THE INDUSTRY — VERSION 2
+   REPEATABLE SCROLL ANIMATION
+   ========================================== */
+
+const overviewV2 = document.querySelector(
+    '.industry-overview-v2'
+);
+
+
+if (
+    overviewV2 &&
+    'IntersectionObserver' in window &&
+    !window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches
+) {
+
+    const overviewV2Elements = overviewV2.querySelectorAll(
+
+        '.overview-v2-header, ' +
+        '.overview-v2-challenges'
+
+    );
+
+    overviewV2.classList.add(
+        'overview-v2-animation-ready'
+    );
+
+
+    const overviewV2Observer = new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                entry.target.classList.toggle(
+
+                    'is-overview-visible',
+
+                    entry.isIntersecting
+
+                );
+
+            });
+
+        },
+
+        {
+            threshold: 0.08
+        }
+
+    );
+
+
+    overviewV2Elements.forEach(element => {
+
+        overviewV2Observer.observe(element);
+
+    });
+
+}
+
+
+/* ==========================================
+   APPLICATION ENVIRONMENTS — DYNAMIC ICONS
+   ========================================== */
+
+function getIndustryEnvironmentIcon(industryId, index) {
+
+    const icons = {
+
+        building: `
+            <path d="M3 22V6h12v16M15 12h6v10"/>
+            <path d="M7 10h4M7 14h4M7 18h4M2 22h21"/>
+        `,
+
+        home: `
+            <path d="m3 10 9-7 9 7"/>
+            <path d="M5 9v12h14V9M9 21v-7h6v7"/>
+        `,
+
+        factory: `
+            <path d="M3 21V10l6 4V9l6 4V3h4l2 18H3z"/>
+            <path d="M7 17h2M12 17h2"/>
+        `,
+
+        road: `
+            <path d="M8 3 4 21M16 3l4 18"/>
+            <path d="M12 3v4M12 10v4M12 17v4"/>
+        `,
+
+        settings: `
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>
+            <path d="m5 5 4 4m6 6 4 4m-14 0 4-4m6-6 4-4"/>
+        `,
+
+        hammer: `
+            <path d="m17 2 5 5-4 4-5-5z"/>
+            <path d="m15 8-12 12 2 2L17 10"/>
+        `,
+
+        hospital: `
+            <rect x="4" y="3" width="16" height="19" rx="2"/>
+            <path d="M12 7v6M9 10h6M9 22v-5h6v5"/>
+        `,
+
+        scan: `
+            <path d="M8 3H3v5M16 3h5v5"/>
+            <path d="M3 16v5h5M21 16v5h-5"/>
+            <circle cx="12" cy="12" r="4"/>
+        `,
+
+        flask: `
+            <path d="M9 3h6M10 3v8l-6 10h16l-6-10V3"/>
+            <path d="M8 15h8"/>
+        `,
+
+        heart: `
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+        `,
+
+        education: `
+            <path d="m2 9 10-5 10 5-10 5L2 9z"/>
+            <path d="M5 11v6c4 4 10 4 14 0v-6M22 9v8"/>
+        `,
+
+        truck: `
+            <rect x="2" y="5" width="13" height="12" rx="1"/>
+            <path d="M15 9h4l3 4v4h-7"/>
+            <circle cx="6" cy="19" r="2"/>
+            <circle cx="18" cy="19" r="2"/>
+        `,
+
+        box: `
+            <path d="m12 3 9 5-9 5-9-5 9-5z"/>
+            <path d="M3 8v9l9 5 9-5V8M12 13v9"/>
+        `,
+
+        snowflake: `
+            <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/>
+            <path d="m9 5 3 3 3-3m-6 14 3-3 3 3"/>
+        `,
+
+        monitor: `
+            <rect x="3" y="3" width="18" height="13" rx="2"/>
+            <path d="M12 16v5M8 21h8"/>
+        `,
+
+        users: `
+            <circle cx="9" cy="7" r="3"/>
+            <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+            <path d="M17 4a3 3 0 0 1 0 6"/>
+            <path d="M22 21v-3a6 6 0 0 0-4-6"/>
+        `,
+
+        university: `
+            <path d="m2 8 10-5 10 5H2z"/>
+            <path d="M5 9v10M10 9v10M14 9v10M19 9v10"/>
+            <path d="M2 21h20"/>
+        `,
+
+        shirt: `
+            <path d="m8 3 4 3 4-3 6 4-3 5-3-2v11H8V10l-3 2-3-5z"/>
+        `,
+
+        food: `
+            <path d="M3 11h18a9 9 0 0 1-18 0z"/>
+            <path d="M6 21h12M12 3v5M7 4l2 4M17 4l-2 4"/>
+        `,
+
+        chip: `
+            <rect x="6" y="6" width="12" height="12" rx="2"/>
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4"/>
+            <path d="M2 9h4M2 15h4M18 9h4M18 15h4"/>
+            <rect x="9" y="9" width="6" height="6"/>
+        `,
+
+        network: `
+            <circle cx="12" cy="5" r="3"/>
+            <circle cx="5" cy="18" r="3"/>
+            <circle cx="19" cy="18" r="3"/>
+            <path d="m10.5 7.7-4 7.6M13.5 7.7l4 7.6M8 18h8"/>
+        `
+
+    };
+
+
+    const industryIcons = {
+
+        manufacturing: [
+            'factory',
+            'shirt',
+            'food',
+            'chip',
+            'settings',
+            'flask'
+        ],
+
+        healthcare: [
+            'hospital',
+            'scan',
+            'flask',
+            'heart',
+            'hospital',
+            'education'
+        ],
+
+        construction: [
+            'building',
+            'home',
+            'factory',
+            'road',
+            'settings',
+            'hammer'
+        ],
+
+        logistics: [
+            'box',
+            'building',
+            'snowflake',
+            'factory',
+            'truck',
+            'network'
+        ],
+
+        corporate: [
+            'building',
+            'monitor',
+            'building',
+            'users',
+            'flask',
+            'users'
+        ],
+
+        education: [
+            'university',
+            'settings',
+            'flask',
+            'education',
+            'home',
+            'university'
+        ]
+
+    };
+
+
+    const selectedIcon =
+        industryIcons[industryId]?.[index] || 'building';
+
+
+    return `
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.65"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            ${icons[selectedIcon] || icons.building}
+
+        </svg>
+
+    `;
+
+}
+
+/* ==========================================
+   INDUSTRY DETAIL HERO — REPEATABLE ANIMATION
+   ========================================== */
+
+const animatedIndustryHero = document.querySelector(
+
+    '.industry-detail-hero'
+
+);
+
+
+if (
+
+    animatedIndustryHero &&
+
+    'IntersectionObserver' in window &&
+
+    !window.matchMedia(
+
+        '(prefers-reduced-motion: reduce)'
+
+    ).matches
+
+) {
+
+    animatedIndustryHero.classList.add(
+
+        'hero-animation-ready'
+
+    );
+
+
+    const industryHeroObserver = new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                entry.target.classList.toggle(
+
+                    'is-hero-visible',
+
+                    entry.isIntersecting
+
+                );
+
+            });
+
+        },
+
+        {
+
+            threshold: 0.08
+
+        }
+
+    );
+
+
+    industryHeroObserver.observe(
+
+        animatedIndustryHero
+
+    );
+
+}
+
+
+
+/* =========================================
+   INDUSTRIES — ADVANCED PAGE ANIMATIONS
+   ========================================= */
+
+(function initializeIndustryPageMotion() {
+
+    const industryList = document.getElementById(
+        'industries-list-view'
+    );
+
+    const industryDetails = document.getElementById(
+        'industry-detail-view'
+    );
+
+    if (!industryList && !industryDetails) return;
+
+    if (
+        document.body.classList.contains(
+            'clustra-industries-motion'
+        )
+    ) return;
+
+    document.body.classList.add(
+        'clustra-industries-motion'
+    );
+
+    const motionPreference = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+
+    /* =========================================
+       1. SCROLL PROGRESS INDICATOR
+       ========================================= */
+
+    const progress = document.createElement('div');
+
+    progress.className = 'industry-scroll-progress';
+
+    progress.setAttribute('aria-hidden', 'true');
+
+    progress.innerHTML = `
+        <div class="industry-scroll-progress-bar"></div>
+    `;
+
+    document.body.appendChild(progress);
+
+    const progressBar = progress.querySelector(
+        '.industry-scroll-progress-bar'
+    );
+
+    let progressFrame = null;
+
+    function updateIndustryProgress() {
+
+        const page = document.scrollingElement
+            || document.documentElement;
+
+        const scrollPosition = page.scrollTop;
+
+        const scrollableHeight = Math.max(
+            0,
+            page.scrollHeight - page.clientHeight
+        );
+
+        const scrollProgress = scrollableHeight > 0
+            ? scrollPosition / scrollableHeight
+            : 0;
+
+        const progressValue = Math.min(
+            1,
+            Math.max(0, scrollProgress)
+        );
+
+        progressBar.style.transform =
+            `scaleX(${progressValue})`;
+
+        progressFrame = null;
+
+    }
+
+    function requestProgressUpdate() {
+
+        if (progressFrame !== null) return;
+
+        progressFrame = requestAnimationFrame(
+            updateIndustryProgress
+        );
+
+    }
+
+    window.addEventListener(
+        'scroll',
+        requestProgressUpdate,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        'resize',
+        requestProgressUpdate
+    );
+
+    window.addEventListener(
+        'load',
+        requestProgressUpdate
+    );
+
+    window.addEventListener(
+        'pageshow',
+        requestProgressUpdate
+    );
+
+    if ('ResizeObserver' in window) {
+
+        const pageResizeObserver = new ResizeObserver(
+            requestProgressUpdate
+        );
+
+        pageResizeObserver.observe(document.body);
+
+    }
+
+    requestProgressUpdate();
+
+
+    /* =========================================
+       2. ANIMATED BACKGROUND
+       ========================================= */
+
+    const ambientSections = document.querySelectorAll(
+        '.industries-hero, ' +
+        '.industry-detail-hero, ' +
+        '.app-map-section'
+    );
+
+    ambientSections.forEach(section => {
+
+        if (section.closest('[hidden]')) return;
+
+        const ambient = document.createElement('div');
+
+        ambient.className =
+            'industry-ambient-background';
+
+        ambient.setAttribute('aria-hidden', 'true');
+
+        section.prepend(ambient);
+
+    });
+
+
+    /* =========================================
+       3. STAGGERED INDUSTRY CARDS
+       ========================================= */
+
+    document.querySelectorAll(
+        '.industries-grid .industry-card'
+    ).forEach((card, index) => {
+
+        card.style.setProperty(
+            '--industry-card-delay',
+            `${(index % 3) * 70}ms`
+        );
+
+    });
+
+
+    /* =========================================
+       4. REPEATABLE PAGE ENTRANCE ANIMATIONS
+       ========================================= */
+
+    if (
+        'IntersectionObserver' in window &&
+        !motionPreference.matches
+    ) {
+
+        const pageEntranceElements =
+    document.querySelectorAll(
+        '.industries-hero-content, ' +
+        '.industries-section .industries-heading, ' +
+        '.home-contact-cta .contact-cta-wrapper'
+    );
+        const pageEntranceObserver =
+            new IntersectionObserver(
+
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        entry.target.classList.toggle(
+                            'is-page-visible',
+                            entry.isIntersecting
+                        );
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.08
+                }
+
+            );
+
+        pageEntranceElements.forEach(element => {
+
+            if (element.closest('[hidden]')) return;
+
+            element.classList.add(
+                'industry-page-entrance'
+            );
+
+            pageEntranceObserver.observe(element);
+
+        });
+
+    }
+
+
+    /* =========================================
+       5. BRANDED PAGE INTRO
+       ========================================= */
+
+    // const navigationEntry =
+    //     window.performance.getEntriesByType(
+    //         'navigation'
+    //     )[0];
+
+    // const returningThroughHistory =
+    //     navigationEntry?.type === 'back_forward';
+
+    // if (
+    //     !motionPreference.matches &&
+    //     !returningThroughHistory &&
+    //     !window.location.hash &&
+    //     window.scrollY < 40 &&
+    //     !document.hidden
+    // ) {
+
+    //     const intro = document.createElement('div');
+
+    //     intro.className = 'industry-brand-intro';
+
+    //     intro.setAttribute('aria-hidden', 'true');
+
+    //     intro.innerHTML = `
+    //         <div class="industry-brand-intro-content">
+
+    //             <div class="industry-brand-intro-logo">
+    //                 CLUSTRA<span>.</span>
+    //             </div>
+
+    //             <div class="industry-intro-dots">
+    //                 <span></span>
+    //                 <span></span>
+    //                 <span></span>
+    //             </div>
+
+    //         </div>
+    //     `;
+
+    //     function removeIndustryIntro() {
+
+    //         intro.remove();
+
+    //         window.removeEventListener(
+    //             'scroll',
+    //             cancelIntroOnScroll
+    //         );
+
+    //     }
+
+    //     function cancelIntroOnScroll() {
+
+    //         if (window.scrollY > 40) {
+    //             removeIndustryIntro();
+    //         }
+
+    //     }
+
+    //     intro.addEventListener(
+    //         'animationend',
+    //         event => {
+
+    //             if (event.target === intro) {
+    //                 removeIndustryIntro();
+    //             }
+
+    //         }
+    //     );
+
+    //     window.addEventListener(
+    //         'scroll',
+    //         cancelIntroOnScroll,
+    //         { passive: true }
+    //     );
+
+    //     document.body.appendChild(intro);
+
+    //     // Fallback to ensure the intro never remains stuck.
+    //     setTimeout(removeIndustryIntro, 1100);
+
+    // }
+
+})();

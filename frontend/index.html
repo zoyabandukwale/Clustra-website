@@ -24,7 +24,36 @@
 
 </head>
 
-<body>
+<body class="clustra-home">
+
+<!-- ================= CLUSTRA OPENING ANIMATION ================= -->
+
+<!-- <div class="clustra-opening" aria-hidden="true">
+
+    <div class="clustra-opening-particles">
+
+        <span class="opening-particle particle-one"></span>
+
+        <span class="opening-particle particle-two"></span>
+
+        <span class="opening-particle particle-three"></span>
+
+        <span class="opening-particle particle-four"></span>
+
+        <span class="opening-particle particle-five"></span>
+
+    </div>
+
+    <div class="clustra-opening-logo">
+        CLUSTRA<span>.</span>
+    </div>
+
+</div>
+ -->
+
+
+
+
 
     <!-- ================= HEADER ================= -->
 
@@ -85,48 +114,52 @@
 
         <!-- ================= HERO ================= -->
 
-        <section class="home-hero">
+        <!-- ================= HERO ================= -->
 
-            <div class="container hero-grid">
+<section class="home-hero hero-enhanced">
 
-                <div class="hero-content">
+    <div class="container hero-grid">
 
-                    <span class="section-label">
-                        Workforce Safety &amp; Management
-                    </span>
-<!-- 
-                    <h1>
-    Every person matters.
-    <span>Every location counts.</span>
-</h1> -->
+        <div class="hero-content">
 
-<h1>
-    Smarter Workforce Tracking.
-    <span>Safer Workplaces.</span>
-</h1>
-                    <p>
-    Empower your organisation with employee location tracking,
-    improved workforce visibility and better operational
-    coordination — all in one connected platform.
-</p>
+            <span class="section-label">
+                Workforce Safety &amp; Management
+            </span>
 
-                    <div class="hero-actions">
+            <h1>
+                Smarter Workforce Tracking.
+                <span>Safer Workplaces.</span>
+            </h1>
 
-                        <a href="/pages/contact/?enquiry=demo#contact-form-section"
-   class="hero-demo-btn">
-    Request a Demo
-</a>
+            <p>
+                Empower your organisation with employee location tracking,
+                improved workforce visibility and better operational
+                coordination — all in one connected platform.
+            </p>
 
-                        <a href="/pages/contact/"
-                           class="btn btn-outline">
-                            Contact Us
-                        </a>
+            <div class="hero-actions">
 
-                    </div>
+                <a href="/pages/contact/?enquiry=demo#contact-form-section"
+                   class="hero-demo-btn">
+                    Request a Demo
+                </a>
 
-                </div>
+                <a href="/pages/contact/"
+                   class="btn btn-outline">
+                    Contact Us
+                </a>
 
-                <div class="hero-visual">
+            </div>
+
+        </div>
+
+        <!-- ANIMATED HERO VISUAL -->
+
+        <div class="hero-visual">
+
+            <div class="hero-tracking-scene">
+
+                <div class="hero-photo-frame">
 
                     <img
                         src="/assets/images/home/hero.jpg"
@@ -135,11 +168,63 @@
                         height="440"
                         fetchpriority="high">
 
+                    <!-- Illustrative tracking indicators -->
+
+                    <div class="hero-tracking-markers"
+                         aria-hidden="true">
+
+                        <span class="hero-tracking-marker marker-one"></span>
+
+                        <span class="hero-tracking-marker marker-two"></span>
+
+                        <span class="hero-tracking-marker marker-three"></span>
+
+                    </div>
+
+                </div>
+
+                <!-- Floating information cards -->
+
+                <div class="hero-info-card hero-card-visibility">
+
+                    <span class="hero-info-dot"
+                          aria-hidden="true"></span>
+
+                    <div>
+                        <strong>Workforce Visibility</strong>
+                        <small>Connected environment</small>
+                    </div>
+
+                </div>
+
+                <div class="hero-info-card hero-card-location">
+
+                    <span class="hero-info-icon"
+                          aria-hidden="true">&#8982;</span>
+
+                    <div>
+                        <strong>Location Awareness</strong>
+                        <small>Employee tracking</small>
+                    </div>
+
+                </div>
+
+                <div class="hero-info-card hero-card-safety">
+
+                    <span class="hero-info-dot"
+                          aria-hidden="true"></span>
+
+                    <strong>Workplace Safety</strong>
+
                 </div>
 
             </div>
 
-        </section>
+        </div>
+
+    </div>
+
+</section>
 
 
         <!-- ================= INTRODUCTION ================= -->
@@ -956,7 +1041,9 @@
 
 <!-- ================= INDUSTRIES PREVIEW ================= -->
 
-<section class="home-industries" id="industries">
+<!-- ================= INDUSTRIES PREVIEW ================= -->
+
+<section class="home-industries industries-enhanced" id="industries">
 
     <div class="container">
 
@@ -978,129 +1065,152 @@
 
         </div>
 
-        <div class="home-industries-grid">
+        <div class="industry-showcase">
 
-            <!-- Manufacturing -->
+            <div class="industry-slider-viewport"
+                 aria-label="Industry applications"
+                 tabindex="0">
 
-            <a href="/pages/industries/?industry=manufacturing"
-               class="home-industry-card">
+                <div class="industry-slider-track">
 
-                <div class="home-industry-image">
+                    <!-- Manufacturing -->
 
-                    <img
-                        src="/assets/images/industries/manufacturing.jpg"
-                        alt="Manufacturing and industrial facility"
-                        loading="lazy"
-                    >
+                    <article class="industry-slide">
+
+                        <div class="industry-slide-image">
+
+                            <img
+                                src="/assets/images/industries/manufacturing.jpg"
+                                alt="Manufacturing and industrial facility"
+                                loading="lazy">
+
+                        </div>
+
+                        <div class="industry-slide-content">
+
+                            <h3>Manufacturing</h3>
+
+                            <p>
+                                Improve workforce visibility across factories,
+                                production lines and industrial facilities,
+                                supporting safer and better coordinated operations.
+                            </p>
+
+                            <a href="/pages/industries/?industry=manufacturing"
+                               class="industry-slide-button">
+                                Learn More
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Healthcare -->
+
+                    <article class="industry-slide">
+
+                        <div class="industry-slide-image">
+
+                            <img
+                                src="/assets/images/industries/healthcare.jpg"
+                                alt="Healthcare working environment"
+                                loading="lazy">
+
+                        </div>
+
+                        <div class="industry-slide-content">
+
+                            <h3>Healthcare</h3>
+
+                            <p>
+                                Support employee location awareness and
+                                staff coordination across hospitals,
+                                medical centres and healthcare facilities.
+                            </p>
+
+                            <a href="/pages/industries/?industry=healthcare"
+                               class="industry-slide-button">
+                                Learn More
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Construction -->
+
+                    <article class="industry-slide">
+
+                        <div class="industry-slide-image">
+
+                            <img
+                                src="/assets/images/industries/construction.jpg"
+                                alt="Construction and infrastructure site"
+                                loading="lazy">
+
+                        </div>
+
+                        <div class="industry-slide-content">
+
+                            <h3>Construction</h3>
+
+                            <p>
+                                Strengthen workforce awareness and improve
+                                employee coordination across dynamic
+                                construction sites and infrastructure projects.
+                            </p>
+
+                            <a href="/pages/industries/?industry=construction"
+                               class="industry-slide-button">
+                                Learn More
+                            </a>
+
+                        </div>
+
+                    </article>
 
                 </div>
 
-                <div class="home-industry-content">
+            </div>
 
-                    <h3>Manufacturing</h3>
 
-                    <p>
-                        Factories, production lines and
-                        industrial facilities.
-                    </p>
+            <!-- SLIDER CONTROLS -->
 
-                    <div class="home-industry-link">
+            <div class="industry-slider-controls">
 
-                        Learn More
+                <button type="button"
+                        class="industry-slider-arrow"
+                        id="industry-slider-prev"
+                        aria-label="Previous industry">
+                    &#8592;
+                </button>
 
-                        <span aria-hidden="true">&#8599;</span>
-
-                    </div>
-
+                <div class="industry-slider-dots"
+                     id="industry-slider-dots"
+                     aria-label="Select an industry">
                 </div>
 
-            </a>
+                <button type="button"
+                        class="industry-slider-arrow"
+                        id="industry-slider-next"
+                        aria-label="Next industry">
+                    &#8594;
+                </button>
 
-            <!-- Healthcare -->
-
-            <a href="/pages/industries/?industry=healthcare"
-               class="home-industry-card">
-
-                <div class="home-industry-image">
-
-                    <img
-                        src="/assets/images/industries/healthcare.jpg"
-                        alt="Healthcare working environment"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="home-industry-content">
-
-                    <h3>Healthcare</h3>
-
-                    <p>
-                        Hospitals, medical centres and
-                        healthcare facilities.
-                    </p>
-
-                    <div class="home-industry-link">
-
-                        Learn More
-
-                        <span aria-hidden="true">&#8599;</span>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-            <!-- Construction -->
-
-            <a href="/pages/industries/?industry=construction"
-               class="home-industry-card">
-
-                <div class="home-industry-image">
-
-                    <img
-                        src="/assets/images/industries/construction.jpg"
-                        alt="Construction and infrastructure site"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="home-industry-content">
-
-                    <h3>Construction</h3>
-
-                    <p>
-                        Construction sites and
-                        infrastructure projects.
-                    </p>
-
-                    <div class="home-industry-link">
-
-                        Learn More
-
-                        <span aria-hidden="true">&#8599;</span>
-
-                    </div>
-
-                </div>
-
-            </a>
+            </div>
 
         </div>
 
-        <!-- View All Industries -->
+
+        <!-- VIEW ALL INDUSTRIES -->
 
         <div class="home-industries-action">
 
             <a href="/pages/industries/"
                class="view-industries-button">
-
                 View All Industries
-
-                <span aria-hidden="true">&rarr;</span>
-
             </a>
 
         </div>
@@ -1108,7 +1218,6 @@
     </div>
 
 </section>
-
 
 <!-- ================= FAQ SECTION ================= -->
 

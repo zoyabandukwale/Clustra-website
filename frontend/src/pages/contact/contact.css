@@ -2187,3 +2187,980 @@ html body .contact-hero .contact-banner-content p {
     }
 
 }
+
+
+/* =========================================
+   CONTACT HERO — CINEMATIC SCROLL REVEAL
+   ========================================= */
+
+.contact-hero {
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: #102a43 !important;
+
+}
+
+
+/* Moving background glow */
+
+.contact-hero::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(8, 127, 140, 0.4),
+        transparent 65%
+    );
+
+    animation: contactHeroGlow
+        6s ease-in-out infinite alternate;
+
+}
+
+@keyframes contactHeroGlow {
+
+    from {
+        transform: translateX(-25%);
+    }
+
+    to {
+        transform: translateX(25%);
+    }
+
+}
+
+
+/* Reset animation when the hero leaves the screen */
+
+.contact-hero.contact-hero-motion-ready
+.contact-banner-content .section-label,
+
+.contact-hero.contact-hero-motion-ready
+.contact-banner-content h1,
+
+.contact-hero.contact-hero-motion-ready
+.contact-banner-content p {
+
+    animation: none !important;
+
+}
+
+
+/* Contact Us label */
+
+.contact-hero.contact-hero-visible
+.contact-banner-content .section-label {
+
+    animation: contactHeroFade
+        0.55s ease both !important;
+
+}
+
+
+/* Heading — cinematic reveal */
+
+.contact-hero.contact-hero-visible
+.contact-banner-content h1 {
+
+    animation: contactHeroHeadingReveal
+        0.85s cubic-bezier(0.22, 1, 0.36, 1)
+        0.1s both !important;
+
+}
+
+
+/* Description */
+
+.contact-hero.contact-hero-visible
+.contact-banner-content p {
+
+    animation: contactHeroFade
+        0.6s ease 0.3s both !important;
+
+}
+
+
+/* Cinematic heading keyframes */
+
+@keyframes contactHeroHeadingReveal {
+
+    from {
+        opacity: 0;
+        clip-path: inset(100% 0 0 0);
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0);
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Text fade animation */
+
+@keyframes contactHeroFade {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Mobile view */
+
+@media (max-width: 767px) {
+
+    .contact-hero::before {
+        animation-duration: 9s;
+    }
+
+    .contact-hero.contact-hero-visible
+    .contact-banner-content h1 {
+
+        animation-duration: 0.55s !important;
+
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-hero::before,
+
+    .contact-hero.contact-hero-visible
+    .contact-banner-content .section-label,
+
+    .contact-hero.contact-hero-visible
+    .contact-banner-content h1,
+
+    .contact-hero.contact-hero-visible
+    .contact-banner-content p {
+
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+
+    }
+
+}
+
+
+/* =========================================
+   CONTACT HERO — OPTION 1 MESSAGE ANIMATION
+   ========================================= */
+
+.contact-hero.contact-message-hero {
+
+    position: relative;
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at 80% 50%,
+        #18515c,
+        #102a43 70%
+    ) !important;
+
+}
+
+.contact-message-hero .contact-banner-container {
+    display: block;
+}
+
+.contact-message-grid {
+
+    display: grid;
+
+    grid-template-columns: 1.4fr 0.6fr;
+
+    align-items: center;
+    gap: 50px;
+
+    padding: 20px 0 35px;
+
+}
+
+
+/* EXISTING CONTENT */
+
+.contact-message-hero .contact-banner-content {
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+
+    text-align: left !important;
+
+    animation: contactOptionOneText
+        0.65s ease both;
+
+}
+
+.contact-message-hero .contact-banner-content h1 {
+
+    text-align: left !important;
+
+}
+
+.contact-message-hero .contact-banner-content p {
+
+    text-align: left !important;
+    margin-inline: 0;
+
+}
+
+
+/* MESSAGE VISUAL */
+
+.contact-message-visual {
+
+    width: 100%;
+    max-width: 340px;
+
+    margin-inline: auto;
+
+}
+
+.contact-message-visual svg {
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+
+}
+
+
+/* FLOATING ENVELOPE */
+
+.floating-envelope {
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: contactEnvelopeMotion
+        4s ease-in-out infinite;
+
+}
+
+@keyframes contactEnvelopeMotion {
+
+    0%, 100% {
+        transform: translateY(5px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+
+/* PAPER MOVING OUT OF ENVELOPE */
+
+.floating-paper {
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: contactPaperMotion
+        3.5s ease-in-out infinite;
+
+}
+
+@keyframes contactPaperMotion {
+
+    0%, 100% {
+        transform: translateY(22px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+
+/* SIGNAL WAVES */
+
+.message-wave {
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: contactWaveMotion
+        2.8s ease-out infinite;
+
+}
+
+@keyframes contactWaveMotion {
+
+    from {
+        transform: scale(0.8);
+        opacity: 0.7;
+    }
+
+    to {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+
+}
+
+
+/* GLOWING CONNECTION POINTS */
+
+.message-dot {
+
+    animation: contactDotMotion
+        2s ease-in-out infinite;
+
+}
+
+.message-dot:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.message-dot:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.message-dot:nth-child(4) {
+    animation-delay: 1.2s;
+}
+
+@keyframes contactDotMotion {
+
+    50% {
+        opacity: 0.25;
+    }
+
+}
+
+
+/* TEXT ENTRANCE */
+
+@keyframes contactOptionOneText {
+
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* MOBILE VIEW */
+
+@media (max-width: 767px) {
+
+    .contact-message-grid {
+
+        grid-template-columns: 1fr;
+        gap: 15px;
+
+    }
+
+    .contact-message-hero .contact-banner-content,
+
+    .contact-message-hero .contact-banner-content h1,
+
+    .contact-message-hero .contact-banner-content p {
+
+        text-align: center !important;
+
+    }
+
+    .contact-message-hero .contact-banner-content p {
+
+        margin-inline: auto;
+
+    }
+
+    .contact-message-visual {
+        max-width: 210px;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-message-hero .contact-banner-content,
+
+    .contact-message-visual * {
+
+        animation: none !important;
+
+    }
+
+    .message-wave {
+        opacity: 0;
+    }
+
+}
+
+/* CENTRE CONTACT US LABEL */
+
+.contact-hero .contact-banner-content .section-label {
+    display: block !important;
+    width: 100%;
+    text-align: center !important;
+    margin-inline: auto !important;
+    align-self: center;
+}
+
+
+/* =========================================
+   GET IN TOUCH — SAFE SCROLL ANIMATIONS
+   ========================================= */
+
+/* Always keep enquiry options visible */
+
+.contact-introduction .contact-heading,
+.contact-introduction .enquiry-open-grid,
+.contact-introduction .enquiry-option {
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+}
+
+
+/* Heading animation */
+
+.contact-introduction
+.contact-heading.enquiry-visible {
+
+    animation: enquirySafeEntrance
+        0.5s ease backwards !important;
+
+}
+
+
+/* Sequential card animation */
+
+.contact-introduction
+.enquiry-open-grid.enquiry-visible
+.enquiry-option {
+
+    animation: enquirySafeEntrance
+        0.55s cubic-bezier(0.22, 1, 0.36, 1)
+        backwards !important;
+
+    animation-delay:
+        var(--enquiry-delay, 0ms) !important;
+
+}
+
+@keyframes enquirySafeEntrance {
+
+    from {
+        translate: 0 25px;
+    }
+
+    to {
+        translate: 0 0;
+    }
+
+}
+
+
+/* Selected icon animation */
+
+.enquiry-option.active .enquiry-circle {
+
+    animation: enquirySafePulse
+        0.5s ease;
+
+}
+
+@keyframes enquirySafePulse {
+
+    0%, 100% {
+        scale: 1;
+    }
+
+    50% {
+
+        scale: 1.06;
+
+        box-shadow:
+            0 0 0 8px rgba(8, 127, 140, 0.12);
+
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .contact-introduction
+    .enquiry-open-grid.enquiry-visible
+    .enquiry-option {
+
+        animation-duration: 0.35s !important;
+
+    }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-introduction .contact-heading,
+    .contact-introduction .enquiry-option,
+    .contact-introduction .enquiry-circle {
+
+        animation: none !important;
+        translate: none !important;
+        scale: 1 !important;
+
+    }
+
+}
+
+
+
+/* =========================================
+   SEQUENTIAL ENQUIRY OPTIONS
+   ========================================= */
+
+.contact-introduction.enquiry-motion-ready
+.enquiry-open-grid:not(.enquiry-visible)
+.enquiry-option {
+
+    opacity: 0;
+    translate: 0 30px;
+
+}
+
+.contact-introduction.enquiry-motion-ready
+.enquiry-open-grid.enquiry-visible
+.enquiry-option {
+
+    animation: enquiryOptionReveal
+        0.55s cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+
+    animation-delay: var(--enquiry-delay, 0ms);
+
+}
+
+@keyframes enquiryHeadingReveal {
+
+    from {
+        opacity: 0;
+        translate: 0 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+@keyframes enquiryOptionReveal {
+
+    from {
+        opacity: 0;
+        translate: 0 30px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+
+/* =========================================
+   SELECTED ENQUIRY ICON PULSE
+   ========================================= */
+
+.enquiry-open-grid.enquiry-visible
+.enquiry-option.active
+.enquiry-circle {
+
+    animation: enquirySelectionPulse
+        0.5s ease;
+
+}
+
+@keyframes enquirySelectionPulse {
+
+    0%, 100% {
+
+        scale: 1;
+
+    }
+
+    50% {
+
+        scale: 1.06;
+
+        box-shadow:
+            0 0 0 8px rgba(8, 127, 140, 0.12);
+
+    }
+
+}
+
+
+/* =========================================
+   SELECTED ACTION TEXT REVEAL
+   ========================================= */
+
+.enquiry-open-grid.enquiry-visible
+.enquiry-option.active
+.enquiry-action {
+
+    animation: enquiryActionReveal
+        0.35s ease backwards;
+
+}
+
+@keyframes enquiryActionReveal {
+
+    from {
+        opacity: 0;
+        translate: 0 6px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.contact-introduction.enquiry-motion-ready
+.enquiry-open-grid:focus-within
+.enquiry-option {
+
+    opacity: 1;
+    translate: 0 0;
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 767px) {
+
+    .contact-introduction
+    .enquiry-open-grid.enquiry-visible
+    .enquiry-option {
+
+        animation-duration: 0.35s;
+
+        animation-delay:
+            calc(var(--enquiry-delay, 0ms) / 2);
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-introduction .contact-heading,
+
+    .contact-introduction .enquiry-option,
+
+    .contact-introduction .enquiry-circle,
+
+    .contact-introduction .enquiry-action {
+
+        animation: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+        scale: 1 !important;
+
+    }
+
+}
+
+
+
+
+
+/* =========================================
+   CONTACT FORM — CINEMATIC ANIMATION
+   ========================================= */
+
+/* Image reveal */
+
+.contact-form-section .conversation-image {
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.contact-form-section .conversation-image img {
+    transition: transform 0.6s cubic-bezier(.22,1,.36,1);
+}
+
+.contact-form-section .conversation-image.contact-motion-visible img {
+    animation: clustraContactImageReveal 0.65s
+        cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes clustraContactImageReveal {
+    from {
+        clip-path: inset(0 35% 0 0);
+        scale: 1.06;
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+        scale: 1;
+    }
+}
+
+
+/* Form entrance */
+
+.contact-form-section .contact-form-card.contact-motion-visible {
+    animation: clustraContactFormReveal 0.6s
+        cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes clustraContactFormReveal {
+    from {
+        translate: 0 28px;
+        scale: 0.98;
+    }
+
+    to {
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+
+/* =========================================
+   INTERACTIVE CURSOR SPOTLIGHT
+   ========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .contact-form-section .contact-form-card:hover {
+        background-image: radial-gradient(
+            320px circle at
+            var(--contact-mouse-x, 50%)
+            var(--contact-mouse-y, 50%),
+            rgba(8, 127, 140, 0.075),
+            transparent 75%
+        );
+
+        background-repeat: no-repeat;
+    }
+
+    .contact-form-section .conversation-image:hover img {
+        transform: scale(1.025);
+    }
+
+}
+
+
+/* =========================================
+   ANIMATED INPUT FOCUS
+   ========================================= */
+
+.contact-form-section :is(
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea
+) {
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.contact-form-section :is(
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea
+):focus {
+    border-color: #087f8c !important;
+
+    box-shadow:
+        0 0 0 3px rgba(8, 127, 140, 0.10),
+        0 4px 12px rgba(8, 127, 140, 0.06);
+}
+
+.contact-form-section .form-group:focus-within > label {
+    color: #087f8c;
+    transition: color 0.25s ease;
+}
+
+
+/* =========================================
+   MESSAGE / DEMO TAB TRANSITIONS
+   ========================================= */
+
+.contact-form-section .contact-form-tab {
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.contact-form-section .contact-tab-transition {
+    animation: clustraContactTabReveal 0.35s
+        cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes clustraContactTabReveal {
+    from {
+        opacity: 0.65;
+        translate: 12px 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* =========================================
+   SUBMIT BUTTON — LIGHT SWEEP
+   ========================================= */
+
+@media (hover: hover) {
+
+    .contact-form-section .submit-btn:hover:not(:disabled) {
+
+        background-image: linear-gradient(
+            110deg,
+            transparent 25%,
+            rgba(255,255,255,0.22) 50%,
+            transparent 75%
+        );
+
+        background-size: 250% 100%;
+
+        animation: clustraSubmitSweep 0.8s ease;
+    }
+
+}
+
+@keyframes clustraSubmitSweep {
+    from {
+        background-position: 120% 0;
+    }
+
+    to {
+        background-position: -20% 0;
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 767px) {
+
+    .contact-form-section .contact-form-card.contact-motion-visible {
+        animation-duration: 0.45s;
+    }
+
+    .contact-form-section .conversation-image.contact-motion-visible img {
+        animation-duration: 0.5s;
+    }
+
+    .contact-form-section .contact-form-card {
+        background-image: none;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-form-section .conversation-image img,
+    .contact-form-section .contact-form-card,
+    .contact-form-section .contact-tab-transition,
+    .contact-form-section .submit-btn {
+        animation: none !important;
+        transition: none !important;
+        clip-path: none !important;
+        translate: none !important;
+        scale: 1 !important;
+    }
+
+    .contact-form-section .contact-form-card {
+        background-image: none !important;
+    }
+
+}
+
+/* CONTACT FORM — KEEP IMAGE STATIC */
+
+.contact-form-section .conversation-image,
+.contact-form-section .conversation-image img,
+.contact-form-section .conversation-image:hover img,
+.contact-form-section .conversation-image.contact-motion-visible img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
