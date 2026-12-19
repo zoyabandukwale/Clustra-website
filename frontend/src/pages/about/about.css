@@ -2530,3 +2530,1363 @@ and (max-width: 1024px) {
 .experience-number {
     display: none !important;
 }
+
+
+/* =========================================
+   ABOUT US — CINEMATIC HERO ANIMATION
+   ========================================= */
+
+.about-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background-color: #102a43;
+
+    background-image: radial-gradient(
+        ellipse at center,
+        #18515c 0%,
+        #102a43 70%
+    ) !important;
+
+    background-size: 150% 150%;
+    background-position: 0% 50%;
+
+    animation: aboutHeroBackground
+        7s ease-in-out infinite alternate;
+}
+
+
+/* =========================================
+   CENTRED HERO CONTENT
+   ========================================= */
+
+.about-hero .about-hero-intro {
+    position: relative;
+    width: 100%;
+    max-width: 1050px;
+
+    margin-inline: auto;
+    text-align: center;
+
+    animation: none !important;
+    opacity: 1;
+}
+
+
+/* ABOUT CLUSTRA LABEL */
+
+.about-hero .about-hero-intro .section-label {
+    display: inline-block;
+
+    color: #83dcd1 !important;
+
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+
+    animation: aboutHeroLabelReveal
+        0.45s ease both;
+}
+
+
+/* =========================================
+   CINEMATIC HEADING
+   ========================================= */
+
+.about-hero .about-hero-intro h1 {
+    position: relative;
+    text-align: center;
+
+    opacity: 1;
+    transform: none;
+
+    animation: none !important;
+}
+
+.about-hero .about-hero-intro h1
+.about-hero-line-primary {
+    display: block;
+
+    color: #ffffff !important;
+
+    animation: aboutHeroTextReveal
+        0.65s cubic-bezier(0.22, 1, 0.36, 1)
+        0.08s both;
+}
+
+.about-hero .about-hero-intro h1
+.about-hero-line-secondary {
+    display: block;
+
+    color: #83dcd1 !important;
+
+    animation: aboutHeroTextReveal
+        0.65s cubic-bezier(0.22, 1, 0.36, 1)
+        0.20s both;
+}
+
+
+/* =========================================
+   ANIMATED TEAL LINE
+   ========================================= */
+
+.about-hero .about-hero-intro h1::after {
+    content: "";
+
+    display: block;
+
+    width: 110px;
+    height: 2px;
+
+    margin: 24px auto 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #83dcd1,
+        transparent
+    );
+
+    transform-origin: center;
+
+    animation: aboutHeroLineReveal
+        0.65s ease 0.35s both;
+}
+
+
+/* =========================================
+   PARAGRAPH REVEAL
+   ========================================= */
+
+.about-hero .about-hero-intro p {
+    max-width: 800px;
+
+    margin: 24px auto 0;
+
+    color: #cbd5e1;
+    text-align: center;
+    line-height: 1.8;
+
+    animation: aboutHeroParagraphReveal
+        0.55s ease 0.35s both;
+}
+
+
+/* =========================================
+   ANIMATION KEYFRAMES
+   ========================================= */
+
+@keyframes aboutHeroBackground {
+
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 100% 70%;
+    }
+
+}
+
+
+@keyframes aboutHeroLabelReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes aboutHeroTextReveal {
+
+    from {
+        opacity: 0;
+        clip-path: inset(100% 0 0 0);
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0);
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes aboutHeroLineReveal {
+
+    from {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+
+}
+
+
+@keyframes aboutHeroParagraphReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media screen and (max-width: 767px) {
+
+    .about-hero {
+        background-size: 100% 100%;
+        animation: none;
+    }
+
+    .about-hero .about-hero-intro {
+        max-width: 100%;
+        padding-inline: 8px;
+    }
+
+    .about-hero .about-hero-intro h1
+    .about-hero-line-primary,
+
+    .about-hero .about-hero-intro h1
+    .about-hero-line-secondary {
+        animation-duration: 0.45s;
+    }
+
+    .about-hero .about-hero-intro h1::after {
+        width: 75px;
+        margin-top: 18px;
+    }
+
+    .about-hero .about-hero-intro p {
+        margin-top: 18px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-hero,
+
+    .about-hero .about-hero-intro,
+
+    .about-hero .about-hero-intro .section-label,
+
+    .about-hero .about-hero-intro h1 span,
+
+    .about-hero .about-hero-intro h1::after,
+
+    .about-hero .about-hero-intro p {
+
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+
+    }
+
+}
+
+/* =========================================
+   THE PURPOSE BEHIND CLUSTRA
+   CINEMATIC IMAGE REVEAL
+   ========================================= */
+
+.clustra-purpose {
+    position: relative;
+    overflow: clip;
+    background: #f7fafa;
+}
+
+
+/* =========================================
+   TWO-COLUMN LAYOUT
+   ========================================= */
+
+.clustra-purpose .clustra-purpose-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: clamp(30px, 5vw, 80px);
+}
+
+.clustra-purpose-visual,
+.clustra-purpose-content {
+    min-width: 0;
+}
+
+
+/* =========================================
+   CINEMATIC IMAGE REVEAL
+   ========================================= */
+
+.clustra-purpose.purpose-motion-ready
+.clustra-purpose-visual img {
+
+    clip-path: inset(0 100% 0 0);
+
+}
+
+.clustra-purpose.purpose-motion-ready.is-purpose-visible
+.clustra-purpose-visual img {
+
+    animation: purposeImageReveal
+        0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+}
+
+@keyframes purposeImageReveal {
+
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+
+}
+
+
+/* =========================================
+   CONTENT ENTRANCE FROM RIGHT
+   ========================================= */
+
+.clustra-purpose.purpose-motion-ready
+.clustra-purpose-content {
+
+    opacity: 0;
+    transform: translateX(35px);
+
+}
+
+.clustra-purpose.purpose-motion-ready.is-purpose-visible
+.clustra-purpose-content {
+
+    animation: purposeContentReveal
+        0.75s cubic-bezier(0.22, 1, 0.36, 1)
+        0.15s both;
+
+}
+
+@keyframes purposeContentReveal {
+
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* =========================================
+   PEOPLE COME FIRST — IMAGE LABEL
+   ========================================= */
+
+.clustra-purpose.purpose-motion-ready
+.purpose-image-label {
+    opacity: 0;
+}
+
+.clustra-purpose.purpose-motion-ready.is-purpose-visible
+.purpose-image-label {
+
+    animation: purposeLabelReveal
+        0.5s ease 0.5s both;
+
+}
+
+@keyframes purposeLabelReveal {
+
+    from {
+        opacity: 0;
+        translate: 0 15px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+
+/* =========================================
+   PURPOSE STATEMENT ANIMATION
+   ========================================= */
+
+.clustra-purpose.purpose-motion-ready
+.purpose-statement {
+
+    opacity: 0;
+
+}
+
+.clustra-purpose.purpose-motion-ready.is-purpose-visible
+.purpose-statement {
+
+    animation: purposeStatementReveal
+        0.5s ease 0.4s both;
+
+}
+
+@keyframes purposeStatementReveal {
+
+    from {
+        opacity: 0;
+        translate: 0 12px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE VIEW
+   ========================================= */
+
+@media screen and (max-width: 767px) {
+
+    .clustra-purpose .clustra-purpose-grid {
+
+        grid-template-columns: 1fr;
+        gap: 35px;
+
+    }
+
+    .clustra-purpose-visual {
+        order: 1;
+    }
+
+    .clustra-purpose-content {
+        order: 2;
+    }
+
+    .clustra-purpose.purpose-motion-ready
+    .clustra-purpose-content {
+
+        transform: translateY(20px);
+
+    }
+
+    .clustra-purpose.purpose-motion-ready.is-purpose-visible
+    .clustra-purpose-content {
+
+        animation: purposeMobileReveal
+            0.5s ease 0.1s both;
+
+    }
+
+    .clustra-purpose.purpose-motion-ready.is-purpose-visible
+    .clustra-purpose-visual img {
+
+        animation-duration: 0.55s;
+
+    }
+
+}
+
+@keyframes purposeMobileReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .clustra-purpose .clustra-purpose-visual img,
+
+    .clustra-purpose .clustra-purpose-content,
+
+    .clustra-purpose .purpose-image-label,
+
+    .clustra-purpose .purpose-statement {
+
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        translate: none !important;
+        clip-path: none !important;
+
+    }
+
+}
+
+
+/* =========================================
+   CORE PRINCIPLES — ADVANCED ANIMATIONS
+   ========================================= */
+
+
+/* =========================================
+   SECTION HEADING REVEAL
+   ========================================= */
+
+.clustra-principles.principles-motion-ready
+.principles-heading {
+
+    opacity: 0;
+    translate: 0 25px;
+
+}
+
+.clustra-principles.principles-motion-ready
+.principles-heading.principles-visible {
+
+    animation: principlesHeadingReveal
+        0.55s ease both;
+
+}
+
+@keyframes principlesHeadingReveal {
+
+    from {
+        opacity: 0;
+        translate: 0 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+
+/* =========================================
+   SEQUENTIAL PANEL ENTRANCE
+   ========================================= */
+
+.clustra-principles.principles-motion-ready
+.principle-panel {
+
+    opacity: 0;
+    translate: 0 30px;
+
+}
+
+.clustra-principles.principles-motion-ready
+.principles-panels.principles-visible
+.principle-panel {
+
+    animation: principlePanelEntrance
+        0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    animation-delay: var(--principle-delay, 0ms);
+
+}
+
+@keyframes principlePanelEntrance {
+
+    from {
+        opacity: 0;
+        translate: 0 30px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+
+/* =========================================
+   ACTIVE PANEL — DESCRIPTION REVEAL
+   ========================================= */
+
+.clustra-principles
+.principles-panels.principles-visible
+.principle-panel.active
+.principle-description p {
+
+    animation: principleDescriptionReveal
+        0.35s ease 0.1s both;
+
+}
+
+@keyframes principleDescriptionReveal {
+
+    from {
+        opacity: 0;
+        translate: 8px 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+
+/* =========================================
+   ANIMATED UNDERLINE
+   ========================================= */
+
+.clustra-principles
+.principles-panels.principles-visible
+.principle-panel.active
+.principle-line {
+
+    transform-origin: left center;
+
+    animation: principleUnderlineReveal
+        0.45s ease 0.1s both;
+
+}
+
+@keyframes principleUnderlineReveal {
+
+    from {
+        scale: 0 1;
+    }
+
+    to {
+        scale: 1 1;
+    }
+
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================= */
+
+.clustra-principles.principles-motion-ready
+.principles-panels:focus-within
+.principle-panel {
+
+    opacity: 1;
+    translate: 0 0;
+
+}
+
+
+/* =========================================
+   MOBILE OPTIMISATION
+   ========================================= */
+
+@media screen and (max-width: 767px) {
+
+    .clustra-principles.principles-motion-ready
+    .principles-panels.principles-visible
+    .principle-panel {
+
+        animation-duration: 0.4s;
+
+        animation-delay:
+            calc(var(--principle-delay, 0ms) / 2);
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .clustra-principles .principles-heading,
+
+    .clustra-principles .principle-panel,
+
+    .clustra-principles .principle-description p,
+
+    .clustra-principles .principle-line {
+
+        animation: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+        scale: 1 !important;
+
+    }
+
+}
+
+/* =========================================
+   EXPERIENCE CLUSTRA — ADVANCED ANIMATIONS
+   ========================================= */
+
+
+/* =========================================
+   SECTION HEADING
+   ========================================= */
+
+.clustra-experience.experience-motion-ready
+.experience-heading:not(.experience-visible) {
+
+    opacity: 0;
+    translate: 0 25px;
+
+}
+
+.clustra-experience.experience-motion-ready
+.experience-heading.experience-visible {
+
+    animation: experienceHeadingReveal
+        0.55s ease backwards;
+
+}
+
+
+/* =========================================
+   STAGGERED TAB ENTRANCE
+   ========================================= */
+
+.clustra-experience.experience-motion-ready
+.experience-tabs:not(.experience-visible)
+.experience-tab {
+
+    opacity: 0;
+    translate: 0 20px;
+
+}
+
+.clustra-experience.experience-motion-ready
+.experience-tabs.experience-visible
+.experience-tab {
+
+    animation: experienceHeadingReveal
+        0.45s ease backwards;
+
+}
+
+.clustra-experience
+.experience-tabs.experience-visible
+.experience-tab:nth-child(2) {
+
+    animation-delay: 90ms;
+
+}
+
+.clustra-experience
+.experience-tabs.experience-visible
+.experience-tab:nth-child(3) {
+
+    animation-delay: 180ms;
+
+}
+
+
+/* =========================================
+   LEFT SIDE CONTENT ENTRANCE
+   ========================================= */
+
+.clustra-experience.experience-motion-ready
+.experience-grid:not(.experience-visible)
+.experience-content {
+
+    opacity: 0;
+    translate: -35px 0;
+
+}
+
+.clustra-experience.experience-motion-ready
+.experience-grid.experience-visible
+.experience-content {
+
+    animation: experienceContentReveal
+        0.6s cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+
+}
+
+
+/* =========================================
+   DASHBOARD ZOOM REVEAL
+   ========================================= */
+
+.clustra-experience.experience-motion-ready
+.experience-grid:not(.experience-visible)
+.experience-visual {
+
+    opacity: 0;
+    scale: 0.94;
+
+}
+
+.clustra-experience.experience-motion-ready
+.experience-grid.experience-visible
+.experience-visual {
+
+    animation: experienceDashboardReveal
+        0.65s cubic-bezier(0.22, 1, 0.36, 1)
+        0.15s backwards;
+
+}
+
+
+/* =========================================
+   CONTENT ANIMATION WHEN CHANGING TABS
+   ========================================= */
+
+.clustra-experience
+.experience-content.experience-tab-changed > h3,
+
+.clustra-experience
+.experience-content.experience-tab-changed > p,
+
+.clustra-experience
+.experience-content.experience-tab-changed
+.experience-example {
+
+    animation: experienceTabTextReveal
+        0.35s ease backwards;
+
+}
+
+.clustra-experience
+.experience-content.experience-tab-changed
+.experience-example {
+
+    animation-delay: 80ms;
+
+}
+
+
+/* =========================================
+   NAVIGATION BUTTON HOVER
+   ========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .clustra-experience .experience-arrow {
+
+        transition:
+            transform 0.25s ease,
+            background-color 0.25s ease,
+            box-shadow 0.25s ease;
+
+    }
+
+    .clustra-experience .experience-arrow:hover {
+
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 5px 15px rgba(8, 127, 140, 0.15);
+
+    }
+
+}
+
+
+/* =========================================
+   KEYFRAMES
+   ========================================= */
+
+@keyframes experienceHeadingReveal {
+
+    from {
+        opacity: 0;
+        translate: 0 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+@keyframes experienceContentReveal {
+
+    from {
+        opacity: 0;
+        translate: -35px 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+@keyframes experienceDashboardReveal {
+
+    from {
+        opacity: 0;
+        scale: 0.94;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+
+}
+
+@keyframes experienceTabTextReveal {
+
+    from {
+        opacity: 0;
+        translate: 10px 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE OPTIMISATION
+   ========================================= */
+
+@media screen and (max-width: 767px) {
+
+    .clustra-experience.experience-motion-ready
+    .experience-grid:not(.experience-visible)
+    .experience-content {
+
+        translate: 0 20px;
+
+    }
+
+    .clustra-experience.experience-motion-ready
+    .experience-grid.experience-visible
+    .experience-content {
+
+        animation: experienceHeadingReveal
+            0.45s ease backwards;
+
+    }
+
+    .clustra-experience.experience-motion-ready
+    .experience-grid.experience-visible
+    .experience-visual {
+
+        animation-duration: 0.45s;
+        animation-delay: 80ms;
+
+    }
+
+}
+
+
+/* Keep focused controls visible */
+
+.clustra-experience.experience-motion-ready
+.experience-tabs:focus-within
+.experience-tab,
+
+.clustra-experience.experience-motion-ready
+.experience-grid:focus-within
+.experience-content,
+
+.clustra-experience.experience-motion-ready
+.experience-grid:focus-within
+.experience-visual {
+
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .clustra-experience .experience-heading,
+
+    .clustra-experience .experience-tab,
+
+    .clustra-experience .experience-content,
+
+    .clustra-experience .experience-visual,
+
+    .clustra-experience .experience-content > h3,
+
+    .clustra-experience .experience-content > p,
+
+    .clustra-experience .experience-example {
+
+        animation: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+        scale: 1 !important;
+
+    }
+
+}
+/* EXPERIENCE CLUSTRA — SECTION BACKGROUND */
+
+.clustra-experience {
+    background: #eef5f5 !important;
+}
+
+
+/* =========================================
+   ABOUT US — OVERALL PAGE ANIMATIONS
+   ========================================= */
+
+
+/* =========================================
+   1. SCROLL PROGRESS INDICATOR
+   ========================================= */
+
+.about-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.about-scroll-progress-bar {
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #087f8c,
+        #83dcd1
+    );
+
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    box-shadow: 0 0 8px rgba(8, 127, 140, 0.3);
+}
+
+
+/* =========================================
+   2. SUBTLE ANIMATED BACKGROUNDS
+   ========================================= */
+
+.about-ambient-section {
+    position: relative;
+    isolation: isolate;
+}
+
+.about-ambient-layer {
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+
+/* Left-side glow */
+
+.about-ambient-layer::before {
+    content: "";
+
+    position: absolute;
+    top: 18%;
+    left: -110px;
+
+    width: 230px;
+    height: 350px;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(8, 127, 140, 0.1),
+        transparent 70%
+    );
+
+    transform: translateY(
+        var(--about-ambient-offset, 0px)
+    );
+}
+
+
+/* Right-side glow */
+
+.about-ambient-layer::after {
+    content: "";
+
+    position: absolute;
+    top: 35%;
+    right: -110px;
+
+    width: 230px;
+    height: 350px;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(8, 127, 140, 0.1),
+        transparent 70%
+    );
+
+    transform: translateY(
+        calc(var(--about-ambient-offset, 0px) * -1)
+    );
+}
+
+
+/* =========================================
+   3. DESKTOP SIDE SPACING
+   ========================================= */
+
+@media (min-width: 1200px) {
+
+    .clustra-about .clustra-purpose > .container,
+
+    .clustra-about .clustra-direction > .container,
+
+    .clustra-about .clustra-principles > .container,
+
+    .clustra-about .clustra-experience > .container {
+
+        width: 92%;
+        max-width: 1480px;
+        margin-inline: auto;
+
+    }
+
+}
+
+
+/* Prevent horizontal scrolling */
+
+.clustra-about main {
+    overflow-x: clip;
+}
+
+
+/* =========================================
+   4. REPLAY HERO ANIMATION
+   ========================================= */
+
+.about-hero.about-hero-reset
+.about-hero-intro .section-label,
+
+.about-hero.about-hero-reset
+.about-hero-line-primary,
+
+.about-hero.about-hero-reset
+.about-hero-line-secondary,
+
+.about-hero.about-hero-reset
+.about-hero-intro h1::after,
+
+.about-hero.about-hero-reset
+.about-hero-intro p {
+
+    animation: none !important;
+
+}
+
+
+/* =========================================
+   5. CTA — EXACT HOMEPAGE ANIMATION
+   ========================================= */
+
+
+/* Disable any previous full-card animation */
+
+.clustra-about .home-contact-cta
+.contact-cta-wrapper.about-cta-motion-ready {
+
+    animation: none !important;
+
+}
+
+
+/* Left content */
+
+.clustra-about .home-contact-cta
+.about-cta-motion-ready
+.contact-cta-content {
+
+    animation: none !important;
+
+    opacity: 0;
+    translate: -65px 0;
+
+    transition:
+        opacity 0.85s ease,
+        translate 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+
+/* Right shield visual */
+
+.clustra-about .home-contact-cta
+.about-cta-motion-ready
+.contact-cta-visual {
+
+    animation: none !important;
+
+    opacity: 0;
+    translate: 0 20px;
+    scale: 0.94;
+
+    transition:
+        opacity 0.85s ease,
+        translate 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        scale 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+
+    transition-delay: 180ms;
+
+}
+
+
+/* Visible CTA state */
+
+.clustra-about .home-contact-cta
+.about-cta-motion-ready.about-cta-visible
+.contact-cta-content,
+
+.clustra-about .home-contact-cta
+.about-cta-motion-ready.about-cta-visible
+.contact-cta-visual,
+
+.clustra-about .home-contact-cta
+.about-cta-motion-ready:focus-within
+.contact-cta-content,
+
+.clustra-about .home-contact-cta
+.about-cta-motion-ready:focus-within
+.contact-cta-visual {
+
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+
+}
+
+
+/* =========================================
+   6. TABLET AND MOBILE OPTIMISATION
+   ========================================= */
+
+@media (max-width: 1199px) {
+
+    .about-ambient-layer {
+        display: none;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .about-scroll-progress {
+        height: 2px;
+    }
+
+    .clustra-about .home-contact-cta
+    .about-cta-motion-ready
+    .contact-cta-content,
+
+    .clustra-about .home-contact-cta
+    .about-cta-motion-ready
+    .contact-cta-visual {
+
+        translate: 0 22px;
+        scale: 1;
+
+        transition-duration: 0.65s;
+
+    }
+
+    .clustra-about .home-contact-cta
+    .about-cta-motion-ready.about-cta-visible
+    .contact-cta-content,
+
+    .clustra-about .home-contact-cta
+    .about-cta-motion-ready.about-cta-visible
+    .contact-cta-visual {
+
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+
+    }
+
+}
+
+
+/* =========================================
+   7. REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-ambient-layer {
+        display: none;
+    }
+
+    .clustra-about .home-contact-cta
+    .about-cta-motion-ready
+    .contact-cta-content,
+
+    .clustra-about .home-contact-cta
+    .about-cta-motion-ready
+    .contact-cta-visual {
+
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+        scale: 1 !important;
+
+    }
+
+}

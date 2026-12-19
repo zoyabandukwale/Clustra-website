@@ -827,3 +827,639 @@ html body .main-navigation .nav-demo-btn:hover {
         transform: rotate(-45deg) !important;
     }
 }
+
+/* =========================================
+   GLOBAL CTA — HOMEPAGE STYLE ANIMATION
+   ========================================= */
+
+/* Remove the previous whole-card animation */
+
+.home-contact-cta .contact-cta-wrapper.clustra-cta-visible {
+    animation: none !important;
+}
+
+
+/* Remove radar and scanning effects */
+
+.home-contact-cta .contact-cta-visual::before,
+.home-contact-cta .contact-cta-visual::after {
+    content: none !important;
+    display: none !important;
+    animation: none !important;
+}
+
+
+/* Circular rings */
+
+.home-contact-cta .cta-orbit {
+    border: 1px dashed rgba(131, 220, 209, 0.35) !important;
+    animation: none !important;
+}
+
+
+/* Moving connection points */
+
+.home-contact-cta .contact-cta-visual .cta-point {
+    position: absolute;
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    width: 9px;
+    height: 9px;
+
+    background: #83dcd1;
+    border-radius: 50%;
+
+    offset-path: circle(46% at 50% 50%);
+    offset-anchor: center;
+    offset-rotate: 0deg;
+
+    box-shadow: 0 0 0 5px rgba(131, 220, 209, 0.12);
+
+    z-index: 3;
+
+    animation: globalCTAOrbit 14s linear infinite !important;
+}
+
+
+/* Outer circular movement */
+
+.home-contact-cta .contact-cta-visual .point-one {
+    animation-delay: 0s !important;
+}
+
+.home-contact-cta .contact-cta-visual .point-two {
+    animation-delay: -7s !important;
+}
+
+
+/* Inner circular movement */
+
+.home-contact-cta .contact-cta-visual .point-three {
+    offset-path: circle(33% at 50% 50%);
+    animation-duration: 11s !important;
+    animation-direction: reverse !important;
+    animation-delay: 0s !important;
+}
+
+.home-contact-cta .contact-cta-visual .point-four {
+    offset-path: circle(33% at 50% 50%);
+    animation-duration: 11s !important;
+    animation-direction: reverse !important;
+    animation-delay: -5.5s !important;
+}
+
+
+/* Floating central shield */
+
+.home-contact-cta .contact-cta-visual .cta-shield {
+    animation: globalCTAShield 4s ease-in-out infinite !important;
+    z-index: 4;
+}
+
+
+/* Circular orbit animation */
+
+@keyframes globalCTAOrbit {
+
+    from {
+        offset-distance: 0%;
+    }
+
+    to {
+        offset-distance: 100%;
+    }
+
+}
+
+
+/* Smooth shield movement */
+
+@keyframes globalCTAShield {
+
+    0%, 100% {
+        transform: translate(-50%, -50%);
+    }
+
+    50% {
+        transform: translate(-50%, -56%);
+    }
+
+}
+
+
+/* Mobile view */
+
+@media (max-width: 767px) {
+
+    .home-contact-cta .contact-cta-visual .cta-point {
+        width: 7px;
+        height: 7px;
+    }
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-contact-cta .contact-cta-visual .cta-point,
+    .home-contact-cta .contact-cta-visual .cta-shield {
+        animation: none !important;
+    }
+
+    .home-contact-cta .contact-cta-visual .point-two,
+    .home-contact-cta .contact-cta-visual .point-four {
+        offset-distance: 50%;
+    }
+
+}
+
+/* =========================================
+   GLOBAL CTA — EXACT HOMEPAGE SCROLL EFFECT
+   ========================================= */
+
+
+/* Disable previous whole-card entrance animations */
+
+.home-contact-cta .contact-cta-wrapper.clustra-cta-visible,
+.home-contact-cta .contact-cta-wrapper.industry-page-entrance {
+    animation: none !important;
+}
+
+
+/* =========================================
+   LEFT SIDE — CTA CONTENT
+   ========================================= */
+
+body:not(.clustra-home)
+.home-contact-cta
+.contact-cta-wrapper:is(.clustra-cta-visible, .is-page-visible)
+.contact-cta-content {
+
+    animation:
+        globalCTAFade 0.85s ease both,
+        globalCTALeft 0.95s
+        cubic-bezier(0.22, 1, 0.36, 1) both;
+
+}
+
+
+/* =========================================
+   RIGHT SIDE — SHIELD ZOOM ANIMATION
+   ========================================= */
+
+body:not(.clustra-home)
+.home-contact-cta
+.contact-cta-wrapper:is(.clustra-cta-visible, .is-page-visible)
+.contact-cta-visual {
+
+    animation:
+        globalCTAFade 0.85s ease 180ms both,
+        globalCTAZoom 0.95s
+        cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+
+}
+
+
+/* =========================================
+   ANIMATION KEYFRAMES
+   ========================================= */
+
+@keyframes globalCTAFade {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes globalCTALeft {
+
+    from {
+        translate: -65px 0;
+    }
+
+    to {
+        translate: 0 0;
+    }
+
+}
+
+@keyframes globalCTAZoom {
+
+    from {
+        translate: 0 20px;
+        scale: 0.94;
+    }
+
+    to {
+        translate: 0 0;
+        scale: 1;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE — SAME AS HOMEPAGE
+   ========================================= */
+
+@media screen and (max-width: 767px) {
+
+    body:not(.clustra-home)
+    .home-contact-cta
+    .contact-cta-wrapper:is(.clustra-cta-visible, .is-page-visible)
+    .contact-cta-content,
+
+    body:not(.clustra-home)
+    .home-contact-cta
+    .contact-cta-wrapper:is(.clustra-cta-visible, .is-page-visible)
+    .contact-cta-visual {
+
+        animation:
+            globalCTAFade 0.65s ease both,
+            globalCTAMobile 0.65s ease both;
+
+    }
+
+    body:not(.clustra-home)
+    .home-contact-cta
+    .contact-cta-wrapper:is(.clustra-cta-visible, .is-page-visible)
+    .contact-cta-visual {
+        animation-delay: 180ms;
+    }
+
+}
+
+@keyframes globalCTAMobile {
+
+    from {
+        translate: 0 22px;
+        scale: 1;
+    }
+
+    to {
+        translate: 0 0;
+        scale: 1;
+    }
+
+}
+
+
+/* Keep focused CTA content visible */
+
+body:not(.clustra-home)
+.home-contact-cta
+.contact-cta-wrapper:focus-within
+.contact-cta-content {
+    animation: none !important;
+    opacity: 1;
+    translate: none;
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body:not(.clustra-home)
+    .home-contact-cta .contact-cta-wrapper
+    .contact-cta-content,
+
+    body:not(.clustra-home)
+    .home-contact-cta .contact-cta-wrapper
+    .contact-cta-visual {
+
+        animation: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+        scale: 1 !important;
+
+    }
+
+}
+
+/* =========================================
+   CLUSTRA — CONTACT PAGE GLOBAL ANIMATIONS
+   ========================================= */
+
+body.contact-page-motion .contact-page-enter {
+
+    --contact-enter-x: 0px;
+    --contact-enter-y: 0px;
+    --contact-enter-scale: 1;
+    --contact-enter-delay: 0ms;
+
+}
+
+
+/* DIRECTIONAL ANIMATIONS */
+
+body.contact-page-motion
+.contact-page-enter[data-contact-motion="left"] {
+    --contact-enter-x: -65px;
+}
+
+body.contact-page-motion
+.contact-page-enter[data-contact-motion="right"] {
+    --contact-enter-x: 65px;
+}
+
+body.contact-page-motion
+.contact-page-enter[data-contact-motion="up"] {
+    --contact-enter-y: 30px;
+}
+
+body.contact-page-motion
+.contact-page-enter[data-contact-motion="zoom"] {
+    --contact-enter-y: 20px;
+    --contact-enter-scale: 0.94;
+}
+
+
+/* ACTIVE SCROLL ANIMATION */
+
+body.contact-page-motion
+.contact-page-enter.contact-page-inview {
+
+    animation:
+        clustraContactPageMovement 0.95s
+        cubic-bezier(.22,1,.36,1)
+        var(--contact-enter-delay) both,
+
+        clustraContactPageFade 0.85s ease
+        var(--contact-enter-delay) both;
+
+}
+
+@keyframes clustraContactPageMovement {
+
+    from {
+        translate:
+            var(--contact-enter-x)
+            var(--contact-enter-y);
+
+        scale: var(--contact-enter-scale);
+    }
+
+    to {
+        translate: 0 0;
+        scale: 1;
+    }
+
+}
+
+@keyframes clustraContactPageFade {
+
+    from {
+        opacity: 0.2;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================
+   CTA — SAME ENTRANCE AS HOMEPAGE
+   ========================================= */
+
+body.contact-page-motion .discover-cta-wrapper {
+    overflow: hidden;
+}
+
+body.contact-page-motion
+.discover-cta-content.contact-page-enter {
+
+    --contact-enter-x: -65px;
+    --contact-enter-y: 0px;
+    --contact-enter-scale: 1;
+    --contact-enter-delay: 0ms;
+
+}
+
+body.contact-page-motion
+.discover-dashboard-visual.contact-page-enter {
+
+    --contact-enter-x: 0px;
+    --contact-enter-y: 20px;
+    --contact-enter-scale: 0.94;
+    --contact-enter-delay: 180ms;
+
+}
+
+
+/* =========================================
+   SCROLL PROGRESS INDICATOR
+   ========================================= */
+
+.contact-page-progress {
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    z-index: 9999;
+    pointer-events: none;
+
+}
+
+.contact-page-progress-bar {
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #087f8c,
+        #83dcd1
+    );
+
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    box-shadow: 0 0 8px rgba(8,127,140,0.25);
+
+}
+
+
+/* =========================================
+   SUBTLE SIDE BACKGROUND LIGHTING
+   ========================================= */
+
+body.contact-page-motion .contact-ambient-section {
+
+    position: relative;
+    isolation: isolate;
+
+}
+
+body.contact-page-motion .contact-ambient-layer {
+
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+.contact-ambient-layer::before,
+.contact-ambient-layer::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 420px;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(8,127,140,0.12),
+        transparent 70%
+    );
+
+}
+
+.contact-ambient-layer::before {
+
+    left: -140px;
+    top: 15%;
+
+    transform: translateY(
+        var(--contact-ambient-offset, 0px)
+    );
+
+}
+
+.contact-ambient-layer::after {
+
+    right: -140px;
+    top: 40%;
+
+    transform: translateY(
+        calc(var(--contact-ambient-offset, 0px) * -1)
+    );
+
+}
+
+
+/* =========================================
+   KEEP CONTACT IMAGE STATIC
+   ========================================= */
+
+body.contact-page-motion .conversation-image,
+body.contact-page-motion .conversation-image img {
+
+    animation: none !important;
+    transition: none !important;
+
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    clip-path: none !important;
+
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================= */
+
+body.contact-page-motion
+.contact-page-enter:focus-within {
+
+    animation: none !important;
+
+    opacity: 1 !important;
+    translate: none !important;
+    scale: 1 !important;
+
+}
+
+
+/* =========================================
+   TABLET AND MOBILE
+   ========================================= */
+
+@media (max-width: 1199px) {
+
+    .contact-ambient-layer {
+        display: none;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    body.contact-page-motion
+    .contact-page-enter {
+
+        --contact-enter-x: 0px !important;
+        --contact-enter-y: 22px !important;
+        --contact-enter-scale: 1 !important;
+
+    }
+
+    body.contact-page-motion
+    .contact-page-enter.contact-page-inview {
+
+        animation:
+            clustraContactPageMovement 0.65s
+            cubic-bezier(.22,1,.36,1)
+            var(--contact-enter-delay) both,
+
+            clustraContactPageFade 0.55s ease
+            var(--contact-enter-delay) both;
+
+    }
+
+    .contact-page-progress {
+        height: 2px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.contact-page-motion
+    .contact-page-enter {
+
+        animation: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+        scale: 1 !important;
+
+    }
+
+    .contact-ambient-layer {
+        display: none !important;
+    }
+
+}

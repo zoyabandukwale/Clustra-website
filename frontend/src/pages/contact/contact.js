@@ -667,3 +667,771 @@ if (
     });
 
 }
+
+/* =========================================
+   CONTACT HERO — REPEATABLE ANIMATION
+   ========================================= */
+
+(function initializeContactHeroAnimation() {
+
+    const contactHero = document.querySelector(
+        '.contact-hero'
+    );
+
+    if (!contactHero) return;
+
+    if (!('IntersectionObserver' in window)) return;
+
+    if (
+        window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
+    ) return;
+
+    contactHero.classList.add(
+        'contact-hero-motion-ready'
+    );
+
+    const contactHeroObserver =
+        new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    entry.target.classList.toggle(
+                        'contact-hero-visible',
+                        entry.isIntersecting
+                    );
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+    contactHeroObserver.observe(contactHero);
+
+})();
+
+
+/* =========================================
+   GET IN TOUCH — REPEATABLE ANIMATIONS
+   ========================================= */
+
+(function initializeEnquiryAnimations() {
+
+    const enquirySection = document.querySelector(
+        '.contact-introduction'
+    );
+
+    if (!enquirySection) return;
+
+    if (!('IntersectionObserver' in window)) return;
+
+    if (
+        window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
+    ) return;
+
+
+    enquirySection.classList.add(
+        'enquiry-motion-ready'
+    );
+
+
+    /* Sequential animation timing */
+
+    enquirySection.querySelectorAll(
+        '.enquiry-option'
+    ).forEach((option, index) => {
+
+        option.style.setProperty(
+
+            '--enquiry-delay',
+
+            `${index * 90}ms`
+
+        );
+
+    });
+
+
+    /* Animated heading and enquiry grid */
+
+    const enquiryElements =
+        enquirySection.querySelectorAll(
+
+            '.contact-heading, ' +
+            '.enquiry-open-grid'
+
+        );
+
+
+    const enquiryObserver =
+        new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add(
+                            'enquiry-visible'
+                        );
+
+                    } else if (
+                        !entry.target.contains(
+                            document.activeElement
+                        )
+                    ) {
+
+                        entry.target.classList.remove(
+                            'enquiry-visible'
+                        );
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.1
+            }
+
+        );
+
+
+    enquiryElements.forEach(element => {
+
+        enquiryObserver.observe(element);
+
+    });
+
+})();
+
+
+
+
+/* =========================================
+   CONTACT FORM — ADVANCED ANIMATIONS
+   ========================================= */
+
+(function initializeContactFormMotion() {
+
+    function init() {
+
+        const section = document.querySelector(
+            '.contact-form-section'
+        );
+
+        if (!section) return;
+
+        const image = section.querySelector(
+            '.conversation-image'
+        );
+
+        const formCard = section.querySelector(
+            '.contact-form-card'
+        );
+
+        const formHeading = section.querySelector(
+            '.conversation-form-heading'
+        );
+
+        const formTitle = section.querySelector(
+            '#contact-form-title'
+        );
+
+        const reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        );
+
+
+        /* REPEATABLE SCROLL ANIMATIONS */
+
+        if ('IntersectionObserver' in window) {
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+
+                    entries.forEach((entry) => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add(
+                                'contact-motion-visible'
+                            );
+
+                        } else {
+
+                            entry.target.classList.remove(
+                                'contact-motion-visible'
+                            );
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0,
+                    rootMargin: '0px 0px -30px 0px'
+                }
+            );
+if (formCard) observer.observe(formCard);
+
+
+/* IMAGE — INDEPENDENT SCROLL ANIMATION */
+
+if (image) {
+
+    const imageObserver = new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.intersectionRatio >= 0.45) {
+
+                    entry.target.classList.add(
+                        'contact-motion-visible'
+                    );
+
+                } else if (!entry.isIntersecting) {
+
+                    entry.target.classList.remove(
+                        'contact-motion-visible'
+                    );
+
+                }
+
+            });
+
+        },
+        {
+            threshold: [0, 0.45]
+        }
+    );
+
+    // imageObserver.observe(image);
+
+}
+        }
+
+
+        /* INTERACTIVE CURSOR SPOTLIGHT */
+
+        if (formCard) {
+
+            const supportsHover = window.matchMedia(
+                '(hover: hover) and (pointer: fine)'
+            );
+
+            formCard.addEventListener(
+                'pointermove',
+                (event) => {
+
+                    if (
+                        !supportsHover.matches ||
+                        reducedMotion.matches
+                    ) return;
+
+                    const rect = formCard.getBoundingClientRect();
+
+                    formCard.style.setProperty(
+                        '--contact-mouse-x',
+                        `${event.clientX - rect.left}px`
+                    );
+
+                    formCard.style.setProperty(
+                        '--contact-mouse-y',
+                        `${event.clientY - rect.top}px`
+                    );
+
+                },
+                { passive: true }
+            );
+
+        }
+
+
+        /* MESSAGE / DEMO TRANSITION */
+
+        function replayTabAnimation(element) {
+
+            if (!element || reducedMotion.matches) return;
+
+            element.classList.remove(
+                'contact-tab-transition'
+            );
+
+            void element.offsetWidth;
+
+            element.classList.add(
+                'contact-tab-transition'
+            );
+
+        }
+
+        if (formTitle && 'MutationObserver' in window) {
+
+            let previousTitle = formTitle.textContent.trim();
+
+            const tabObserver = new MutationObserver(() => {
+
+                const currentTitle =
+                    formTitle.textContent.trim();
+
+                if (currentTitle === previousTitle) return;
+
+                previousTitle = currentTitle;
+
+                replayTabAnimation(formHeading);
+
+                section.querySelectorAll(
+                    '.demo-only:not([hidden]), ' +
+                    '.message-only:not([hidden])'
+                ).forEach((field) => {
+
+                    if (field.getClientRects().length) {
+                        replayTabAnimation(field);
+                    }
+
+                });
+
+            });
+
+            tabObserver.observe(formTitle, {
+
+                childList: true,
+                characterData: true,
+                subtree: true
+
+            });
+
+        }
+
+    }
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            init,
+            { once: true }
+        );
+
+    } else {
+
+        init();
+
+    }
+
+})();
+
+/* =========================================
+   CLUSTRA — COMPLETE CONTACT PAGE ANIMATIONS
+   ========================================= */
+
+(function initializeContactPageAnimations() {
+
+    function init() {
+
+        if (!document.querySelector('.contact-hero')) {
+            return;
+        }
+
+        if (
+            document.body.classList.contains(
+                'contact-page-motion'
+            )
+        ) {
+            return;
+        }
+
+        document.body.classList.add('contact-page-motion');
+
+
+        const reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        );
+
+        const desktopView = window.matchMedia(
+            '(min-width: 1200px)'
+        );
+
+
+        /* =========================================
+           SCROLL ANIMATION CONFIGURATION
+
+           Hero, enquiry cards and contact form
+           retain their existing local animations.
+           ========================================= */
+
+        const animationGroups = [
+
+            /* Contact form — left content */
+
+            {
+                selector: '.conversation-content > .section-label',
+                animation: 'left',
+                delay: 0
+            },
+
+            {
+                selector: '.conversation-content > h2',
+                animation: 'left',
+                delay: 70
+            },
+
+            {
+                selector: '.conversation-content > p',
+                animation: 'left',
+                delay: 140
+            },
+
+
+            /* Discussion topics */
+
+            {
+                selector: '.conversation-topics > h3',
+                animation: 'up',
+                delay: 0
+            },
+
+            {
+                selector: '.conversation-topics li',
+                animation: 'left',
+                stagger: 80
+            },
+
+
+            /* CTA — homepage animation */
+
+            {
+                selector: '.discover-cta-content',
+                animation: 'left',
+                delay: 0
+            },
+
+            {
+                selector: '.discover-dashboard-visual',
+                animation: 'zoom',
+                delay: 180
+            }
+
+        ];
+
+
+        /* =========================================
+           REPEATABLE SCROLL OBSERVER
+           ========================================= */
+
+        if ('IntersectionObserver' in window) {
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+
+                    entries.forEach((entry) => {
+
+                        if (reducedMotion.matches) {
+
+                            entry.target.classList.remove(
+                                'contact-page-inview'
+                            );
+
+                            return;
+
+                        }
+
+                        if (entry.intersectionRatio >= 0.12) {
+
+                            entry.target.classList.add(
+                                'contact-page-inview'
+                            );
+
+                        } else if (!entry.isIntersecting) {
+
+                            entry.target.classList.remove(
+                                'contact-page-inview'
+                            );
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: [0, 0.12],
+                    rootMargin: '0px'
+                }
+            );
+
+
+            animationGroups.forEach((group) => {
+
+                const elements = document.querySelectorAll(
+                    group.selector
+                );
+
+                elements.forEach((element, index) => {
+
+                    const delay = group.stagger
+                        ? index * group.stagger
+                        : group.delay || 0;
+
+                    element.classList.add(
+                        'contact-page-enter'
+                    );
+
+                    element.dataset.contactMotion =
+                        group.animation;
+
+                    element.style.setProperty(
+                        '--contact-enter-delay',
+                        `${delay}ms`
+                    );
+
+                    observer.observe(element);
+
+                });
+
+            });
+
+        }
+
+
+        /* =========================================
+           CREATE SCROLL PROGRESS INDICATOR
+           ========================================= */
+
+        let progressBar = null;
+
+        if (!document.querySelector(
+            '.contact-page-progress, .clustra-scroll-progress'
+        )) {
+
+            const progressContainer =
+                document.createElement('div');
+
+            progressContainer.className =
+                'contact-page-progress';
+
+            progressContainer.setAttribute(
+                'aria-hidden',
+                'true'
+            );
+
+            progressBar = document.createElement('div');
+
+            progressBar.className =
+                'contact-page-progress-bar';
+
+            progressContainer.appendChild(progressBar);
+
+            document.body.appendChild(progressContainer);
+
+        }
+
+
+        /* =========================================
+           SIDE BACKGROUND EFFECTS
+           ========================================= */
+
+        const ambientSections = document.querySelectorAll(
+
+            '.contact-introduction, ' +
+            '.contact-form-section'
+
+        );
+
+        const ambientLayers = [];
+
+        ambientSections.forEach((section) => {
+
+            section.classList.add(
+                'contact-ambient-section'
+            );
+
+            const layer = document.createElement('div');
+
+            layer.className = 'contact-ambient-layer';
+
+            layer.setAttribute('aria-hidden', 'true');
+
+            section.prepend(layer);
+
+            ambientLayers.push({
+                section,
+                layer
+            });
+
+        });
+
+
+        /* =========================================
+           SCROLL PROGRESS AND BACKGROUND PARALLAX
+           ========================================= */
+
+        let ticking = false;
+
+        function updatePage() {
+
+            const scrollTop = window.scrollY;
+
+            const viewportHeight = window.innerHeight;
+
+            const totalHeight =
+                document.documentElement.scrollHeight -
+                viewportHeight;
+
+
+            /* Progress indicator */
+
+            const progress = totalHeight > 0
+
+                ? Math.max(
+                    0,
+                    Math.min(scrollTop / totalHeight, 1)
+                )
+
+                : 0;
+
+            if (progressBar) {
+
+                progressBar.style.transform =
+                    `scaleX(${progress})`;
+
+            }
+
+
+            /* Gentle background parallax */
+
+            if (
+                desktopView.matches &&
+                !reducedMotion.matches
+            ) {
+
+                ambientLayers.forEach(
+                    ({ section, layer }) => {
+
+                        const rect =
+                            section.getBoundingClientRect();
+
+                        if (
+                            rect.bottom < 0 ||
+                            rect.top > viewportHeight
+                        ) {
+                            return;
+                        }
+
+                        const centre =
+                            rect.top + rect.height / 2;
+
+                        const offset = Math.max(
+
+                            -55,
+
+                            Math.min(
+                                55,
+                                (viewportHeight / 2 - centre) * 0.09
+                            )
+
+                        );
+
+                        layer.style.setProperty(
+                            '--contact-ambient-offset',
+                            `${offset}px`
+                        );
+
+                    }
+                );
+
+            } else {
+
+                ambientLayers.forEach(({ layer }) => {
+
+                    layer.style.setProperty(
+                        '--contact-ambient-offset',
+                        '0px'
+                    );
+
+                });
+
+            }
+
+            ticking = false;
+
+        }
+
+
+        function requestUpdate() {
+
+            if (!ticking) {
+
+                ticking = true;
+
+                window.requestAnimationFrame(updatePage);
+
+            }
+
+        }
+
+
+        /* =========================================
+           INITIALIZE PAGE EVENTS
+           ========================================= */
+
+        window.addEventListener(
+            'scroll',
+            requestUpdate,
+            { passive: true }
+        );
+
+        window.addEventListener(
+            'resize',
+            requestUpdate
+        );
+
+        window.addEventListener(
+            'pageshow',
+            requestUpdate
+        );
+
+        window.addEventListener(
+            'load',
+            requestUpdate
+        );
+
+        reducedMotion.addEventListener(
+            'change',
+            requestUpdate
+        );
+
+        requestUpdate();
+
+    }
+
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            init,
+            { once: true }
+        );
+
+    } else {
+
+        init();
+
+    }
+
+})();

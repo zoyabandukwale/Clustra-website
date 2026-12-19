@@ -744,3 +744,717 @@ if (experienceSection) {
     updateExperience(0);
 
 }
+
+/* =========================================
+   PURPOSE SECTION — REPEATABLE IMAGE REVEAL
+   ========================================= */
+
+(function initializePurposeAnimation() {
+
+    const purposeSection = document.querySelector(
+        '.clustra-purpose'
+    );
+
+    if (!purposeSection) return;
+
+    if (!('IntersectionObserver' in window)) return;
+
+    const purposeMotionPreference = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    if (purposeMotionPreference.matches) return;
+
+
+    /* Remove previous animations from this section only */
+
+    purposeSection.querySelectorAll(
+        '.clustra-purpose-visual, ' +
+        '.clustra-purpose-content'
+    ).forEach(element => {
+
+        element.classList.remove('about-reveal');
+
+    });
+
+
+    /* Enable cinematic animation */
+
+    purposeSection.classList.add(
+        'purpose-motion-ready'
+    );
+
+
+    /* Repeat animation whenever section re-enters view */
+
+    const purposeObserver = new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                entry.target.classList.toggle(
+                    'is-purpose-visible',
+                    entry.isIntersecting
+                );
+
+            });
+
+        },
+
+        {
+            threshold: 0
+        }
+
+    );
+
+    purposeObserver.observe(purposeSection);
+
+})();
+
+/* =========================================
+   CORE PRINCIPLES — REPEATABLE ANIMATION
+   ========================================= */
+
+(function initializePrinciplesAnimation() {
+
+    const principlesSection = document.querySelector(
+        '.clustra-principles'
+    );
+
+    if (!principlesSection) return;
+
+    if (!('IntersectionObserver' in window)) return;
+
+    const motionPreference = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    if (motionPreference.matches) return;
+
+
+    /* Remove previous entrance animation */
+
+    principlesSection.querySelectorAll(
+        '.principles-heading, .principles-panels'
+    ).forEach(element => {
+
+        element.classList.remove('about-reveal');
+
+    });
+
+
+    /* Enable advanced animations */
+
+    principlesSection.classList.add(
+        'principles-motion-ready'
+    );
+
+
+    /* Assign sequential animation delay */
+
+    principlesSection.querySelectorAll(
+        '.principle-panel'
+    ).forEach((panel, index) => {
+
+        panel.style.setProperty(
+            '--principle-delay',
+            `${index * 90}ms`
+        );
+
+    });
+
+
+    /* Register elements */
+
+    const principlesElements =
+        principlesSection.querySelectorAll(
+            '.principles-heading, .principles-panels'
+        );
+
+
+    /* Repeat animation on every viewport entry */
+
+    const principlesObserver = new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        'principles-visible'
+                    );
+
+                } else if (
+                    !entry.target.contains(
+                        document.activeElement
+                    )
+                ) {
+
+                    entry.target.classList.remove(
+                        'principles-visible'
+                    );
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.08
+        }
+
+    );
+
+
+    principlesElements.forEach(element => {
+
+        principlesObserver.observe(element);
+
+    });
+
+})();
+
+
+/* =========================================
+   EXPERIENCE CLUSTRA — REPEATABLE ANIMATIONS
+   ========================================= */
+
+(function initializeExperienceAnimations() {
+
+    const experienceSection = document.querySelector(
+        '.clustra-experience'
+    );
+
+    if (!experienceSection) return;
+
+    if (!('IntersectionObserver' in window)) return;
+
+    const motionPreference = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    if (motionPreference.matches) return;
+
+
+    /* Remove previous heading animation */
+
+    const experienceHeading =
+        experienceSection.querySelector(
+            '.experience-heading'
+        );
+
+    if (experienceHeading) {
+
+        experienceHeading.classList.remove(
+            'about-reveal'
+        );
+
+    }
+
+
+    /* Enable new animation system */
+
+    experienceSection.classList.add(
+        'experience-motion-ready'
+    );
+
+
+    /* Observe existing section elements */
+
+    const experienceElements =
+        experienceSection.querySelectorAll(
+
+            '.experience-heading, ' +
+            '.experience-tabs, ' +
+            '.experience-grid'
+
+        );
+
+
+    const experienceObserver = new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        'experience-visible'
+                    );
+
+                } else if (
+                    !entry.target.contains(
+                        document.activeElement
+                    )
+                ) {
+
+                    entry.target.classList.remove(
+                        'experience-visible'
+                    );
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.08
+        }
+
+    );
+
+
+    experienceElements.forEach(element => {
+
+        experienceObserver.observe(element);
+
+    });
+
+
+    /* =========================================
+       TAB SWITCHING ANIMATION
+       ========================================= */
+
+    const experienceTitle = document.getElementById(
+        'experience-title'
+    );
+
+    const experienceContent = document.getElementById(
+        'experience-content'
+    );
+
+    const experienceGrid = experienceSection.querySelector(
+        '.experience-grid'
+    );
+
+
+    if (
+        experienceTitle &&
+        experienceContent &&
+        experienceGrid &&
+        'MutationObserver' in window
+    ) {
+
+        let previousTitle =
+            experienceTitle.textContent.trim();
+
+
+        const experienceChangeObserver =
+            new MutationObserver(() => {
+
+                const currentTitle =
+                    experienceTitle.textContent.trim();
+
+                if (currentTitle === previousTitle) return;
+
+                previousTitle = currentTitle;
+
+                if (motionPreference.matches) return;
+
+                if (
+                    !experienceGrid.classList.contains(
+                        'experience-visible'
+                    )
+                ) return;
+
+
+                experienceContent.classList.remove(
+                    'experience-tab-changed'
+                );
+
+
+                /* Restart text animation */
+
+                void experienceContent.offsetWidth;
+
+
+                experienceContent.classList.add(
+                    'experience-tab-changed'
+                );
+
+            });
+
+
+        experienceChangeObserver.observe(
+            experienceTitle,
+            {
+                childList: true,
+                characterData: true,
+                subtree: true
+            }
+        );
+
+    }
+
+})();
+
+
+/* =========================================
+   ABOUT US — OVERALL PAGE ANIMATION SYSTEM
+   ========================================= */
+
+(function initializeAboutPageAnimations() {
+
+    const aboutHero = document.querySelector(
+        '.about-hero'
+    );
+
+    if (!aboutHero) return;
+
+    if (
+        document.body.classList.contains(
+            'clustra-about'
+        )
+    ) return;
+
+    document.body.classList.add(
+        'clustra-about'
+    );
+
+
+    /* Animation preferences */
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    const desktopView = window.matchMedia(
+        '(min-width: 1200px)'
+    );
+
+
+    /* =========================================
+       1. SCROLL PROGRESS INDICATOR
+       ========================================= */
+
+    const progressContainer =
+        document.createElement('div');
+
+    progressContainer.className =
+        'about-scroll-progress';
+
+    progressContainer.setAttribute(
+        'aria-hidden',
+        'true'
+    );
+
+    const progressBar =
+        document.createElement('div');
+
+    progressBar.className =
+        'about-scroll-progress-bar';
+
+    progressContainer.appendChild(progressBar);
+
+    document.body.appendChild(progressContainer);
+
+
+    /* =========================================
+       2. AMBIENT BACKGROUND LAYERS
+       ========================================= */
+
+    const ambientSections = document.querySelectorAll(
+
+        '.clustra-purpose, ' +
+        '.clustra-direction, ' +
+        '.clustra-experience'
+
+    );
+
+    const ambientLayers = [];
+
+    ambientSections.forEach(section => {
+
+        section.classList.add(
+            'about-ambient-section'
+        );
+
+        const layer =
+            document.createElement('div');
+
+        layer.className = 'about-ambient-layer';
+
+        layer.setAttribute(
+            'aria-hidden',
+            'true'
+        );
+
+        section.prepend(layer);
+
+        ambientLayers.push({
+            section,
+            layer
+        });
+
+    });
+
+
+    /* =========================================
+       3. HERO REPLAY ANIMATION
+       ========================================= */
+
+    if (
+        'IntersectionObserver' in window &&
+        !reducedMotion.matches
+    ) {
+
+        const heroObserver =
+            new IntersectionObserver(
+
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        entry.target.classList.toggle(
+
+                            'about-hero-reset',
+
+                            !entry.isIntersecting &&
+                            !reducedMotion.matches
+
+                        );
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.08
+                }
+
+            );
+
+        heroObserver.observe(aboutHero);
+
+    }
+
+
+    /* =========================================
+       4. CTA — HOMEPAGE STYLE SCROLL REVEAL
+       ========================================= */
+
+    const aboutCTA = document.querySelector(
+        '.home-contact-cta .contact-cta-wrapper'
+    );
+
+    if (
+        aboutCTA &&
+        'IntersectionObserver' in window &&
+        !reducedMotion.matches
+    ) {
+
+        aboutCTA.classList.add(
+            'about-cta-motion-ready'
+        );
+
+        const ctaObserver =
+            new IntersectionObserver(
+
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add(
+                                'about-cta-visible'
+                            );
+
+                        } else if (
+                            !entry.target.contains(
+                                document.activeElement
+                            )
+                        ) {
+
+                            entry.target.classList.remove(
+                                'about-cta-visible'
+                            );
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.12
+                }
+
+            );
+
+        ctaObserver.observe(aboutCTA);
+
+    }
+
+
+    /* =========================================
+       5. SCROLL PROGRESS AND PARALLAX
+       ========================================= */
+
+    let frameRequested = false;
+
+    function updateAboutScrollEffects() {
+
+        const scrollTop = window.scrollY;
+
+        const scrollHeight =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        const progress = scrollHeight > 0
+
+            ? Math.min(
+                1,
+                Math.max(0, scrollTop / scrollHeight)
+            )
+
+            : 0;
+
+
+        progressBar.style.transform =
+            `scaleX(${progress})`;
+
+
+        /* Desktop background movement */
+
+        if (
+            desktopView.matches &&
+            !reducedMotion.matches
+        ) {
+
+            ambientLayers.forEach(({ section, layer }) => {
+
+                const rect =
+                    section.getBoundingClientRect();
+
+                if (
+                    rect.bottom < 0 ||
+                    rect.top > window.innerHeight
+                ) return;
+
+
+                const sectionCentre =
+                    rect.top + rect.height / 2;
+
+                const viewportCentre =
+                    window.innerHeight / 2;
+
+
+                const movement = Math.max(
+
+                    -60,
+
+                    Math.min(
+                        60,
+                        (viewportCentre - sectionCentre) * 0.12
+                    )
+
+                );
+
+
+                layer.style.setProperty(
+
+                    '--about-ambient-offset',
+
+                    `${movement}px`
+
+                );
+
+            });
+
+        } else {
+
+            ambientLayers.forEach(({ layer }) => {
+
+                layer.style.setProperty(
+                    '--about-ambient-offset',
+                    '0px'
+                );
+
+            });
+
+        }
+
+        frameRequested = false;
+
+    }
+
+
+    function requestAboutUpdate() {
+
+        if (frameRequested) return;
+
+        frameRequested = true;
+
+        requestAnimationFrame(
+            updateAboutScrollEffects
+        );
+
+    }
+
+
+    /* =========================================
+       6. EVENT LISTENERS
+       ========================================= */
+
+    window.addEventListener(
+
+        'scroll',
+
+        requestAboutUpdate,
+
+        {
+            passive: true
+        }
+
+    );
+
+    window.addEventListener(
+        'resize',
+        requestAboutUpdate
+    );
+
+    window.addEventListener(
+        'load',
+        requestAboutUpdate
+    );
+
+    window.addEventListener(
+        'pageshow',
+        requestAboutUpdate
+    );
+
+
+    reducedMotion.addEventListener(
+        'change',
+        requestAboutUpdate
+    );
+
+    desktopView.addEventListener(
+        'change',
+        requestAboutUpdate
+    );
+
+
+    if ('ResizeObserver' in window) {
+
+        const aboutResizeObserver =
+            new ResizeObserver(
+                requestAboutUpdate
+            );
+
+        aboutResizeObserver.observe(
+            document.body
+        );
+
+    }
+
+    requestAboutUpdate();
+
+})();
