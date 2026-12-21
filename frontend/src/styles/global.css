@@ -1463,3 +1463,547 @@ body.contact-page-motion
     }
 
 }
+
+
+
+
+/* =========================================
+   CLUSTRA — CONNECTED NETWORK INTRO
+   ========================================= */
+
+#clustra-first-loader {
+
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        ellipse at 50% 45%,
+        #174650 0%,
+        #102a43 52%,
+        #0b2036 100%
+    );
+
+    overflow: hidden;
+
+    z-index: 2147483647;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.45s ease,
+        visibility 0.45s ease;
+
+}
+
+
+/* =========================================
+   INTRO CONTENT
+   ========================================= */
+
+.clustra-network-intro {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 26px;
+
+}
+
+
+/* =========================================
+   TRACKING NETWORK
+   ========================================= */
+
+.clustra-intro-network {
+
+    position: relative;
+
+    width: 160px;
+    height: 160px;
+
+    animation: clustraNetworkAppear 0.65s ease both;
+
+}
+
+
+/* RADAR RINGS */
+
+.clustra-network-ring {
+
+    position: absolute;
+
+    inset: 16px;
+
+    border: 1px solid rgba(131, 220, 209, 0.35);
+
+    border-radius: 50%;
+
+    animation: clustraNetworkRing 0.8s
+        cubic-bezier(.22,1,.36,1) both;
+
+}
+
+.clustra-network-ring.ring-outer {
+
+    inset: 0;
+
+    border-style: dashed;
+
+    animation-delay: 0.2s;
+
+}
+
+
+/* =========================================
+   ANIMATED TRACKING POINTS
+   ========================================= */
+
+.clustra-network-node {
+
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    background: #83dcd1;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px rgba(131,220,209,0.6);
+
+    animation: clustraNetworkNode 0.45s
+        cubic-bezier(.22,1,.36,1) both;
+
+}
+
+.clustra-network-node.node-top {
+
+    top: 10px;
+    left: 74px;
+
+    animation-delay: 0.1s;
+
+}
+
+.clustra-network-node.node-right {
+
+    right: 20px;
+    top: 108px;
+
+    animation-delay: 0.25s;
+
+}
+
+.clustra-network-node.node-left {
+
+    left: 20px;
+    top: 108px;
+
+    animation-delay: 0.4s;
+
+}
+
+
+/* =========================================
+   CONNECTING NETWORK LINES
+   ========================================= */
+
+.clustra-network-line {
+
+    position: absolute;
+
+    top: 80px;
+    left: 80px;
+
+    width: 64px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        #087f8c,
+        #83dcd1
+    );
+
+    transform-origin: left center;
+
+    animation: clustraConnectLine 0.55s
+        cubic-bezier(.22,1,.36,1) both;
+
+}
+
+.clustra-network-line.line-top {
+
+    --network-angle: -90deg;
+
+    animation-delay: 0.15s;
+
+}
+
+.clustra-network-line.line-right {
+
+    --network-angle: 32deg;
+
+    animation-delay: 0.25s;
+
+}
+
+.clustra-network-line.line-left {
+
+    --network-angle: 148deg;
+
+    animation-delay: 0.35s;
+
+}
+
+
+/* =========================================
+   CENTRAL SAFETY SYMBOL
+   ========================================= */
+
+.clustra-network-core {
+
+    position: absolute;
+
+    top: 57px;
+    left: 57px;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #087f8c;
+
+    color: #ffffff;
+
+    font-size: 26px;
+    font-weight: 600;
+
+    border: 2px solid #83dcd1;
+    border-radius: 50%;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 0 25px rgba(131,220,209,0.3);
+
+    animation: clustraNetworkNode 0.6s
+        cubic-bezier(.22,1,.36,1) 0.45s both;
+
+}
+
+
+/* =========================================
+   CLUSTRA LOGO REVEAL
+   ========================================= */
+
+.clustra-network-logo {
+
+    font-size: clamp(42px, 7vw, 78px);
+
+    font-weight: 800;
+
+    letter-spacing: -3px;
+
+    line-height: 1;
+
+    color: #ffffff;
+
+    animation: clustraNetworkLogo 0.65s
+        cubic-bezier(.22,1,.36,1) 0.65s both;
+
+}
+
+.clustra-network-logo span {
+
+    color: #83dcd1;
+
+}
+
+
+/* =========================================
+   ANIMATED SCANNING LINE
+   ========================================= */
+
+.clustra-network-scan {
+
+    position: relative;
+
+    width: 160px;
+    height: 2px;
+
+    background: rgba(131,220,209,0.15);
+
+    border-radius: 4px;
+
+    overflow: hidden;
+
+    animation: clustraNetworkLogo 0.4s
+        ease 0.7s both;
+
+}
+
+.clustra-network-scan::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 65%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #83dcd1,
+        transparent
+    );
+
+    animation: clustraNetworkScan 0.85s
+        ease 0.8s both;
+
+}
+
+
+/* =========================================
+   KEYFRAME ANIMATIONS
+   ========================================= */
+
+@keyframes clustraNetworkAppear {
+
+    from {
+
+        opacity: 0;
+        transform: scale(0.7);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: scale(1);
+
+    }
+
+}
+
+
+@keyframes clustraNetworkRing {
+
+    from {
+
+        opacity: 0;
+        transform: scale(0.4);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: scale(1);
+
+    }
+
+}
+
+
+@keyframes clustraNetworkNode {
+
+    from {
+
+        opacity: 0;
+        transform: scale(0);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: scale(1);
+
+    }
+
+}
+
+
+@keyframes clustraConnectLine {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            rotate(var(--network-angle))
+            scaleX(0);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            rotate(var(--network-angle))
+            scaleX(1);
+
+    }
+
+}
+
+
+@keyframes clustraNetworkLogo {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px);
+
+        filter: blur(5px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+        filter: blur(0);
+
+    }
+
+}
+
+
+@keyframes clustraNetworkScan {
+
+    from {
+
+        transform: translateX(-100%);
+
+    }
+
+    to {
+
+        transform: translateX(160%);
+
+    }
+
+}
+
+
+/* =========================================
+   SKIP INTRO BUTTON
+   ========================================= */
+
+.clustra-intro-skip {
+
+    position: absolute;
+
+    right: 24px;
+    bottom: 24px;
+
+    padding: 8px 14px;
+
+    background: transparent;
+
+    border: 1px solid rgba(131,220,209,0.4);
+
+    border-radius: 6px;
+
+    color: #83dcd1;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================
+   SMOOTH WEBSITE REVEAL
+   ========================================= */
+
+#clustra-first-loader.clustra-loader-hidden {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 767px) {
+
+    .clustra-network-logo {
+
+        font-size: clamp(36px, 11vw, 48px);
+
+        letter-spacing: -2px;
+
+    }
+
+    .clustra-network-intro {
+
+        gap: 18px;
+
+    }
+
+    .clustra-intro-network {
+
+        zoom: 0.8;
+
+    }
+
+    .clustra-network-scan {
+
+        width: 120px;
+
+    }
+
+    .clustra-intro-skip {
+
+        right: 16px;
+        bottom: 16px;
+
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #clustra-first-loader {
+
+        display: none !important;
+
+    }
+
+}
