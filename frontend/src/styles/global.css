@@ -1775,8 +1775,8 @@ body.contact-page-motion
         transparent
     );
 
-    animation: clustraNetworkScan 0.85s
-        ease 0.8s both;
+    animation: clustraNetworkScan 2s
+    linear 0.8s both;
 
 }
 
@@ -2003,6 +2003,393 @@ body.contact-page-motion
     #clustra-first-loader {
 
         display: none !important;
+
+    }
+
+}
+
+
+
+
+/* ==========================================
+   CLUSTRA — GLOBAL SCROLL REVEAL SYSTEM
+   ========================================== */
+
+:root {
+
+    --clustra-reveal-distance: 36px;
+    --clustra-reveal-duration: 700ms;
+    --clustra-reveal-stagger: 100ms;
+    --clustra-reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+/* Initial animation state */
+
+.clustra-global-reveal {
+
+    opacity: 0;
+    translate: 0 var(--clustra-reveal-distance);
+
+    transition:
+        opacity var(--clustra-reveal-duration) ease,
+        translate var(--clustra-reveal-duration)
+        var(--clustra-reveal-easing);
+
+    transition-delay: var(--clustra-delay, 0ms);
+
+}
+
+/* Visible state */
+
+.clustra-global-reveal.is-revealed {
+
+    opacity: 1;
+    translate: 0 0;
+
+}
+
+/* Keyboard accessibility */
+
+.clustra-global-reveal:focus-within {
+
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0ms;
+
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 767px) {
+
+    :root {
+
+        --clustra-reveal-distance: 20px;
+        --clustra-reveal-duration: 600ms;
+
+    }
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .clustra-global-reveal {
+
+        opacity: 1 !important;
+        translate: none !important;
+        transition: none !important;
+
+    }
+
+}
+
+/* ==========================================
+   GLOBAL CTA — PREVENT DUPLICATE ANIMATIONS
+   ========================================== */
+
+.home-contact-cta
+.contact-cta-content.clustra-global-reveal,
+
+.home-contact-cta
+.contact-cta-visual.clustra-global-reveal {
+
+    animation: none !important;
+
+}
+
+
+/* ==========================================
+   CLUSTRA — GLOBAL CARD HOVER SYSTEM
+   ========================================== */
+
+:root {
+
+    --clustra-card-lift: -5px;
+
+    --clustra-card-zoom: 1.04;
+
+    --clustra-card-duration: 300ms;
+
+    --clustra-card-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --clustra-card-shadow:
+        0 12px 28px rgba(16, 42, 67, 0.10),
+        0 3px 8px rgba(8, 126, 140, 0.04);
+
+}
+
+
+/* ==========================================
+   SHARED CARD TRANSITIONS
+   ========================================== */
+
+html body :is(
+
+    .home-industry-card,
+
+    .industry-slide,
+
+    .overview-pillar,
+
+    .industry-card,
+
+    .rich-benefit-card,
+
+    .rich-environment-item,
+
+    .overview-v2-challenge,
+
+    .purpose-card,
+
+    .audience-card,
+
+    .principle-panel,
+
+    .enquiry-option,
+
+    .industries-gallery-item
+
+) {
+
+    transition:
+
+        opacity var(--clustra-reveal-duration, 700ms)
+        ease var(--clustra-delay, 0ms),
+
+        translate var(--clustra-reveal-duration, 700ms)
+        var(--clustra-reveal-easing)
+        var(--clustra-delay, 0ms),
+
+        transform var(--clustra-card-duration)
+        var(--clustra-card-easing),
+
+        box-shadow var(--clustra-card-duration) ease,
+
+        border-color var(--clustra-card-duration) ease,
+
+        background-color var(--clustra-card-duration) ease,
+
+        flex-grow 500ms ease,
+
+        flex-basis 500ms ease,
+
+        width 500ms ease,
+
+        color var(--clustra-card-duration) ease;
+
+}
+
+
+/* ==========================================
+   CARD IMAGE CONTAINERS
+   ========================================== */
+
+.home-industry-card,
+
+.industry-slide-image,
+
+.industry-card-image,
+
+.industries-gallery-item {
+
+    overflow: hidden;
+
+}
+
+
+/* ==========================================
+   SMOOTH IMAGE ZOOM
+   ========================================== */
+
+html body :is(
+
+    .home-industry-card,
+
+    .industry-slide-image,
+
+    .industry-card-image,
+
+    .industries-gallery-item
+
+) img {
+
+    scale: 1;
+
+    transition:
+
+        scale 450ms var(--clustra-card-easing),
+
+        transform 450ms var(--clustra-card-easing);
+
+    transform-origin: center;
+
+}
+
+
+/* ==========================================
+   DESKTOP HOVER EFFECTS
+   ========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    html body :is(
+
+        .home-industry-card,
+
+        .industry-slide,
+
+        .overview-pillar,
+
+        .industry-card,
+
+        .rich-benefit-card,
+
+        .rich-environment-item,
+
+        .overview-v2-challenge,
+
+        .purpose-card,
+
+        .audience-card,
+
+        .principle-panel,
+
+        .enquiry-option
+
+    ):is(
+
+        :not(.clustra-global-reveal),
+
+        .is-revealed
+
+    ):hover {
+
+        translate: 0 var(--clustra-card-lift);
+
+        transform: none;
+
+        box-shadow: var(--clustra-card-shadow);
+
+        transition-delay: 0ms;
+
+    }
+
+
+    /* IMAGE ZOOM ON HOVER */
+
+    html body :is(
+
+        .home-industry-card,
+
+        .industry-slide,
+
+        .industry-card,
+
+        .industries-gallery-item
+
+    ):hover img {
+
+        scale: var(--clustra-card-zoom);
+
+        transform: none;
+
+    }
+
+
+    /* MOVING INDUSTRIES GALLERY */
+
+    html body .industries-gallery-item:hover {
+
+        box-shadow: var(--clustra-card-shadow);
+
+    }
+
+}
+
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================== */
+
+html body :is(
+
+    .industry-card,
+
+    .industry-slide,
+
+    .principle-panel,
+
+    .enquiry-option
+
+):focus-visible {
+
+    outline: 2px solid #087e8c;
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html body :is(
+
+        .home-industry-card,
+
+        .industry-slide,
+
+        .overview-pillar,
+
+        .industry-card,
+
+        .rich-benefit-card,
+
+        .rich-environment-item,
+
+        .overview-v2-challenge,
+
+        .purpose-card,
+
+        .audience-card,
+
+        .principle-panel,
+
+        .enquiry-option,
+
+        .industries-gallery-item
+
+    ) {
+
+        transition: none !important;
+
+        translate: none !important;
+
+    }
+
+    html body :is(
+
+        .home-industry-card,
+
+        .industry-slide,
+
+        .industry-card,
+
+        .industries-gallery-item
+
+    ) img {
+
+        scale: 1 !important;
+
+        transform: none !important;
+
+        transition: none !important;
 
     }
 

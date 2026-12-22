@@ -1,4 +1,4 @@
-// import './home.css';
+import { registerClustraReveals } from '../../main.js';
 
 /* =========================================
    MOBILE NAVIGATION
@@ -63,63 +63,27 @@ if (menuToggle && navigation) {
 
 }
 
-// new js for version 2
-
-/* =========================================
-   PRODUCT OVERVIEW — SCROLL ANIMATION
-   ========================================= */
-
-const overviewElements = document.querySelectorAll(
-    '.overview-heading, .overview-description, .overview-pillar'
-);
-
-const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-).matches;
-
-if ('IntersectionObserver' in window && !reducedMotion) {
-
-    const overviewObserver = new IntersectionObserver(
-        (entries, observer) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add('is-visible');
-
-                    observer.unobserve(entry.target);
-
-                }
-
-            });
-
-        },
-        {
-            threshold: 0.1
-        }
-    );
-
-    overviewElements.forEach(element => {
-
-        element.classList.add('overview-reveal');
-
-        overviewObserver.observe(element);
-
-    });
-
-}
 
 /* =========================================
    CLUSTRA — INTERACTIVE WORKFLOW
    ========================================= */
 
-const workflowSection = document.querySelector('.home-workflow');
+/* =========================================
+   CLUSTRA — ADVANCED INTERACTIVE WORKFLOW
+   ========================================= */
+
+const workflowSection = document.querySelector(
+    '.home-workflow'
+);
 
 if (workflowSection) {
 
     const workflowVisual = workflowSection.querySelector(
         '.workflow-visual'
+    );
+
+    const workplaceMap = workflowSection.querySelector(
+        '.workplace-map'
     );
 
     const workflowSteps = workflowSection.querySelectorAll(
@@ -138,49 +102,232 @@ if (workflowSection) {
 
     const playButton = document.getElementById('workflow-play');
 
-    // const workflowMessages = [
-    //     'Connecting workforce',
-    //     'Understanding locations',
-    //     'Bringing information together',
-    //     'Supporting workplace awareness'
-    // ];
-    const workflowMessages = [
-    'Connecting employees',
-    'Tracking employee locations',
-    'Centralised workforce overview',
-    'Supporting safety decisions'
-];
-
-    const workflowReducedMotion = window.matchMedia(
+    const motionPreference = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
-    ).matches;
+    );
+
+    const workflowMessages = [
+
+        'Connecting employees',
+
+        'Tracking employee locations',
+
+        'Centralised workforce overview',
+
+        'Supporting safety decisions'
+
+    ];
 
     let currentWorkflowStep = 0;
 
     let workflowTimer = null;
 
-    let workflowPlaying = !workflowReducedMotion;
+    let workflowPlaying = !motionPreference.matches;
 
     let workflowInView = false;
 
-    /* Update selected step */
+    let manuallyPaused = false;
+
+
+    /* =========================================
+       ADVANCED MAP VISUALS
+       ========================================= */
+
+    workflowVisual.classList.add(
+        'workflow-showpiece'
+    );
+
+    const originalConnections =
+        workplaceMap.querySelector('.map-connections');
+
+    const showpieceMarkup = `
+
+        <g class="workflow-showpiece-layer"
+           aria-hidden="true">
+
+            <!-- STAGE 1 — CONNECT -->
+
+            <g class="workflow-stage-layer stage-connect">
+
+                <path class="workflow-connect-line"
+                      pathLength="1"
+                      d="M190 125 H145"/>
+
+                <path class="workflow-connect-line"
+                      pathLength="1"
+                      d="M420 125 H470"/>
+
+                <path class="workflow-connect-line"
+                      pathLength="1"
+                      d="M220 280 H245"/>
+
+                <path class="workflow-connect-line"
+                      pathLength="1"
+                      d="M425 275 H475"/>
+
+                <circle class="workflow-signal-point"
+                        cx="145" cy="125" r="5"/>
+
+                <circle class="workflow-signal-point"
+                        cx="470" cy="125" r="5"/>
+
+                <circle class="workflow-signal-point"
+                        cx="245" cy="280" r="5"/>
+
+                <circle class="workflow-signal-point"
+                        cx="475" cy="275" r="5"/>
+
+            </g>
+
+
+            <!-- STAGE 2 — TRACK -->
+
+            <g class="workflow-stage-layer stage-track">
+
+                <path class="workflow-track-route"
+                      pathLength="1"
+                      d="M420 125 V175 H505 V220"/>
+
+                <g class="workflow-tracking-marker">
+
+                    <circle r="23"
+                            class="workflow-tracking-ring"/>
+
+                    <circle r="13"
+                            fill="none"
+                            stroke="#087e8c"
+                            stroke-width="1.5"/>
+
+                    <circle r="6"
+                            fill="#087e8c"
+                            stroke="#ffffff"
+                            stroke-width="2"/>
+
+                </g>
+
+            </g>
+
+
+            <!-- STAGE 3 — OVERVIEW -->
+
+            <g class="workflow-stage-layer stage-overview">
+
+                <path class="workflow-overview-line"
+                      pathLength="1"
+                      style="--line-delay:0ms"
+                      d="M190 125 L280 175"/>
+
+                <path class="workflow-overview-line"
+                      pathLength="1"
+                      style="--line-delay:150ms"
+                      d="M420 125 L280 175"/>
+
+                <path class="workflow-overview-line"
+                      pathLength="1"
+                      style="--line-delay:300ms"
+                      d="M220 280 L280 175"/>
+
+                <path class="workflow-overview-line"
+                      pathLength="1"
+                      style="--line-delay:450ms"
+                      d="M425 275 L280 175"/>
+
+                <circle cx="280" cy="175" r="45"
+                        class="workflow-hub-ring"/>
+
+                <circle cx="280" cy="175" r="34"
+                        class="workflow-hub-ring-inner"/>
+
+            </g>
+
+
+            <!-- STAGE 4 — SAFETY -->
+
+            <g class="workflow-stage-layer stage-safety">
+
+                <rect x="295" y="190"
+                      width="245" height="140"
+                      rx="7"
+                      class="workflow-safety-zone"/>
+
+                <path d="M425 275 L280 175"
+                      pathLength="1"
+                      class="workflow-safety-line"/>
+
+                <circle cx="425" cy="275" r="25"
+                        class="workflow-safety-ring"/>
+
+                <rect x="365" y="310"
+                      width="132" height="17"
+                      rx="4"
+                      fill="#fff4dc"/>
+
+                <text x="431" y="322"
+                      text-anchor="middle"
+                      fill="#94651b"
+                      font-size="10"
+                      font-weight="600">
+                    Area for review
+                </text>
+
+            </g>
+
+        </g>
+
+    `;
+
+    if (originalConnections) {
+
+        originalConnections.insertAdjacentHTML(
+
+            'afterend',
+
+            showpieceMarkup
+
+        );
+
+    } else {
+
+        workplaceMap.insertAdjacentHTML(
+
+            'beforeend',
+
+            showpieceMarkup
+
+        );
+
+    }
+
+
+    /* =========================================
+       UPDATE SELECTED WORKFLOW STEP
+       ========================================= */
 
     function showWorkflowStep(index) {
 
         currentWorkflowStep =
+
             (index + workflowSteps.length) %
+
             workflowSteps.length;
 
         workflowSteps.forEach((step, stepIndex) => {
 
             const isActive =
+
                 stepIndex === currentWorkflowStep;
 
-            step.classList.toggle('is-active', isActive);
+            step.classList.toggle(
+                'is-active',
+                isActive
+            );
 
             step.setAttribute(
+
                 'aria-pressed',
+
                 String(isActive)
+
             );
 
         });
@@ -188,21 +335,33 @@ if (workflowSection) {
         workflowDots.forEach((dot, dotIndex) => {
 
             dot.classList.toggle(
+
                 'is-active',
+
                 dotIndex === currentWorkflowStep
+
             );
 
         });
 
         workflowVisual.dataset.stage =
-            currentWorkflowStep;
 
-        mapStatus.textContent =
-            workflowMessages[currentWorkflowStep];
+            String(currentWorkflowStep);
+
+        if (mapStatus) {
+
+            mapStatus.textContent =
+
+                workflowMessages[currentWorkflowStep];
+
+        }
 
     }
 
-    /* Stop automatic playback */
+
+    /* =========================================
+       AUTOMATIC PLAYBACK
+       ========================================= */
 
     function stopWorkflowTimer() {
 
@@ -212,69 +371,97 @@ if (workflowSection) {
 
     }
 
-    /* Start automatic playback */
-
     function startWorkflowTimer() {
 
         stopWorkflowTimer();
 
         if (
+
             !workflowPlaying ||
+
             !workflowInView ||
+
             document.hidden
+
         ) {
+
             return;
+
         }
 
         workflowTimer = setInterval(() => {
 
-            showWorkflowStep(currentWorkflowStep + 1);
+            showWorkflowStep(
 
-        }, 3000);
+                currentWorkflowStep + 1
+
+            );
+
+        }, 4500);
 
     }
 
-    /* Update playback state */
+
+    /* =========================================
+       PLAYBACK STATE
+       ========================================= */
 
     function updateWorkflowPlayback() {
 
-        playButton.textContent =
-    workflowPlaying ? 'Pause' : 'Play';
+        if (playButton) {
 
-playButton.classList.toggle(
-    'is-playing',
-    workflowPlaying
-);
+            playButton.textContent =
 
-        playButton.setAttribute(
-            'aria-label',
-            workflowPlaying
-                ? 'Pause animation'
-                : 'Play animation'
-        );
+                workflowPlaying ? 'Pause' : 'Play';
 
-        // workflowVisual.classList.toggle(
-        //     'is-paused',
-        //     !workflowPlaying ||
-        //     !workflowInView ||
-        //     document.hidden
-        // );
+            playButton.classList.toggle(
+
+                'is-playing',
+
+                workflowPlaying
+
+            );
+
+            playButton.setAttribute(
+
+                'aria-label',
+
+                workflowPlaying
+
+                    ? 'Pause animation'
+
+                    : 'Play animation'
+
+            );
+
+        }
+
         workflowVisual.classList.toggle(
-    'is-paused',
-    !workflowInView ||
-    document.hidden ||
-    workflowReducedMotion
-);
+
+            'is-paused',
+
+            !workflowInView ||
+
+            document.hidden ||
+
+            manuallyPaused
+
+        );
 
         startWorkflowTimer();
 
     }
 
-    /* Select a step manually */
+
+    /* =========================================
+       MANUAL STEP SELECTION
+       ========================================= */
 
     function selectWorkflowStep(index) {
 
         workflowPlaying = false;
+
+        manuallyPaused = false;
 
         showWorkflowStep(index);
 
@@ -292,51 +479,74 @@ playButton.classList.toggle(
 
     });
 
-    /* Previous button */
 
-    previousButton.addEventListener('click', () => {
+    /* PREVIOUS BUTTON */
 
-        selectWorkflowStep(currentWorkflowStep - 1);
+    previousButton?.addEventListener('click', () => {
 
-    });
+        selectWorkflowStep(
 
-    /* Next button */
+            currentWorkflowStep - 1
 
-    nextButton.addEventListener('click', () => {
-
-        selectWorkflowStep(currentWorkflowStep + 1);
+        );
 
     });
 
-    /* Play and pause */
 
-    playButton.addEventListener('click', () => {
+    /* NEXT BUTTON */
+
+    nextButton?.addEventListener('click', () => {
+
+        selectWorkflowStep(
+
+            currentWorkflowStep + 1
+
+        );
+
+    });
+
+
+    /* PLAY / PAUSE BUTTON */
+
+    playButton?.addEventListener('click', () => {
 
         workflowPlaying = !workflowPlaying;
+
+        manuallyPaused = !workflowPlaying;
 
         updateWorkflowPlayback();
 
     });
 
-    /* Play only when the section is visible */
+
+    /* =========================================
+       PLAY ONLY WHEN MAP IS VISIBLE
+       ========================================= */
 
     if ('IntersectionObserver' in window) {
 
         const workflowObserver = new IntersectionObserver(
+
             entries => {
 
                 entries.forEach(entry => {
 
-                    workflowInView = entry.isIntersecting;
+                    workflowInView =
+
+                        entry.isIntersecting &&
+
+                        entry.intersectionRatio >= 0.15;
 
                     updateWorkflowPlayback();
 
                 });
 
             },
+
             {
-                threshold: 0.2
+                threshold: [0, 0.15]
             }
+
         );
 
         workflowObserver.observe(workflowVisual);
@@ -347,15 +557,36 @@ playButton.classList.toggle(
 
     }
 
-    /* Pause when the browser tab is inactive */
 
-    document.addEventListener('visibilitychange', () => {
+    /* PAUSE WHEN BROWSER TAB IS INACTIVE */
+
+    document.addEventListener(
+
+        'visibilitychange',
+
+        updateWorkflowPlayback
+
+    );
+
+
+    /* ACCESSIBILITY */
+
+    motionPreference.addEventListener('change', () => {
+
+        if (motionPreference.matches) {
+
+            workflowPlaying = false;
+
+            manuallyPaused = false;
+
+        }
 
         updateWorkflowPlayback();
 
     });
 
-    /* Initialize */
+
+    /* INITIALIZE */
 
     showWorkflowStep(0);
 
@@ -363,7 +594,6 @@ playButton.classList.toggle(
 
 }
 
-// FAQ
 /* ==========================================
    CLUSTRA — FAQ FUNCTIONALITY
    ========================================== */
@@ -373,55 +603,73 @@ const faqSection = document.querySelector('.home-faq');
 if (faqSection) {
 
     const faqFilters = faqSection.querySelectorAll('.faq-filter');
+
     const faqItems = faqSection.querySelectorAll('.faq-item');
 
-    // Open or close a question
+
+    /* Open or close a question */
 
     function setFaqState(item, isOpen) {
 
         item.classList.toggle('is-open', isOpen);
 
         const question = item.querySelector('.faq-question');
+
         const answer = item.querySelector('.faq-answer');
 
+
         question.setAttribute(
+
             'aria-expanded',
+
             String(isOpen)
+
         );
+
 
         answer.inert = !isOpen;
 
     }
 
-    // Question accordion functionality
+
+    /* Question accordion functionality */
 
     faqItems.forEach(item => {
 
         const question = item.querySelector('.faq-question');
 
+
         question.addEventListener('click', () => {
 
             const wasOpen = item.classList.contains('is-open');
 
+
             faqItems.forEach(otherItem => {
+
                 setFaqState(otherItem, false);
+
             });
 
+
             if (!wasOpen) {
+
                 setFaqState(item, true);
+
             }
 
         });
 
     });
 
-    // Category filtering
+
+    /* Category filtering */
 
     faqFilters.forEach(filter => {
 
         filter.addEventListener('click', () => {
 
             const selectedCategory = filter.dataset.category;
+
 
             faqFilters.forEach(button => {
 
@@ -430,19 +678,27 @@ if (faqSection) {
                 button.classList.toggle('is-active', isActive);
 
                 button.setAttribute(
+
                     'aria-pressed',
+
                     String(isActive)
+
                 );
 
             });
 
+
             let firstVisibleItem = null;
+
 
             faqItems.forEach(item => {
 
                 const shouldShow =
+
                     selectedCategory === 'all' ||
+
                     item.dataset.category === selectedCategory;
+
 
                 setFaqState(item, false);
 
@@ -450,81 +706,34 @@ if (faqSection) {
 
                 item.classList.remove('faq-reveal');
 
+
                 if (shouldShow) {
 
                     void item.offsetWidth;
 
                     item.classList.add('faq-reveal');
 
+
                     if (!firstVisibleItem) {
+
                         firstVisibleItem = item;
+
                     }
 
                 }
 
             });
 
-            // Automatically open the first visible question
+
+            /* Automatically open the first visible question */
 
             if (firstVisibleItem) {
+
                 setFaqState(firstVisibleItem, true);
+
             }
 
         });
-
-    });
-
-}
-
-// industries and applivations
-
-/* ==========================================
-   CLUSTRA — INDUSTRIES SCROLL ANIMATION
-   ========================================== */
-
-const homeIndustryElements = document.querySelectorAll(
-    '.home-industries-heading, ' +
-    '.home-industry-card, ' +
-    '.home-industries-action'
-);
-
-const homeIndustryReducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-).matches;
-
-if (
-    'IntersectionObserver' in window &&
-    !homeIndustryReducedMotion
-) {
-
-    const homeIndustryObserver = new IntersectionObserver(
-        (entries, observer) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add('is-visible');
-
-                    observer.unobserve(entry.target);
-
-                }
-
-            });
-
-        },
-
-        {
-            threshold: 0.1
-        }
-
-    );
-
-    homeIndustryElements.forEach(element => {
-
-        element.classList.add('home-industry-reveal');
-
-        homeIndustryObserver.observe(element);
 
     });
 
@@ -535,11 +744,13 @@ if (
    VERSION 3 — INDUSTRY SLIDER
    ========================================= */
 
+/* =========================================
+   CLUSTRA — INDUSTRY SLIDER
+   ========================================= */
+
 (() => {
 
-    const showcase = document.querySelector(
-        '.industry-showcase'
-    );
+    const showcase = document.querySelector('.industry-showcase');
 
     if (!showcase) return;
 
@@ -549,6 +760,10 @@ if (
 
     const slides = Array.from(
         showcase.querySelectorAll('.industry-slide')
+    );
+
+    const controls = showcase.querySelector(
+        '.industry-slider-controls'
     );
 
     const previous = document.getElementById(
@@ -563,28 +778,79 @@ if (
         'industry-slider-dots'
     );
 
+
     if (
         !viewport ||
         !slides.length ||
+        !controls ||
         !previous ||
         !next ||
         !dotsContainer
     ) return;
 
+
+    /* Animation settings */
+
     const reducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
     );
 
-    const slideInterval = 2000;
+    const slideInterval = 4500;
 
     let currentSlide = 0;
     let sliderTimer = null;
-
     let sliderInView = false;
-    let sliderHovered = false;
+    let sliderPaused = reducedMotion.matches;
+
+
+    /* Create pause/play button */
+
+    const playPause = document.createElement('button');
+
+    playPause.type = 'button';
+
+    playPause.id = 'industry-slider-play';
+
+    playPause.className =
+        'industry-slider-arrow industry-slider-toggle';
+
+    controls.appendChild(playPause);
+
+
+    function updatePlaybackButton() {
+
+       playPause.textContent = '';
+
+playPause.dataset.state =
+    sliderPaused ? 'paused' : 'playing';
+
+        playPause.setAttribute(
+            'aria-label',
+            sliderPaused
+                ? 'Play industry slider'
+                : 'Pause industry slider'
+        );
+
+        playPause.title =
+            sliderPaused ? 'Play' : 'Pause';
+
+    }
+
+
+    playPause.addEventListener('click', () => {
+
+        sliderPaused = !sliderPaused;
+
+        updatePlaybackButton();
+
+        restartSlider();
+
+    });
 
 
     /* Create pagination dots */
+
+    dotsContainer.innerHTML = '';
 
     slides.forEach((slide, index) => {
 
@@ -612,6 +878,7 @@ if (
 
     });
 
+
     const dots = dotsContainer.querySelectorAll(
         '.industry-slider-dot'
     );
@@ -633,6 +900,7 @@ if (
             );
 
         });
+
 
         slides.forEach((slide, index) => {
 
@@ -660,6 +928,7 @@ if (
         currentSlide =
             (index + slides.length) % slides.length;
 
+
         viewport.scrollTo({
 
             left: currentSlide * viewport.clientWidth,
@@ -671,6 +940,7 @@ if (
 
         });
 
+
         updateDots();
 
         restartSlider();
@@ -678,13 +948,14 @@ if (
     }
 
 
-    /* Previous and next controls */
+    /* Previous and next buttons */
 
     previous.addEventListener('click', () => {
 
         showSlide(currentSlide - 1);
 
     });
+
 
     next.addEventListener('click', () => {
 
@@ -693,33 +964,7 @@ if (
     });
 
 
-    /* Update pagination while swiping */
-
-    viewport.addEventListener('scroll', () => {
-
-        if (!viewport.clientWidth) return;
-
-        currentSlide = Math.max(
-            0,
-            Math.min(
-                slides.length - 1,
-                Math.round(
-                    viewport.scrollLeft /
-                    viewport.clientWidth
-                )
-            )
-        );
-
-        updateDots();
-
-        restartSlider();
-
-    }, {
-        passive: true
-    });
-
-
-    /* Automatic sliding */
+    /* Automatic slider */
 
     function stopSlider() {
 
@@ -729,19 +974,37 @@ if (
 
     }
 
+
     function restartSlider() {
 
         stopSlider();
 
+
+        const activeElement = document.activeElement;
+
+        const keyboardFocus =
+
+            activeElement &&
+
+            activeElement !== playPause &&
+
+            showcase.contains(activeElement) &&
+
+            activeElement.matches(':focus-visible');
+
+
         if (
-            reducedMotion.matches ||
+
+            sliderPaused ||
+
             !sliderInView ||
-            sliderHovered ||
+
             document.hidden ||
-            showcase.contains(document.activeElement)
-        ) {
-            return;
-        }
+
+            keyboardFocus
+
+        ) return;
+
 
         sliderTimer = setTimeout(() => {
 
@@ -752,36 +1015,50 @@ if (
     }
 
 
-    /* Pause while the visitor reads the card */
+    /* Synchronize pagination during swiping */
 
-    showcase.addEventListener('pointerenter', event => {
+    viewport.addEventListener('scroll', () => {
 
-        if (event.pointerType === 'mouse') {
+        if (!viewport.clientWidth) return;
 
-            sliderHovered = true;
 
-            stopSlider();
+        currentSlide = Math.max(
 
-        }
+            0,
+
+            Math.min(
+
+                slides.length - 1,
+
+                Math.round(
+                    viewport.scrollLeft /
+                    viewport.clientWidth
+                )
+
+            )
+
+        );
+
+
+        updateDots();
+
+        restartSlider();
+
+    }, {
+
+        passive: true
 
     });
 
-    showcase.addEventListener('pointerleave', event => {
 
-        if (event.pointerType === 'mouse') {
+    /* Keyboard accessibility */
 
-            sliderHovered = false;
+    showcase.addEventListener('focusin', () => {
 
-            restartSlider();
-
-        }
+        restartSlider();
 
     });
 
-
-    /* Prevent automatic movement during keyboard use */
-
-    showcase.addEventListener('focusin', stopSlider);
 
     showcase.addEventListener('focusout', () => {
 
@@ -789,8 +1066,6 @@ if (
 
     });
 
-
-    /* Keyboard navigation */
 
     viewport.addEventListener('keydown', event => {
 
@@ -801,6 +1076,7 @@ if (
             showSlide(currentSlide + 1);
 
         }
+
 
         if (event.key === 'ArrowLeft') {
 
@@ -813,11 +1089,12 @@ if (
     });
 
 
-    /* Animate only when visible on screen */
+    /* Start automatically when visible */
 
     if ('IntersectionObserver' in window) {
 
         const observer = new IntersectionObserver(
+
             entries => {
 
                 entries.forEach(entry => {
@@ -829,12 +1106,17 @@ if (
                 });
 
             },
+
             {
-                threshold: 0.2
+
+                threshold: 0.05
+
             }
+
         );
 
-        observer.observe(showcase);
+
+        observer.observe(viewport);
 
     } else {
 
@@ -843,20 +1125,36 @@ if (
     }
 
 
-    /* Pause when browser tab is inactive */
+    /* Pause when browser tab becomes inactive */
 
     document.addEventListener(
+
         'visibilitychange',
-        restartSlider
-    );
 
-    reducedMotion.addEventListener(
-        'change',
         restartSlider
+
     );
 
 
-    /* Maintain alignment when screen size changes */
+    /* Reduced-motion accessibility */
+
+    reducedMotion.addEventListener('change', event => {
+
+        if (event.matches) {
+
+            sliderPaused = true;
+
+        }
+
+
+        updatePlaybackButton();
+
+        restartSlider();
+
+    });
+
+
+    /* Maintain alignment on resize */
 
     window.addEventListener('resize', () => {
 
@@ -868,12 +1166,16 @@ if (
 
         });
 
+        restartSlider();
+
     });
 
 
-    /* Initialize */
+    /* Initialize slider */
 
     updateDots();
+
+    updatePlaybackButton();
 
     restartSlider();
 
@@ -890,13 +1192,16 @@ if (
 
     if (!faqSection) return;
 
+
     const faqList = faqSection.querySelector('.faq-list');
 
     if (!faqList) return;
 
+
     const faqItems = Array.from(
         faqList.querySelectorAll('.faq-item')
     );
+
 
     if (!faqItems.length) return;
 
@@ -913,6 +1218,7 @@ if (
     const answerPanel = document.createElement('div');
 
     answerPanel.className = 'faq-scan-panel';
+
 
     answerPanel.innerHTML = `
 
@@ -937,6 +1243,7 @@ if (
 
     splitLayout.appendChild(answerPanel);
 
+
     faqSection.classList.add('faq-split-enhanced');
 
 
@@ -944,13 +1251,16 @@ if (
 
     const panelAnswer = answerPanel.querySelector('p');
 
+
     const desktopView = window.matchMedia(
         '(min-width: 768px)'
     );
 
+
     const reducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
     );
+
 
     let lastActiveItem = null;
 
@@ -960,8 +1270,11 @@ if (
     function isVisible(item) {
 
         return (
+
             !item.hidden &&
+
             window.getComputedStyle(item).display !== 'none'
+
         );
 
     }
@@ -974,8 +1287,11 @@ if (
         return faqItems.find(item => {
 
             return (
+
                 isVisible(item) &&
+
                 item.classList.contains('is-open')
+
             );
 
         });
@@ -988,6 +1304,7 @@ if (
     function updateAnswerPanel(animate = true) {
 
         const activeItem = getActiveItem();
+
 
         if (!activeItem) {
 
@@ -1003,6 +1320,7 @@ if (
 
         }
 
+
         if (activeItem === lastActiveItem) return;
 
 
@@ -1010,11 +1328,14 @@ if (
             '.faq-question span:first-child'
         );
 
+
         const answer = activeItem.querySelector(
             '.faq-answer-inner'
         );
 
+
         if (!question || !answer) return;
+
 
         lastActiveItem = activeItem;
 
@@ -1024,6 +1345,7 @@ if (
         panelQuestion.textContent =
             question.textContent.trim();
 
+
         panelAnswer.textContent =
             answer.textContent.trim();
 
@@ -1032,10 +1354,15 @@ if (
 
         answerPanel.classList.remove('is-scanning');
 
+
         if (
+
             animate &&
+
             desktopView.matches &&
+
             !reducedMotion.matches
+
         ) {
 
             void answerPanel.offsetWidth;
@@ -1053,9 +1380,12 @@ if (
 
         const button = event.target.closest('.faq-question');
 
+
         if (!button || !desktopView.matches) return;
 
+
         const item = button.closest('.faq-item');
+
 
         if (item && item.classList.contains('is-open')) {
 
@@ -1076,6 +1406,7 @@ if (
 
     });
 
+
     faqObserver.observe(faqList, {
 
         subtree: true,
@@ -1083,10 +1414,15 @@ if (
         attributes: true,
 
         attributeFilter: [
+
             'class',
+
             'hidden',
+
             'aria-expanded',
+
             'style'
+
         ]
 
     });
@@ -1095,6 +1431,7 @@ if (
     /* Synchronize after category selection */
 
     faqSection.querySelectorAll('.faq-filter')
+
         .forEach(filter => {
 
             filter.addEventListener('click', () => {
@@ -1107,6 +1444,7 @@ if (
                             isVisible
                         );
 
+
                         if (firstVisibleItem) {
 
                             firstVisibleItem.querySelector(
@@ -1116,6 +1454,7 @@ if (
                         }
 
                     }
+
 
                     updateAnswerPanel(true);
 
@@ -1143,289 +1482,134 @@ if (
 
 })();
 
+
 /* =========================================
-   VERSION 3 — ADVANCED HOMEPAGE SCROLL ENGINE
+   HOMEPAGE — GLOBAL SCROLL ANIMATIONS
    ========================================= */
 
-(() => {
+registerClustraReveals([
 
-    /* Run only on the homepage */
+    /* Get to Know CLUSTRA */
 
-    if (!document.body.classList.contains('clustra-home')) {
+    {
 
-        return;
-
-    }
-
-
-    /* Respect reduced-motion preferences */
-
-    const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    );
-
-    if (
-        reducedMotion.matches ||
-        !('IntersectionObserver' in window)
-    ) {
-
-        return;
-
-    }
-
-
-    /* =========================================
-       ANIMATION CONFIGURATION
-       ========================================= */
-
-    const animationGroups = [
-
-        /* Get to Know CLUSTRA */
-
-        {
-            selector: '.overview-heading',
-            animation: 'left',
-            delay: 0
-        },
-
-        {
-            selector: '.overview-description',
-            animation: 'right',
-            delay: 120
-        },
-
-        {
-            selector: '.overview-pillar',
-            animation: 'up',
-            stagger: 150
-        },
-
-
-        /* How CLUSTRA Works */
-
-        {
-            selector: '.workflow-heading',
-            animation: 'up',
-            delay: 0
-        },
-
-        {
-            selector: '.workflow-visual',
-            animation: 'zoom',
-            delay: 0
-        },
-
-        {
-            selector: '.workflow-content',
-            animation: 'right',
-            delay: 160
-        },
-
-
-        /* Industries */
-
-        {
-            selector: '.home-industries-heading',
-            animation: 'left',
-            delay: 0
-        },
-
-        {
-            selector: '.industry-showcase',
-            animation: 'reveal',
-            delay: 100
-        },
-
-        {
-            selector: '.home-industries-action',
-            animation: 'up',
-            delay: 100
-        },
-
-
-        /* Frequently Asked Questions */
-
-        {
-            selector: '.faq-heading',
-            animation: 'up',
-            delay: 0
-        },
-
-        {
-            selector: '.faq-filters',
-            animation: 'up',
-            delay: 100
-        },
-
-        {
-            selector: '.faq-list',
-            animation: 'left',
-            delay: 0
-        },
-
-        {
-            selector: '.faq-scan-panel',
-            animation: 'right',
-            delay: 150
-        },
-
-
-        /* Contact CTA */
-
-        {
-            selector: '.contact-cta-content',
-            animation: 'left',
-            delay: 0
-        },
-
-        {
-            selector: '.contact-cta-visual',
-            animation: 'zoom',
-            delay: 180
-        }
-
-    ];
-
-
-    /* =========================================
-       REVEAL ELEMENT
-       ========================================= */
-
-    function revealElement(element) {
-
-    element.classList.add(
-        'clustra-scroll-visible'
-    );
-
-}
-
-
-    /* =========================================
-       SCROLL OBSERVER
-       ========================================= */
-
-    /* =========================================
-   REPEATING SCROLL ANIMATIONS
-   ========================================= */
-
-const observer = new IntersectionObserver(
-
-    entries => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                revealElement(entry.target);
-
-            } else if (
-                !reducedMotion.matches &&
-                !entry.target.contains(document.activeElement)
-            ) {
-
-                entry.target.classList.remove(
-                    'clustra-scroll-visible'
-                );
-
-            }
-
-        });
+        selector: '.overview-heading'
 
     },
 
     {
-        threshold: 0.12,
 
-        rootMargin: '0px'
+        selector: '.overview-description',
+
+        delay: 100
+
+    },
+
+    {
+
+        selector: '.overview-pillar',
+
+        stagger: true
+
+    },
+
+
+    /* How CLUSTRA Works */
+
+    {
+
+        selector: '.workflow-heading'
+
+    },
+
+    {
+
+        selector: '.workflow-visual'
+
+    },
+
+    {
+
+        selector: '.workflow-content',
+
+        delay: 100
+
+    },
+
+
+    /* Industries */
+
+    {
+
+        selector: '.home-industries-heading'
+
+    },
+
+    {
+
+        selector: '.industry-showcase',
+
+        delay: 100
+
+    },
+
+    {
+
+        selector: '.home-industries-action',
+
+        delay: 100
+
+    },
+
+
+    /* Frequently Asked Questions */
+
+    {
+
+        selector: '.faq-heading'
+
+    },
+
+    {
+
+        selector: '.faq-filters',
+
+        delay: 100
+
+    },
+
+    {
+
+        selector: '.faq-list'
+
+    },
+
+    {
+
+        selector: '.faq-scan-panel',
+
+        delay: 100
+
+    },
+
+
+    /* Contact CTA */
+
+    {
+
+        selector: '.contact-cta-content'
+
+    },
+
+    {
+
+        selector: '.contact-cta-visual',
+
+        delay: 100
+
     }
 
-);
-
-    /* =========================================
-       REGISTER ANIMATED ELEMENTS
-       ========================================= */
-
-    animationGroups.forEach(group => {
-
-        const elements = document.querySelectorAll(
-            group.selector
-        );
-
-        elements.forEach((element, index) => {
-
-            const delay = group.stagger
-                ? index * group.stagger
-                : group.delay || 0;
-
-
-            /* Avoid duplicate entrance animations
-               on the existing overview elements */
-
-            element.classList.remove(
-                'overview-reveal'
-            );
-
-
-            /* Add the new animation */
-
-            element.classList.add(
-                'clustra-scroll-reveal'
-            );
-
-            element.dataset.reveal =
-                group.animation;
-
-            element.style.setProperty(
-                '--reveal-delay',
-                `${delay}ms`
-            );
-
-
-            /* Observe the element */
-
-            observer.observe(element);
-
-        });
-
-    });
-
-
-    /* Reveal immediately if keyboard focus enters */
-
-    document.addEventListener('focusin', event => {
-
-        const element = event.target.closest(
-            '.clustra-scroll-reveal'
-        );
-
-        if (element) {
-
-            revealElement(element);
-
-        }
-
-    });
-
-
-    /* Reveal remaining elements if motion settings change */
-
-    reducedMotion.addEventListener('change', event => {
-
-        if (!event.matches) return;
-
-        document.querySelectorAll(
-            '.clustra-scroll-reveal'
-        ).forEach(element => {
-
-            revealElement(element);
-
-        });
-
-    });
-
-})();
-
-
+]);
 
 
 /* =========================================
@@ -1450,15 +1634,22 @@ const observer = new IntersectionObserver(
     progressContainer.className =
         'clustra-scroll-progress';
 
+
     progressContainer.setAttribute(
+
         'aria-hidden',
+
         'true'
+
     );
+
 
     const progressBar = document.createElement('div');
 
+
     progressBar.className =
         'clustra-scroll-progress-bar';
+
 
     progressContainer.appendChild(progressBar);
 
@@ -1470,12 +1661,12 @@ const observer = new IntersectionObserver(
        ========================================= */
 
     const ambientSections = document.querySelectorAll(
-
         '#about-clustra, #industries, #faq'
-
     );
 
+
     const ambientLayers = [];
+
 
     ambientSections.forEach(section => {
 
@@ -1483,20 +1674,31 @@ const observer = new IntersectionObserver(
             'clustra-ambient-section'
         );
 
+
         const layer = document.createElement('div');
+
 
         layer.className = 'clustra-ambient-layer';
 
+
         layer.setAttribute(
+
             'aria-hidden',
+
             'true'
+
         );
+
 
         section.prepend(layer);
 
+
         ambientLayers.push({
+
             section,
+
             layer
+
         });
 
     });
@@ -1510,9 +1712,11 @@ const observer = new IntersectionObserver(
         '(prefers-reduced-motion: reduce)'
     );
 
+
     const desktopView = window.matchMedia(
         '(min-width: 1200px)'
     );
+
 
     let frameRequested = false;
 
@@ -1527,18 +1731,26 @@ const observer = new IntersectionObserver(
 
         const scrollTop = window.scrollY;
 
+
         const scrollHeight =
+
             document.documentElement.scrollHeight -
+
             window.innerHeight;
+
 
         const progress = scrollHeight > 0
 
             ? Math.min(
+
                 1,
+
                 Math.max(0, scrollTop / scrollHeight)
+
             )
 
             : 0;
+
 
         progressBar.style.transform =
             `scaleX(${progress})`;
@@ -1547,8 +1759,11 @@ const observer = new IntersectionObserver(
         /* Background parallax */
 
         if (
+
             desktopView.matches &&
+
             !reducedMotion.matches
+
         ) {
 
             ambientLayers.forEach(({ section, layer }) => {
@@ -1556,22 +1771,29 @@ const observer = new IntersectionObserver(
                 const rect =
                     section.getBoundingClientRect();
 
+
                 /* Animate only nearby sections */
 
                 if (
+
                     rect.bottom < 0 ||
+
                     rect.top > window.innerHeight
+
                 ) {
 
                     return;
 
                 }
 
+
                 const sectionCentre =
                     rect.top + rect.height / 2;
 
+
                 const viewportCentre =
                     window.innerHeight / 2;
+
 
                 const movement = Math.max(
 
@@ -1586,6 +1808,7 @@ const observer = new IntersectionObserver(
                     )
 
                 );
+
 
                 layer.style.setProperty(
 
@@ -1602,13 +1825,17 @@ const observer = new IntersectionObserver(
             ambientLayers.forEach(({ layer }) => {
 
                 layer.style.setProperty(
+
                     '--ambient-offset',
+
                     '0px'
+
                 );
 
             });
 
         }
+
 
         frameRequested = false;
 
@@ -1623,10 +1850,14 @@ const observer = new IntersectionObserver(
 
         if (frameRequested) return;
 
+
         frameRequested = true;
 
+
         window.requestAnimationFrame(
+
             updateScrollEffects
+
         );
 
     }
@@ -1637,26 +1868,44 @@ const observer = new IntersectionObserver(
        ========================================= */
 
     window.addEventListener(
+
         'scroll',
+
         requestUpdate,
+
         {
+
             passive: true
+
         }
+
     );
+
 
     window.addEventListener(
+
         'resize',
+
         requestUpdate
+
     );
+
 
     reducedMotion.addEventListener(
+
         'change',
+
         requestUpdate
+
     );
 
+
     desktopView.addEventListener(
+
         'change',
+
         requestUpdate
+
     );
 
 
@@ -1664,14 +1913,22 @@ const observer = new IntersectionObserver(
        refreshed in the middle */
 
     window.addEventListener(
+
         'pageshow',
+
         requestUpdate
+
     );
 
+
     window.addEventListener(
+
         'load',
+
         requestUpdate
+
     );
+
 
     requestUpdate();
 

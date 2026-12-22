@@ -138,7 +138,9 @@
     `;
 
 
-    document.body.prepend(loader);
+    document.documentElement.classList.add('clustra-intro-running');
+
+document.body.prepend(loader);
 
 
     /* ANIMATION TIMING */
@@ -167,10 +169,13 @@
 
         setTimeout(() => {
 
-            loader.remove();
+    loader.remove();
 
-        }, 450);
+    document.documentElement.classList.remove(
+        'clustra-intro-running'
+    );
 
+}, 450);
     }
 
 
@@ -182,7 +187,7 @@
             performance.now() - startTime;
 
         const remaining =
-            Math.max(1650 - elapsed, 0);
+            Math.max(2800 - elapsed, 0);
 
         setTimeout(hideLoader, remaining);
 
@@ -233,7 +238,7 @@
 
     /* SAFETY FALLBACK */
 
-    setTimeout(hideLoader, 1900);
+    setTimeout(hideLoader, 3200);
 
 
     /* REMOVE WHEN LEAVING THE PAGE */
