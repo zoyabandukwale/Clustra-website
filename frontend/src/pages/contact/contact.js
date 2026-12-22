@@ -1,5 +1,12 @@
 /* =========================================
-   CONTACT — MOBILE NAVIGATION
+   CLUSTRA — CONTACT PAGE
+   ========================================= */
+
+import { registerClustraReveals } from '../../main.js';
+
+
+/* =========================================
+   MOBILE NAVIGATION
    ========================================= */
 
 const menuToggle = document.querySelector('.menu-toggle');
@@ -70,7 +77,7 @@ if (menuToggle && navigation) {
 
 
 /* =========================================
-   CONTACT — DYNAMIC ENQUIRY FORM
+   DYNAMIC ENQUIRY FORM
    ========================================= */
 
 const enquiryOptions = document.querySelectorAll(
@@ -85,57 +92,47 @@ const tabsContainer = document.querySelector(
     '.contact-form-tabs'
 );
 
-const contactForm = document.getElementById(
-    'contact-form'
-);
+const contactForm = document.getElementById('contact-form');
 
-const formTitle = document.getElementById(
-    'contact-form-title'
-);
+const formTitle = document.getElementById('contact-form-title');
 
 const formDescription = document.getElementById(
     'contact-form-description'
 );
 
-const subjectField = document.getElementById(
-    'enquiry-subject'
-);
+const subjectField = document.getElementById('enquiry-subject');
 
-const submitText = document.getElementById(
-    'contact-submit-text'
-);
+const submitText = document.getElementById('contact-submit-text');
 
-const companyField = document.getElementById(
-    'company'
-);
+const fullNameField = document.getElementById('full-name');
+
+const emailField = document.getElementById('email');
+
+const companyField = document.getElementById('company');
 
 const companyRequired = document.getElementById(
     'company-required'
 );
 
-const industryField = document.getElementById(
-    'industry'
+const phoneField = document.getElementById('phone');
+
+const industryField = document.getElementById('industry');
+
+const messageField = document.getElementById('message');
+
+const demoRequirementsField = document.getElementById(
+    'demo-requirements'
 );
 
-const messageField = document.getElementById(
-    'message'
-);
+const formStatus = document.getElementById('form-status');
 
-const formStatus = document.getElementById(
-    'form-status'
-);
+const demoFields = document.querySelectorAll('.demo-only');
 
-const demoFields = document.querySelectorAll(
-    '.demo-only'
-);
+const messageFields = document.querySelectorAll('.message-only');
 
-const messageFields = document.querySelectorAll(
-    '.message-only'
-);
-
-const reduceMotion = window.matchMedia(
+const motionPreference = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
-).matches;
+);
 
 
 /* =========================================
@@ -158,9 +155,80 @@ let selectedEnquiry = 'general';
 
 let lastMessageEnquiry = 'general';
 
+let isSubmitting = false;
+
+let formStatusTimer = null;
+
 
 /* =========================================
-   SHOW / HIDE CONDITIONAL FIELDS
+   FORMSPREE CONFIGURATION
+   ========================================= */
+
+const contactFormEndpoint =
+    'https://formspree.io/f/mkjbpgjo';
+
+/*
+   Temporary prototype configuration.
+
+   Actual submissions are enabled locally
+   until the official email is approved.
+*/
+
+const contactSubmissionEnabled = import.meta.env.DEV;
+
+
+/* =========================================
+   FORM STATUS HELPERS
+   ========================================= */
+
+function clearFormStatus() {
+
+    clearTimeout(formStatusTimer);
+
+    formStatusTimer = null;
+
+    if (!formStatus) return;
+
+    formStatus.hidden = true;
+
+    formStatus.textContent = '';
+
+    delete formStatus.dataset.state;
+
+}
+
+function showFormStatus(type, message) {
+
+    clearTimeout(formStatusTimer);
+
+    formStatusTimer = null;
+
+    if (!formStatus) return;
+
+    formStatus.dataset.state = type;
+
+    formStatus.textContent = message;
+
+    formStatus.hidden = false;
+
+
+    /* AUTOMATICALLY DISMISS SUCCESS */
+
+    if (type === 'success') {
+
+        formStatusTimer = setTimeout(() => {
+
+            clearFormStatus();
+
+        }, 5000);
+
+    }
+
+}
+
+
+/* =========================================
+   SHOW / HIDE CONDITIONAL FORM FIELDS
    ========================================= */
 
 function toggleFormFields(elements, visible) {
@@ -192,7 +260,7 @@ function toggleFormFields(elements, visible) {
 
 function animateFormSwitch() {
 
-    if (reduceMotion) return;
+    if (motionPreference.matches) return;
 
     const heading = document.querySelector(
         '.conversation-form-heading'
@@ -219,6 +287,8 @@ function animateFormSwitch() {
 
 function selectEnquiry(type, animate = true) {
 
+    if (isSubmitting) return;
+
     if (
         !Object.prototype.hasOwnProperty.call(
             enquirySubjects,
@@ -239,7 +309,7 @@ function selectEnquiry(type, animate = true) {
     }
 
 
-    /* UPDATE TOP FOUR ENQUIRY OPTIONS */
+    /* UPDATE ENQUIRY CARDS */
 
     enquiryOptions.forEach(option => {
 
@@ -260,7 +330,9 @@ function selectEnquiry(type, animate = true) {
         if (action) {
 
             action.textContent = isActive
+
                 ? 'Selected ✓'
+
                 : 'Select enquiry →';
 
         }
@@ -268,12 +340,14 @@ function selectEnquiry(type, animate = true) {
     });
 
 
-    /* UPDATE COMPACT FORM TABS */
+    /* UPDATE FORM TABS */
 
     formTabs.forEach(tab => {
 
         const isActive = isDemo
+
             ? tab.dataset.formType === 'demo'
+
             : tab.dataset.formType === 'message';
 
         tab.classList.toggle('active', isActive);
@@ -304,18 +378,20 @@ function selectEnquiry(type, animate = true) {
     }
 
 
-    /* UPDATE FORM TITLE */
+    /* FORM TITLE */
 
     if (formTitle) {
 
         formTitle.textContent = isDemo
+
             ? 'Request a Demo'
+
             : 'Send Us a Message';
 
     }
 
 
-    /* UPDATE FORM DESCRIPTION */
+    /* FORM DESCRIPTION */
 
     if (formDescription) {
 
@@ -328,14 +404,14 @@ function selectEnquiry(type, animate = true) {
     }
 
 
-    /* SHOW CORRECT FORM FIELDS */
+    /* SHOW CORRECT CONDITIONAL FIELDS */
 
     toggleFormFields(demoFields, isDemo);
 
     toggleFormFields(messageFields, !isDemo);
 
 
-    /* UPDATE COMPANY REQUIREMENT */
+    /* COMPANY REQUIREMENT */
 
     if (companyField) {
 
@@ -352,7 +428,7 @@ function selectEnquiry(type, animate = true) {
     }
 
 
-    /* UPDATE INDUSTRY REQUIREMENT */
+    /* INDUSTRY REQUIREMENT */
 
     if (industryField) {
 
@@ -363,7 +439,7 @@ function selectEnquiry(type, animate = true) {
     }
 
 
-    /* UPDATE MESSAGE REQUIREMENT */
+    /* MESSAGE REQUIREMENT */
 
     if (messageField) {
 
@@ -387,15 +463,9 @@ function selectEnquiry(type, animate = true) {
     }
 
 
-    /* CLEAR PREVIOUS FORM STATUS */
+    /* CLEAR PREVIOUS STATUS */
 
-    if (formStatus) {
-
-        formStatus.hidden = true;
-
-        formStatus.textContent = '';
-
-    }
+    clearFormStatus();
 
 
     /* PLAY FORM TRANSITION */
@@ -410,7 +480,7 @@ function selectEnquiry(type, animate = true) {
 
 
 /* =========================================
-   TOP ENQUIRY OPTION CLICK
+   ENQUIRY CARD CLICK EVENTS
    ========================================= */
 
 enquiryOptions.forEach(option => {
@@ -425,7 +495,7 @@ enquiryOptions.forEach(option => {
 
 
 /* =========================================
-   COMPACT FORM TAB CLICK
+   FORM TAB CLICK EVENTS
    ========================================= */
 
 formTabs.forEach(tab => {
@@ -455,9 +525,7 @@ const enquiryURLParams = new URLSearchParams(
     window.location.search
 );
 
-const requestedEnquiry = enquiryURLParams.get(
-    'enquiry'
-);
+const requestedEnquiry = enquiryURLParams.get('enquiry');
 
 selectEnquiry(
     requestedEnquiry || 'general',
@@ -466,13 +534,213 @@ selectEnquiry(
 
 
 /* =========================================
-   CONTACT FORM VALIDATION
+   CLUSTRA — CONTACT FORM FIELD RESTRICTIONS
+   ========================================= */
+
+(function initializeContactFieldRestrictions() {
+
+
+    /* =========================================
+       FULL NAME
+       ========================================= */
+
+    if (fullNameField) {
+
+        fullNameField.required = true;
+
+        fullNameField.minLength = 2;
+
+        fullNameField.maxLength = 100;
+
+        fullNameField.pattern =
+            String.raw`(?=.*\p{L})[\p{L}\p{M}\s.'’\-]{2,100}`;
+
+        fullNameField.title =
+            'Enter a valid name using letters and spaces.';
+
+    }
+
+
+    /* =========================================
+       WORK EMAIL
+       ========================================= */
+
+    if (emailField) {
+
+        emailField.type = 'email';
+
+        emailField.required = true;
+
+        emailField.maxLength = 254;
+
+        emailField.pattern =
+            String.raw`[^\s@]+@[^\s@]+\.[^\s@]+`;
+
+        emailField.title =
+            'Enter a valid email address.';
+
+    }
+
+
+    /* =========================================
+       COMPANY NAME
+       ========================================= */
+
+    if (companyField) {
+
+        companyField.maxLength = 150;
+
+        companyField.pattern =
+            String.raw`.*[\p{L}\p{N}].*`;
+
+        companyField.title =
+            'Enter a valid company name.';
+
+    }
+
+
+    /* =========================================
+       PHONE NUMBER — EXACTLY 10 DIGITS
+       NO COUNTRY CODE
+       ========================================= */
+
+    if (phoneField) {
+
+        phoneField.type = 'tel';
+
+        phoneField.inputMode = 'numeric';
+
+        phoneField.required = false;
+
+        phoneField.minLength = 10;
+
+        phoneField.maxLength = 10;
+
+        phoneField.pattern = '[0-9]{10}';
+
+        phoneField.placeholder =
+            'Enter 10-digit phone number';
+
+        phoneField.title =
+            'Enter exactly 10 digits without a country code.';
+
+
+        /* BLOCK LETTERS AND SPECIAL CHARACTERS */
+
+        phoneField.addEventListener(
+            'beforeinput',
+            event => {
+
+                if (
+
+                    event.inputType === 'insertText' &&
+
+                    event.data &&
+
+                    !/^[0-9]+$/.test(event.data)
+
+                ) {
+
+                    event.preventDefault();
+
+                }
+
+            }
+        );
+
+
+        /* VALIDATE PASTED PHONE NUMBERS */
+
+        phoneField.addEventListener('paste', event => {
+
+            event.preventDefault();
+
+            const pastedText = event.clipboardData
+                .getData('text')
+                .trim();
+
+            if (!/^[0-9]{10}$/.test(pastedText)) {
+
+                phoneField.setCustomValidity(
+
+                    'Enter exactly 10 digits without a country code.'
+
+                );
+
+                phoneField.reportValidity();
+
+                return;
+
+            }
+
+            phoneField.value = pastedText;
+
+            phoneField.setCustomValidity('');
+
+            phoneField.dispatchEvent(
+
+                new Event('input', {
+                    bubbles: true
+                })
+
+            );
+
+        });
+
+
+        /* CLEAR PHONE VALIDATION ERROR */
+
+        phoneField.addEventListener('input', () => {
+
+            phoneField.setCustomValidity('');
+
+        });
+
+    }
+
+
+    /* =========================================
+       MESSAGE VALIDATION
+       ========================================= */
+
+    if (messageField) {
+
+        messageField.minLength = 10;
+
+        messageField.maxLength = 2000;
+
+        messageField.title =
+            'Enter a message containing at least 10 characters.';
+
+    }
+
+
+    /* =========================================
+       ADDITIONAL DEMO REQUIREMENTS
+       ========================================= */
+
+    if (demoRequirementsField) {
+
+        demoRequirementsField.minLength = 10;
+
+        demoRequirementsField.maxLength = 2000;
+
+        demoRequirementsField.title =
+            'Enter at least 10 characters if additional requirements are provided.';
+
+    }
+
+})();
+
+
+/* =========================================
+   CONTACT FORM — VALIDATION AND SUBMISSION
    ========================================= */
 
 if (contactForm && formStatus) {
 
-    const fullNameField = document.getElementById(
-        'full-name'
+    const submitButton = contactForm.querySelector(
+        'button[type="submit"]'
     );
 
     const textFields = [
@@ -481,12 +749,16 @@ if (contactForm && formStatus) {
 
         companyField,
 
-        messageField
+        messageField,
+
+        demoRequirementsField
 
     ].filter(Boolean);
 
 
-    /* CLEAR VALIDATION ERRORS WHILE TYPING */
+    /* =========================================
+       CLEAR VALIDATION ERRORS WHILE TYPING
+       ========================================= */
 
     textFields.forEach(field => {
 
@@ -499,48 +771,137 @@ if (contactForm && formStatus) {
     });
 
 
+    /* CLEAR PREVIOUS STATUS ON INPUT */
+
     contactForm.addEventListener('input', () => {
 
-        formStatus.hidden = true;
+        if (isSubmitting) return;
+
+        clearFormStatus();
 
     });
 
 
-    /* HANDLE FORM SUBMISSION */
+    /* CLEAR STATUS WHEN STARTING A NEW ENQUIRY */
 
-    contactForm.addEventListener('submit', event => {
+    contactForm.addEventListener('focusin', event => {
+
+        if (isSubmitting) return;
+
+        if (
+
+            event.target.matches(
+                'input, textarea, select'
+            ) &&
+
+            formStatus.dataset.state === 'success'
+
+        ) {
+
+            clearFormStatus();
+
+        }
+
+    });
+
+
+    /* CLEAR OLD MESSAGE BEFORE BROWSER VALIDATION */
+
+    contactForm.addEventListener('invalid', () => {
+
+        if (isSubmitting) return;
+
+        clearFormStatus();
+
+    }, true);
+
+
+    /* =========================================
+       HANDLE FORM SUBMISSION
+       ========================================= */
+
+    contactForm.addEventListener('submit', async event => {
 
         event.preventDefault();
 
-        formStatus.hidden = true;
+        if (isSubmitting) return;
+
+        clearFormStatus();
 
 
-        /* PREVENT EMPTY WHITESPACE VALUES */
+        /* =========================================
+           VALIDATE WHITESPACE AND TEXT LENGTH
+           ========================================= */
 
         textFields.forEach(field => {
 
-            if (field.required && !field.disabled) {
+            field.setCustomValidity('');
+
+            if (field.disabled) return;
+
+            const value = field.value.trim();
+
+            if (field.required && !value) {
 
                 field.setCustomValidity(
-
-                    field.value.trim()
-
-                        ? ''
-
-                        : 'Please complete this field.'
-
+                    'Please complete this field.'
                 );
 
-            } else {
+                return;
 
-                field.setCustomValidity('');
+            }
+
+            if (field === fullNameField && value.length < 2) {
+
+                field.setCustomValidity(
+                    'Please enter a valid full name.'
+                );
+
+                return;
+
+            }
+
+            if (
+
+                field === messageField ||
+
+                field === demoRequirementsField
+
+            ) {
+
+                if (field.value.length && value.length < 10) {
+
+                    field.setCustomValidity(
+
+                        'Please enter at least 10 characters.'
+
+                    );
+
+                }
 
             }
 
         });
 
 
-        /* CHECK REQUIRED FIELDS */
+        /* CHECK PHONE NUMBER */
+
+        if (phoneField && phoneField.value) {
+
+            phoneField.setCustomValidity(
+
+                /^[0-9]{10}$/.test(phoneField.value)
+
+                    ? ''
+
+                    : 'Enter exactly 10 digits without a country code.'
+
+            );
+
+        }
+
+
+        /* CHECK ALL REQUIRED FIELDS */
 
         if (!contactForm.reportValidity()) {
 
@@ -549,23 +910,311 @@ if (contactForm && formStatus) {
         }
 
 
-        /* DISPLAY PROTOTYPE STATUS */
+        /* =========================================
+           PRODUCTION SAFETY
+           ========================================= */
 
-        if (selectedEnquiry === 'demo') {
+        if (!contactSubmissionEnabled) {
 
-            formStatus.textContent =
+            showFormStatus(
 
-                'Your demo request details have passed validation. This is a prototype, so no request has been sent.';
+                'info',
 
-        } else {
+                'Your details have passed validation. Online submission is not yet enabled.'
 
-            formStatus.textContent =
+            );
 
-                'Your message has passed validation. This is a prototype, so no message has been sent.';
+            return;
 
         }
 
-        formStatus.hidden = false;
+
+        /* =========================================
+           PREPARE SUBMISSION
+           ========================================= */
+
+        const isDemo = selectedEnquiry === 'demo';
+
+        const formData = new FormData(contactForm);
+
+        formData.set(
+            'enquiryType',
+            selectedEnquiry
+        );
+
+
+        /* REMOVE UNNECESSARY OUTER WHITESPACE */
+
+        for (const name of [
+
+            'fullName',
+
+            'email',
+
+            'company',
+
+            'message',
+
+            'demoRequirements'
+
+        ]) {
+
+            const value = formData.get(name);
+
+            if (typeof value === 'string') {
+
+                formData.set(name, value.trim());
+
+            }
+
+        }
+
+
+        /* =========================================
+           SAVE ORIGINAL CONTROL STATES
+           ========================================= */
+
+        const controls = [...new Set([
+
+            ...contactForm.querySelectorAll(
+                'input, select, textarea, button'
+            ),
+
+            ...enquiryOptions,
+
+            ...formTabs
+
+        ])];
+
+        const originalStates = controls.map(control => ({
+
+            control,
+
+            disabled: control.disabled
+
+        }));
+
+
+        /* =========================================
+           SENDING STATE
+           ========================================= */
+
+        isSubmitting = true;
+
+        controls.forEach(control => {
+
+            control.disabled = true;
+
+        });
+
+        if (submitButton) {
+
+            submitButton.classList.add('is-sending');
+
+            submitButton.setAttribute(
+                'aria-busy',
+                'true'
+            );
+
+        }
+
+        if (submitText) {
+
+            submitText.textContent = isDemo
+
+                ? 'Sending Request...'
+
+                : 'Sending Message...';
+
+        }
+
+        showFormStatus(
+
+            'sending',
+
+            'Submitting your details. Please wait...'
+
+        );
+
+        let submissionSucceeded = false;
+
+
+        /* =========================================
+           ACTUAL FORMSPREE SUBMISSION
+           ========================================= */
+
+        try {
+
+            const response = await fetch(
+
+                contactFormEndpoint,
+
+                {
+
+                    method: 'POST',
+
+                    body: formData,
+
+                    headers: {
+
+                        Accept: 'application/json'
+
+                    }
+
+                }
+
+            );
+
+            const result = await response.json()
+                .catch(() => null);
+
+
+            /* RATE LIMIT ERROR */
+
+            if (response.status === 429) {
+
+                throw new Error(
+
+                    'Too many submissions. Please wait before trying again.'
+
+                );
+
+            }
+
+
+            /* CHECK FOR SUCCESSFUL SUBMISSION */
+
+            if (
+
+                !response.ok ||
+
+                !result ||
+
+                result.ok === false ||
+
+                result.errors?.length
+
+            ) {
+
+                throw new Error(
+
+                    'Your submission could not be confirmed. Please try again.'
+
+                );
+
+            }
+
+            submissionSucceeded = true;
+
+        } catch (error) {
+
+
+            /* =========================================
+               ERROR STATE
+               ========================================= */
+
+            if (error instanceof TypeError) {
+
+                showFormStatus(
+
+                    'error',
+
+                    'Connection interrupted. Please check your internet connection and verify whether the request was received before retrying.'
+
+                );
+
+            } else {
+
+                showFormStatus(
+
+                    'error',
+
+                    error.message ||
+
+                    'Something went wrong. Please try again.'
+
+                );
+
+            }
+
+        } finally {
+
+
+            /* =========================================
+               RESTORE FORM CONTROLS
+               ========================================= */
+
+            isSubmitting = false;
+
+            originalStates.forEach(
+                ({ control, disabled }) => {
+
+                    control.disabled = disabled;
+
+                }
+            );
+
+            if (submitButton) {
+
+                submitButton.classList.remove(
+                    'is-sending'
+                );
+
+                submitButton.removeAttribute(
+                    'aria-busy'
+                );
+
+            }
+
+            if (submitText) {
+
+                submitText.textContent = isDemo
+
+                    ? 'Request a Demo'
+
+                    : 'Send Message';
+
+            }
+
+        }
+
+
+        /* =========================================
+           CONFIRMED SUCCESS STATE
+           ========================================= */
+
+        if (submissionSucceeded) {
+
+            contactForm.reset();
+
+            contactForm.querySelectorAll(
+
+                'input, select, textarea'
+
+            ).forEach(field => {
+
+                field.setCustomValidity('');
+
+            });
+
+            selectEnquiry(
+                selectedEnquiry,
+                false
+            );
+
+            showFormStatus(
+
+                'success',
+
+                isDemo
+
+                    ? 'Demo request submitted successfully! Thank you for your interest in CLUSTRA.'
+
+                    : 'Message submitted successfully! Thank you for contacting CLUSTRA.'
+
+            );
+
+        }
 
     });
 
@@ -573,103 +1222,7 @@ if (contactForm && formStatus) {
 
 
 /* =========================================
-   ENQUIRY OPTIONS — SCROLL ANIMATION
-   ========================================= */
-
-const openEnquiryGrid = document.querySelector(
-    '.enquiry-open-grid'
-);
-
-if (
-    openEnquiryGrid &&
-    'IntersectionObserver' in window &&
-    !reduceMotion
-) {
-
-    const enquiryObserver = new IntersectionObserver(
-
-        (entries, observer) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add(
-                        'is-visible'
-                    );
-
-                    observer.unobserve(entry.target);
-
-                }
-
-            });
-
-        },
-
-        {
-            threshold: 0.12
-        }
-
-    );
-
-    openEnquiryGrid.classList.add('enquiry-ready');
-
-    enquiryObserver.observe(openEnquiryGrid);
-
-}
-
-
-/* =========================================
-   CONTACT FORM — SCROLL REVEAL
-   ========================================= */
-
-const conversationElements = document.querySelectorAll(
-    '.conversation-reveal'
-);
-
-if (
-    'IntersectionObserver' in window &&
-    !reduceMotion
-) {
-
-    const conversationObserver = new IntersectionObserver(
-
-        (entries, observer) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add(
-                        'is-visible'
-                    );
-
-                    observer.unobserve(entry.target);
-
-                }
-
-            });
-
-        },
-
-        {
-            threshold: 0.1
-        }
-
-    );
-
-    conversationElements.forEach(element => {
-
-        element.classList.add('reveal-ready');
-
-        conversationObserver.observe(element);
-
-    });
-
-}
-
-/* =========================================
-   CONTACT HERO — REPEATABLE ANIMATION
+   CONTACT HERO — PLAY ONCE
    ========================================= */
 
 (function initializeContactHeroAnimation() {
@@ -680,758 +1233,629 @@ if (
 
     if (!contactHero) return;
 
-    if (!('IntersectionObserver' in window)) return;
-
     if (
-        window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches
+
+        motionPreference.matches ||
+
+        !('IntersectionObserver' in window)
+
     ) return;
 
     contactHero.classList.add(
         'contact-hero-motion-ready'
     );
 
-    const contactHeroObserver =
-        new IntersectionObserver(
+    const heroObserver = new IntersectionObserver(
 
-            entries => {
+        (entries, observer) => {
 
-                entries.forEach(entry => {
+            entries.forEach(entry => {
 
-                    entry.target.classList.toggle(
-                        'contact-hero-visible',
-                        entry.isIntersecting
-                    );
+                if (!entry.isIntersecting) return;
 
-                });
+                entry.target.classList.add(
+                    'contact-hero-visible'
+                );
 
-            },
-
-            {
-                threshold: 0.12
-            }
-
-        );
-
-    contactHeroObserver.observe(contactHero);
-
-})();
-
-
-/* =========================================
-   GET IN TOUCH — REPEATABLE ANIMATIONS
-   ========================================= */
-
-(function initializeEnquiryAnimations() {
-
-    const enquirySection = document.querySelector(
-        '.contact-introduction'
-    );
-
-    if (!enquirySection) return;
-
-    if (!('IntersectionObserver' in window)) return;
-
-    if (
-        window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches
-    ) return;
-
-
-    enquirySection.classList.add(
-        'enquiry-motion-ready'
-    );
-
-
-    /* Sequential animation timing */
-
-    enquirySection.querySelectorAll(
-        '.enquiry-option'
-    ).forEach((option, index) => {
-
-        option.style.setProperty(
-
-            '--enquiry-delay',
-
-            `${index * 90}ms`
-
-        );
-
-    });
-
-
-    /* Animated heading and enquiry grid */
-
-    const enquiryElements =
-        enquirySection.querySelectorAll(
-
-            '.contact-heading, ' +
-            '.enquiry-open-grid'
-
-        );
-
-
-    const enquiryObserver =
-        new IntersectionObserver(
-
-            entries => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add(
-                            'enquiry-visible'
-                        );
-
-                    } else if (
-                        !entry.target.contains(
-                            document.activeElement
-                        )
-                    ) {
-
-                        entry.target.classList.remove(
-                            'enquiry-visible'
-                        );
-
-                    }
-
-                });
-
-            },
-
-            {
-                threshold: 0.1
-            }
-
-        );
-
-
-    enquiryElements.forEach(element => {
-
-        enquiryObserver.observe(element);
-
-    });
-
-})();
-
-
-
-
-/* =========================================
-   CONTACT FORM — ADVANCED ANIMATIONS
-   ========================================= */
-
-(function initializeContactFormMotion() {
-
-    function init() {
-
-        const section = document.querySelector(
-            '.contact-form-section'
-        );
-
-        if (!section) return;
-
-        const image = section.querySelector(
-            '.conversation-image'
-        );
-
-        const formCard = section.querySelector(
-            '.contact-form-card'
-        );
-
-        const formHeading = section.querySelector(
-            '.conversation-form-heading'
-        );
-
-        const formTitle = section.querySelector(
-            '#contact-form-title'
-        );
-
-        const reducedMotion = window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        );
-
-
-        /* REPEATABLE SCROLL ANIMATIONS */
-
-        if ('IntersectionObserver' in window) {
-
-            const observer = new IntersectionObserver(
-                (entries) => {
-
-                    entries.forEach((entry) => {
-
-                        if (entry.isIntersecting) {
-
-                            entry.target.classList.add(
-                                'contact-motion-visible'
-                            );
-
-                        } else {
-
-                            entry.target.classList.remove(
-                                'contact-motion-visible'
-                            );
-
-                        }
-
-                    });
-
-                },
-                {
-                    threshold: 0,
-                    rootMargin: '0px 0px -30px 0px'
-                }
-            );
-if (formCard) observer.observe(formCard);
-
-
-/* IMAGE — INDEPENDENT SCROLL ANIMATION */
-
-if (image) {
-
-    const imageObserver = new IntersectionObserver(
-        (entries) => {
-
-            entries.forEach((entry) => {
-
-                if (entry.intersectionRatio >= 0.45) {
-
-                    entry.target.classList.add(
-                        'contact-motion-visible'
-                    );
-
-                } else if (!entry.isIntersecting) {
-
-                    entry.target.classList.remove(
-                        'contact-motion-visible'
-                    );
-
-                }
+                observer.unobserve(entry.target);
 
             });
 
         },
+
         {
-            threshold: [0, 0.45]
+            threshold: 0.05
         }
+
     );
 
-    // imageObserver.observe(image);
+    heroObserver.observe(contactHero);
+
+})();
+
+
+/* =========================================
+   GLOBAL SCROLL REVEAL
+   ONCE PER PAGE VISIT
+   ========================================= */
+
+function initializeContactScrollReveals() {
+
+
+    /* REMOVE PREVIOUS REVEAL CLASSES */
+
+    document.querySelectorAll(
+
+        '.conversation-reveal'
+
+    ).forEach(element => {
+
+        element.classList.remove(
+
+            'conversation-reveal',
+
+            'reveal-ready',
+
+            'is-visible'
+
+        );
+
+    });
+
+
+    /* GET IN TOUCH SECTION */
+
+    registerClustraReveals([
+
+        {
+            selector: '.contact-introduction .contact-heading'
+        },
+
+        {
+            selector: '.contact-introduction .enquiry-option',
+            stagger: true
+        }
+
+    ]);
+
+
+    /* CONTACT FORM — LEFT CONTENT */
+
+    registerClustraReveals([
+
+        {
+            selector: '.conversation-content > .section-label'
+        },
+
+        {
+            selector: '.conversation-content > h2',
+            delay: 100
+        },
+
+        {
+            selector: '.conversation-content > p',
+            delay: 200
+        }
+
+    ]);
+
+
+    /*
+       CONTACT IMAGE
+
+       The meeting image is intentionally excluded
+       from scroll reveal animations.
+    */
+
+
+    /* DISCUSSION TOPICS */
+
+    registerClustraReveals([
+
+        {
+            selector: '.conversation-topics > h3'
+        },
+
+        {
+            selector: '.conversation-topics li',
+            stagger: true
+        }
+
+    ]);
+
+
+    /* CONTACT FORM CARD */
+
+    registerClustraReveals([
+
+        {
+            selector: '.contact-form-card',
+            delay: 100
+        }
+
+    ]);
+
+
+    /* CTA SECTION */
+
+    registerClustraReveals([
+
+        {
+            selector: '.discover-cta-content'
+        },
+
+        {
+            selector: '.discover-dashboard-visual',
+            delay: 100
+        }
+
+    ]);
 
 }
-        }
+
+initializeContactScrollReveals();
 
 
-        /* INTERACTIVE CURSOR SPOTLIGHT */
+/* =========================================
+   CONTACT FORM — INTERACTIVE MOTION
+   ========================================= */
 
-        if (formCard) {
+(function initializeContactFormMotion() {
 
-            const supportsHover = window.matchMedia(
-                '(hover: hover) and (pointer: fine)'
-            );
+    const section = document.querySelector(
+        '.contact-form-section'
+    );
 
-            formCard.addEventListener(
-                'pointermove',
-                (event) => {
+    if (!section) return;
 
-                    if (
-                        !supportsHover.matches ||
-                        reducedMotion.matches
-                    ) return;
+    const formCard = section.querySelector(
+        '.contact-form-card'
+    );
 
-                    const rect = formCard.getBoundingClientRect();
+    const formHeading = section.querySelector(
+        '.conversation-form-heading'
+    );
 
-                    formCard.style.setProperty(
-                        '--contact-mouse-x',
-                        `${event.clientX - rect.left}px`
-                    );
-
-                    formCard.style.setProperty(
-                        '--contact-mouse-y',
-                        `${event.clientY - rect.top}px`
-                    );
-
-                },
-                { passive: true }
-            );
-
-        }
+    const formTitleElement = section.querySelector(
+        '#contact-form-title'
+    );
 
 
-        /* MESSAGE / DEMO TRANSITION */
+    /* =========================================
+       CURSOR SPOTLIGHT
+       ========================================= */
 
-        function replayTabAnimation(element) {
+    if (formCard) {
 
-            if (!element || reducedMotion.matches) return;
+        const supportsHover = window.matchMedia(
+            '(hover: hover) and (pointer: fine)'
+        );
 
-            element.classList.remove(
-                'contact-tab-transition'
-            );
+        formCard.addEventListener(
 
-            void element.offsetWidth;
+            'pointermove',
 
-            element.classList.add(
-                'contact-tab-transition'
-            );
+            event => {
 
-        }
+                if (
 
-        if (formTitle && 'MutationObserver' in window) {
+                    !supportsHover.matches ||
 
-            let previousTitle = formTitle.textContent.trim();
+                    motionPreference.matches
 
-            const tabObserver = new MutationObserver(() => {
+                ) return;
 
-                const currentTitle =
-                    formTitle.textContent.trim();
+                const rect = formCard.getBoundingClientRect();
 
-                if (currentTitle === previousTitle) return;
+                formCard.style.setProperty(
 
-                previousTitle = currentTitle;
+                    '--contact-mouse-x',
 
-                replayTabAnimation(formHeading);
+                    `${event.clientX - rect.left}px`
 
-                section.querySelectorAll(
-                    '.demo-only:not([hidden]), ' +
-                    '.message-only:not([hidden])'
-                ).forEach((field) => {
+                );
 
-                    if (field.getClientRects().length) {
-                        replayTabAnimation(field);
-                    }
+                formCard.style.setProperty(
 
-                });
+                    '--contact-mouse-y',
 
-            });
+                    `${event.clientY - rect.top}px`
 
-            tabObserver.observe(formTitle, {
+                );
 
-                childList: true,
-                characterData: true,
-                subtree: true
+            },
 
-            });
+            { passive: true }
 
-        }
+        );
 
     }
 
-    if (document.readyState === 'loading') {
 
-        document.addEventListener(
-            'DOMContentLoaded',
-            init,
-            { once: true }
+    /* =========================================
+       MESSAGE / DEMO TAB TRANSITION
+       ========================================= */
+
+    function replayTabAnimation(element) {
+
+        if (
+
+            !element ||
+
+            motionPreference.matches
+
+        ) return;
+
+        element.classList.remove(
+            'contact-tab-transition'
         );
 
-    } else {
+        void element.offsetWidth;
 
-        init();
+        element.classList.add(
+            'contact-tab-transition'
+        );
+
+    }
+
+    if (
+
+        formTitleElement &&
+
+        'MutationObserver' in window
+
+    ) {
+
+        let previousTitle = formTitleElement
+            .textContent
+            .trim();
+
+        const tabObserver = new MutationObserver(() => {
+
+            const currentTitle = formTitleElement
+                .textContent
+                .trim();
+
+            if (currentTitle === previousTitle) return;
+
+            previousTitle = currentTitle;
+
+            replayTabAnimation(formHeading);
+
+            section.querySelectorAll(
+
+                '.demo-only:not([hidden]), ' +
+
+                '.message-only:not([hidden])'
+
+            ).forEach(field => {
+
+                if (field.getClientRects().length) {
+
+                    replayTabAnimation(field);
+
+                }
+
+            });
+
+        });
+
+        tabObserver.observe(formTitleElement, {
+
+            childList: true,
+
+            characterData: true,
+
+            subtree: true
+
+        });
 
     }
 
 })();
 
+
 /* =========================================
-   CLUSTRA — COMPLETE CONTACT PAGE ANIMATIONS
+   CONTACT PAGE — OVERALL ANIMATION SYSTEM
    ========================================= */
 
 (function initializeContactPageAnimations() {
 
-    function init() {
+    if (!document.querySelector('.contact-hero')) {
 
-        if (!document.querySelector('.contact-hero')) {
-            return;
-        }
+        return;
 
-        if (
-            document.body.classList.contains(
-                'contact-page-motion'
-            )
-        ) {
-            return;
-        }
+    }
 
-        document.body.classList.add('contact-page-motion');
+    if (
+
+        document.body.classList.contains(
+
+            'contact-page-motion'
+
+        )
+
+    ) {
+
+        return;
+
+    }
+
+    document.body.classList.add(
+        'contact-page-motion'
+    );
+
+    const desktopView = window.matchMedia(
+        '(min-width: 1200px)'
+    );
 
 
-        const reducedMotion = window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
+    /* =========================================
+       SCROLL PROGRESS INDICATOR
+       ========================================= */
+
+    let progressBar = null;
+
+    if (!document.querySelector(
+
+        '.contact-page-progress, ' +
+
+        '.clustra-scroll-progress'
+
+    )) {
+
+        const progressContainer =
+            document.createElement('div');
+
+        progressContainer.className =
+            'contact-page-progress';
+
+        progressContainer.setAttribute(
+            'aria-hidden',
+            'true'
         );
 
-        const desktopView = window.matchMedia(
-            '(min-width: 1200px)'
+        progressBar = document.createElement('div');
+
+        progressBar.className =
+            'contact-page-progress-bar';
+
+        progressContainer.appendChild(progressBar);
+
+        document.body.appendChild(progressContainer);
+
+    }
+
+
+    /* =========================================
+       AMBIENT BACKGROUND EFFECTS
+       ========================================= */
+
+    const ambientSections = document.querySelectorAll(
+
+        '.contact-introduction, ' +
+
+        '.contact-form-section'
+
+    );
+
+    const ambientLayers = [];
+
+    ambientSections.forEach(section => {
+
+        section.classList.add(
+            'contact-ambient-section'
         );
 
+        const layer = document.createElement('div');
 
-        /* =========================================
-           SCROLL ANIMATION CONFIGURATION
+        layer.className = 'contact-ambient-layer';
 
-           Hero, enquiry cards and contact form
-           retain their existing local animations.
-           ========================================= */
-
-        const animationGroups = [
-
-            /* Contact form — left content */
-
-            {
-                selector: '.conversation-content > .section-label',
-                animation: 'left',
-                delay: 0
-            },
-
-            {
-                selector: '.conversation-content > h2',
-                animation: 'left',
-                delay: 70
-            },
-
-            {
-                selector: '.conversation-content > p',
-                animation: 'left',
-                delay: 140
-            },
-
-
-            /* Discussion topics */
-
-            {
-                selector: '.conversation-topics > h3',
-                animation: 'up',
-                delay: 0
-            },
-
-            {
-                selector: '.conversation-topics li',
-                animation: 'left',
-                stagger: 80
-            },
-
-
-            /* CTA — homepage animation */
-
-            {
-                selector: '.discover-cta-content',
-                animation: 'left',
-                delay: 0
-            },
-
-            {
-                selector: '.discover-dashboard-visual',
-                animation: 'zoom',
-                delay: 180
-            }
-
-        ];
-
-
-        /* =========================================
-           REPEATABLE SCROLL OBSERVER
-           ========================================= */
-
-        if ('IntersectionObserver' in window) {
-
-            const observer = new IntersectionObserver(
-                (entries) => {
-
-                    entries.forEach((entry) => {
-
-                        if (reducedMotion.matches) {
-
-                            entry.target.classList.remove(
-                                'contact-page-inview'
-                            );
-
-                            return;
-
-                        }
-
-                        if (entry.intersectionRatio >= 0.12) {
-
-                            entry.target.classList.add(
-                                'contact-page-inview'
-                            );
-
-                        } else if (!entry.isIntersecting) {
-
-                            entry.target.classList.remove(
-                                'contact-page-inview'
-                            );
-
-                        }
-
-                    });
-
-                },
-                {
-                    threshold: [0, 0.12],
-                    rootMargin: '0px'
-                }
-            );
-
-
-            animationGroups.forEach((group) => {
-
-                const elements = document.querySelectorAll(
-                    group.selector
-                );
-
-                elements.forEach((element, index) => {
-
-                    const delay = group.stagger
-                        ? index * group.stagger
-                        : group.delay || 0;
-
-                    element.classList.add(
-                        'contact-page-enter'
-                    );
-
-                    element.dataset.contactMotion =
-                        group.animation;
-
-                    element.style.setProperty(
-                        '--contact-enter-delay',
-                        `${delay}ms`
-                    );
-
-                    observer.observe(element);
-
-                });
-
-            });
-
-        }
-
-
-        /* =========================================
-           CREATE SCROLL PROGRESS INDICATOR
-           ========================================= */
-
-        let progressBar = null;
-
-        if (!document.querySelector(
-            '.contact-page-progress, .clustra-scroll-progress'
-        )) {
-
-            const progressContainer =
-                document.createElement('div');
-
-            progressContainer.className =
-                'contact-page-progress';
-
-            progressContainer.setAttribute(
-                'aria-hidden',
-                'true'
-            );
-
-            progressBar = document.createElement('div');
-
-            progressBar.className =
-                'contact-page-progress-bar';
-
-            progressContainer.appendChild(progressBar);
-
-            document.body.appendChild(progressContainer);
-
-        }
-
-
-        /* =========================================
-           SIDE BACKGROUND EFFECTS
-           ========================================= */
-
-        const ambientSections = document.querySelectorAll(
-
-            '.contact-introduction, ' +
-            '.contact-form-section'
-
+        layer.setAttribute(
+            'aria-hidden',
+            'true'
         );
 
-        const ambientLayers = [];
+        section.prepend(layer);
 
-        ambientSections.forEach((section) => {
+        ambientLayers.push({
 
-            section.classList.add(
-                'contact-ambient-section'
-            );
+            section,
 
-            const layer = document.createElement('div');
-
-            layer.className = 'contact-ambient-layer';
-
-            layer.setAttribute('aria-hidden', 'true');
-
-            section.prepend(layer);
-
-            ambientLayers.push({
-                section,
-                layer
-            });
+            layer
 
         });
 
-
-        /* =========================================
-           SCROLL PROGRESS AND BACKGROUND PARALLAX
-           ========================================= */
-
-        let ticking = false;
-
-        function updatePage() {
-
-            const scrollTop = window.scrollY;
-
-            const viewportHeight = window.innerHeight;
-
-            const totalHeight =
-                document.documentElement.scrollHeight -
-                viewportHeight;
+    });
 
 
-            /* Progress indicator */
+    /* =========================================
+       SCROLL PROGRESS AND PARALLAX
+       ========================================= */
 
-            const progress = totalHeight > 0
+    let ticking = false;
 
-                ? Math.max(
-                    0,
-                    Math.min(scrollTop / totalHeight, 1)
+    function updatePage() {
+
+        const scrollTop = window.scrollY;
+
+        const viewportHeight = window.innerHeight;
+
+        const totalHeight =
+
+            document.documentElement.scrollHeight -
+
+            viewportHeight;
+
+
+        /* PROGRESS INDICATOR */
+
+        const progress = totalHeight > 0
+
+            ? Math.max(
+
+                0,
+
+                Math.min(
+
+                    scrollTop / totalHeight,
+
+                    1
+
                 )
 
-                : 0;
+            )
 
-            if (progressBar) {
+            : 0;
 
-                progressBar.style.transform =
-                    `scaleX(${progress})`;
+        if (progressBar) {
 
-            }
+            progressBar.style.transform =
+                `scaleX(${progress})`;
+
+        }
 
 
-            /* Gentle background parallax */
+        /* DESKTOP BACKGROUND PARALLAX */
 
-            if (
-                desktopView.matches &&
-                !reducedMotion.matches
-            ) {
+        if (
 
-                ambientLayers.forEach(
-                    ({ section, layer }) => {
+            desktopView.matches &&
 
-                        const rect =
-                            section.getBoundingClientRect();
+            !motionPreference.matches
 
-                        if (
-                            rect.bottom < 0 ||
-                            rect.top > viewportHeight
-                        ) {
-                            return;
-                        }
+        ) {
 
-                        const centre =
-                            rect.top + rect.height / 2;
+            ambientLayers.forEach(
+                ({ section, layer }) => {
 
-                        const offset = Math.max(
+                    const rect =
+                        section.getBoundingClientRect();
 
-                            -55,
+                    if (
 
-                            Math.min(
-                                55,
-                                (viewportHeight / 2 - centre) * 0.09
-                            )
+                        rect.bottom < 0 ||
 
-                        );
+                        rect.top > viewportHeight
 
-                        layer.style.setProperty(
-                            '--contact-ambient-offset',
-                            `${offset}px`
-                        );
+                    ) {
+
+                        return;
 
                     }
-                );
 
-            } else {
+                    const centre =
 
-                ambientLayers.forEach(({ layer }) => {
+                        rect.top +
 
-                    layer.style.setProperty(
-                        '--contact-ambient-offset',
-                        '0px'
+                        rect.height / 2;
+
+                    const offset = Math.max(
+
+                        -55,
+
+                        Math.min(
+
+                            55,
+
+                            (viewportHeight / 2 - centre) * 0.09
+
+                        )
+
                     );
 
-                });
+                    layer.style.setProperty(
 
-            }
+                        '--contact-ambient-offset',
 
-            ticking = false;
+                        `${offset}px`
+
+                    );
+
+                }
+            );
+
+        } else {
+
+            ambientLayers.forEach(({ layer }) => {
+
+                layer.style.setProperty(
+
+                    '--contact-ambient-offset',
+
+                    '0px'
+
+                );
+
+            });
 
         }
 
-
-        function requestUpdate() {
-
-            if (!ticking) {
-
-                ticking = true;
-
-                window.requestAnimationFrame(updatePage);
-
-            }
-
-        }
-
-
-        /* =========================================
-           INITIALIZE PAGE EVENTS
-           ========================================= */
-
-        window.addEventListener(
-            'scroll',
-            requestUpdate,
-            { passive: true }
-        );
-
-        window.addEventListener(
-            'resize',
-            requestUpdate
-        );
-
-        window.addEventListener(
-            'pageshow',
-            requestUpdate
-        );
-
-        window.addEventListener(
-            'load',
-            requestUpdate
-        );
-
-        reducedMotion.addEventListener(
-            'change',
-            requestUpdate
-        );
-
-        requestUpdate();
+        ticking = false;
 
     }
 
 
-    if (document.readyState === 'loading') {
+    function requestUpdate() {
 
-        document.addEventListener(
-            'DOMContentLoaded',
-            init,
-            { once: true }
-        );
+        if (ticking) return;
 
-    } else {
+        ticking = true;
 
-        init();
+        window.requestAnimationFrame(updatePage);
 
     }
+
+
+    /* =========================================
+       PAGE EVENT LISTENERS
+       ========================================= */
+
+    window.addEventListener(
+
+        'scroll',
+
+        requestUpdate,
+
+        { passive: true }
+
+    );
+
+    window.addEventListener(
+        'resize',
+        requestUpdate
+    );
+
+    window.addEventListener(
+        'pageshow',
+        requestUpdate
+    );
+
+    window.addEventListener(
+        'load',
+        requestUpdate
+    );
+
+    motionPreference.addEventListener(
+        'change',
+        requestUpdate
+    );
+
+    desktopView.addEventListener(
+        'change',
+        requestUpdate
+    );
+
+    if ('ResizeObserver' in window) {
+
+        const resizeObserver = new ResizeObserver(
+            requestUpdate
+        );
+
+        resizeObserver.observe(document.body);
+
+    }
+
+    requestUpdate();
 
 })();

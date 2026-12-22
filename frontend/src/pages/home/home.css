@@ -5403,4 +5403,558 @@ and (max-width: 991px) {
 }
 
 
+/* ==========================================
+   CLUSTRA — HERO ANIMATION SYNCHRONISATION
+   ========================================== */
+
+html.clustra-intro-running .home-hero,
+html.clustra-intro-running .home-hero::before,
+html.clustra-intro-running .home-hero::after,
+html.clustra-intro-running .home-hero *,
+html.clustra-intro-running .home-hero *::before,
+html.clustra-intro-running .home-hero *::after {
+
+    animation-play-state: paused !important;
+
+}
+
+/* =========================================
+   INDUSTRY SLIDER — PLAY / PAUSE ICONS
+   ========================================= */
+
+.industry-slider-toggle {
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    flex-shrink: 0;
+
+}
+
+/* Pause icon */
+
+.industry-slider-toggle[data-state="playing"]::before,
+.industry-slider-toggle[data-state="playing"]::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 4px;
+    height: 15px;
+
+    background: currentColor;
+    border-radius: 1.5px;
+
+}
+
+.industry-slider-toggle[data-state="playing"]::before {
+
+    transform: translateX(-4px);
+
+}
+
+.industry-slider-toggle[data-state="playing"]::after {
+
+    transform: translateX(4px);
+
+}
+
+/* Play icon */
+
+.industry-slider-toggle[data-state="paused"]::before {
+
+    content: "";
+
+    width: 14px;
+    height: 16px;
+
+    background: currentColor;
+
+    clip-path: polygon(
+        0 0,
+        100% 50%,
+        0 100%
+    );
+
+    transform: translateX(2px);
+
+}
+
+
+/* ==========================================
+   CLUSTRA — ADVANCED WORKFLOW SHOWPIECE
+   ========================================== */
+
+
+/* DISABLE PREVIOUS MAP ANIMATION CONFLICTS */
+
+.workflow-visual.workflow-showpiece .map-connections {
+
+    display: none !important;
+
+}
+
+.workflow-visual.workflow-showpiece .worker-marker,
+
+.workflow-visual.workflow-showpiece .map-hub {
+
+    animation: none !important;
+
+    transform: none !important;
+
+    opacity: 1 !important;
+
+}
+
+
+/* ==========================================
+   STAGE VISIBILITY
+   ========================================== */
+
+.workflow-showpiece .workflow-stage-layer {
+
+    display: none;
+
+    pointer-events: none;
+
+}
+
+.workflow-showpiece[data-stage="0"] .stage-connect,
+
+.workflow-showpiece[data-stage="1"] .stage-track,
+
+.workflow-showpiece[data-stage="2"] .stage-overview,
+
+.workflow-showpiece[data-stage="3"] .stage-safety {
+
+    display: inline;
+
+}
+
+
+/* ==========================================
+   SHARED CONNECTION LINE DRAWING
+   ========================================== */
+
+.workflow-showpiece :is(
+
+    .workflow-connect-line,
+
+    .workflow-track-route,
+
+    .workflow-overview-line,
+
+    .workflow-safety-line
+
+) {
+
+    fill: none;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    stroke-dasharray: 1;
+
+    stroke-dashoffset: 1;
+
+}
+
+@keyframes clustraDrawConnection {
+
+    from {
+
+        stroke-dashoffset: 1;
+
+    }
+
+    to {
+
+        stroke-dashoffset: 0;
+
+    }
+
+}
+
+
+/* ==========================================
+   STAGE 1 — CONNECT
+   ========================================== */
+
+.workflow-showpiece .workflow-connect-line {
+
+    stroke: #087e8c;
+
+    stroke-width: 2.2;
+
+    animation:
+
+        clustraDrawConnection
+
+        850ms ease-out both;
+
+}
+
+.workflow-showpiece .workflow-connect-line:nth-child(2) {
+
+    animation-delay: 200ms;
+
+}
+
+.workflow-showpiece .workflow-connect-line:nth-child(3) {
+
+    animation-delay: 400ms;
+
+}
+
+.workflow-showpiece .workflow-connect-line:nth-child(4) {
+
+    animation-delay: 600ms;
+
+}
+
+.workflow-showpiece .workflow-signal-point {
+
+    fill: #83dcd1;
+
+    stroke: #087e8c;
+
+    stroke-width: 1.5;
+
+    transform-box: fill-box;
+
+    transform-origin: center;
+
+    animation:
+
+        clustraSignalAppear
+
+        650ms ease-out 700ms both;
+
+}
+
+@keyframes clustraSignalAppear {
+
+    from {
+
+        opacity: 0;
+
+        scale: 0.3;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        scale: 1;
+
+    }
+
+}
+
+
+/* ==========================================
+   STAGE 2 — TRACK
+   ========================================== */
+
+.workflow-showpiece .workflow-track-route {
+
+    stroke: #087e8c;
+
+    stroke-width: 3;
+
+    animation:
+
+        clustraDrawConnection
+
+        2.6s linear both;
+
+}
+
+.workflow-showpiece .workflow-tracking-marker {
+
+    transform-origin: 0 0;
+
+    transform-box: view-box;
+
+    animation:
+
+        clustraTrackingMovement
+
+        2.6s linear both;
+
+}
+
+.workflow-showpiece .workflow-tracking-ring {
+
+    fill: rgba(8, 126, 140, 0.14);
+
+    stroke: rgba(8, 126, 140, 0.35);
+
+    stroke-width: 1;
+
+}
+
+@keyframes clustraTrackingMovement {
+
+    0% {
+
+        transform: translate(420px, 125px);
+
+    }
+
+    28% {
+
+        transform: translate(420px, 175px);
+
+    }
+
+    75% {
+
+        transform: translate(505px, 175px);
+
+    }
+
+    100% {
+
+        transform: translate(505px, 220px);
+
+    }
+
+}
+
+
+/* ==========================================
+   STAGE 3 — CENTRALIZED OVERVIEW
+   ========================================== */
+
+.workflow-showpiece .workflow-overview-line {
+
+    stroke: #087e8c;
+
+    stroke-width: 2.8;
+
+    animation:
+
+        clustraDrawConnection
+
+        1200ms
+
+        cubic-bezier(0.22, 1, 0.36, 1)
+
+        var(--line-delay, 0ms)
+
+        both;
+
+}
+
+.workflow-showpiece .workflow-hub-ring {
+
+    fill: none;
+
+    stroke: #83dcd1;
+
+    stroke-width: 2;
+
+    stroke-dasharray: 4 5;
+
+    transform-box: fill-box;
+
+    transform-origin: center;
+
+    animation:
+
+        clustraHubExpand
+
+        1000ms ease-out 1400ms both;
+
+}
+
+.workflow-showpiece .workflow-hub-ring-inner {
+
+    fill: rgba(8, 126, 140, 0.10);
+
+    stroke: rgba(8, 126, 140, 0.4);
+
+    stroke-width: 1.5;
+
+    transform-box: fill-box;
+
+    transform-origin: center;
+
+    animation:
+
+        clustraHubExpand
+
+        850ms ease-out 1100ms both;
+
+}
+
+@keyframes clustraHubExpand {
+
+    from {
+
+        opacity: 0;
+
+        scale: 0.6;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        scale: 1;
+
+    }
+
+}
+
+
+/* ==========================================
+   STAGE 4 — SAFETY AWARENESS
+   ========================================== */
+
+.workflow-showpiece .workflow-safety-zone {
+
+    fill: rgba(244, 181, 65, 0.17);
+
+    stroke: #d69e35;
+
+    stroke-width: 2;
+
+    stroke-dasharray: 6 4;
+
+    animation:
+
+        clustraSafetyZone
+
+        1000ms ease-out both;
+
+}
+
+.workflow-showpiece .workflow-safety-line {
+
+    stroke: #d69e35;
+
+    stroke-width: 3;
+
+    animation:
+
+        clustraDrawConnection
+
+        1200ms ease-out 350ms both;
+
+}
+
+.workflow-showpiece .workflow-safety-ring {
+
+    fill: rgba(244, 181, 65, 0.18);
+
+    stroke: #d69e35;
+
+    stroke-width: 2;
+
+    transform-origin: center;
+
+    transform-box: fill-box;
+
+    animation:
+
+        clustraSafetyPulse
+
+        1200ms ease-out 750ms 2 both;
+
+}
+
+.workflow-showpiece[data-stage="3"] .worker-four .worker-dot {
+
+    fill: #d69e35 !important;
+
+}
+
+@keyframes clustraSafetyZone {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+@keyframes clustraSafetyPulse {
+
+    0% {
+
+        scale: 0.8;
+
+        opacity: 0.8;
+
+    }
+
+    100% {
+
+        scale: 1.2;
+
+        opacity: 0.35;
+
+    }
+
+}
+
+
+/* ==========================================
+   PAUSE ANIMATIONS WHEN NOT VISIBLE
+   ========================================== */
+
+.workflow-showpiece.is-paused .workflow-showpiece-layer,
+
+.workflow-showpiece.is-paused .workflow-showpiece-layer * {
+
+    animation-play-state: paused !important;
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .workflow-showpiece .workflow-showpiece-layer * {
+
+        animation: none !important;
+
+        stroke-dashoffset: 0 !important;
+
+        opacity: 1 !important;
+
+    }
+
+    .workflow-showpiece .workflow-tracking-marker {
+
+        transform: translate(505px, 220px) !important;
+
+    }
+
+    .workflow-showpiece .workflow-safety-zone {
+
+        opacity: 1 !important;
+
+    }
+
+}
 

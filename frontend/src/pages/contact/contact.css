@@ -3164,3 +3164,300 @@ html body .contact-hero .contact-banner-content p {
     opacity: 1 !important;
     visibility: visible !important;
 }
+
+
+
+/* ==========================================
+   CLUSTRA — CONTACT FORM SUBMISSION FEEDBACK
+   ========================================== */
+
+
+/* SENDING BUTTON */
+
+.contact-form-card .submit-btn.is-sending {
+
+    opacity: 0.8;
+
+    cursor: wait;
+
+    pointer-events: none;
+
+}
+
+.contact-form-card .submit-btn.is-sending
+span[aria-hidden="true"] {
+
+    display: none;
+
+}
+
+.contact-form-card .submit-btn.is-sending::after {
+
+    content: "";
+
+    display: inline-block;
+
+    width: 17px;
+
+    height: 17px;
+
+    margin-left: 10px;
+
+    border: 2px solid rgba(255, 255, 255, 0.35);
+
+    border-top-color: #ffffff;
+
+    border-radius: 50%;
+
+    animation: clustraSubmitSpinner 750ms linear infinite;
+
+}
+
+@keyframes clustraSubmitSpinner {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* ==========================================
+   FORM STATUS CONTAINER
+   ========================================== */
+
+.contact-form-card .form-status[hidden] {
+
+    display: none !important;
+
+}
+
+.contact-form-card .form-status:not([hidden]) {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+    padding: 16px 18px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    animation: clustraFormStatusEnter 400ms ease both;
+
+}
+
+@keyframes clustraFormStatusEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   SENDING STATUS
+   ========================================== */
+
+.contact-form-card .form-status[data-state="sending"],
+
+.contact-form-card .form-status[data-state="info"] {
+
+    background: #edf7f8;
+
+    border: 1px solid #c2e3e5;
+
+    color: #087e8c;
+
+}
+
+
+/* ==========================================
+   SUCCESS STATUS
+   ========================================== */
+
+.contact-form-card .form-status[data-state="success"] {
+
+    background: #edf8f1;
+
+    border: 1px solid #b9dfc5;
+
+    color: #21663c;
+
+}
+
+.contact-form-card .form-status[data-state="success"]::before {
+
+    content: "\2713";
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 50%;
+
+    background: #269653;
+
+    color: #ffffff;
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+    animation: clustraSuccessTick 500ms ease both;
+
+}
+
+@keyframes clustraSuccessTick {
+
+    0% {
+
+        transform: scale(0);
+
+        opacity: 0;
+
+    }
+
+    65% {
+
+        transform: scale(1.16);
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* ==========================================
+   ERROR STATUS
+   ========================================== */
+
+.contact-form-card .form-status[data-state="error"] {
+
+    background: #fff1f1;
+
+    border: 1px solid #efc5c5;
+
+    color: #a53636;
+
+}
+
+.contact-form-card .form-status[data-state="error"]::before {
+
+    content: "!";
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 30px;
+
+    height: 30px;
+
+    border-radius: 50%;
+
+    background: #bf4040;
+
+    color: #ffffff;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 767px) {
+
+    .contact-form-card .form-status:not([hidden]) {
+
+        padding: 13px;
+
+        font-size: 13px;
+
+        gap: 10px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-form-card .submit-btn.is-sending::after,
+
+    .contact-form-card .form-status,
+
+    .contact-form-card .form-status::before {
+
+        animation: none !important;
+
+    }
+
+}
+
+
+
+/* CONTACT FORM — CONSISTENT AUTOFILL COLORS */
+
+.contact-form-card input:-webkit-autofill,
+.contact-form-card input:-webkit-autofill:hover,
+.contact-form-card input:-webkit-autofill:focus,
+.contact-form-card input:-webkit-autofill:active {
+
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+
+    -webkit-text-fill-color: #102a43 !important;
+
+    caret-color: #102a43;
+
+}
